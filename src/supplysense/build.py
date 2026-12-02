@@ -32,8 +32,9 @@ from typing import Any
 
 import duckdb
 
-from . import feeds, rules, semantica, store
+from . import feeds, fuentes, rules, semantica, store
 from .dates import day_of
+from .fuentes import FUENTES, POR_CLAVE, PORTALES
 from .sources import comprasmx, pemex
 from .text import company_key, fold, slug, title_name
 
@@ -68,60 +69,21 @@ STATUS_LABELS = {
     "aviso": "Aviso publicado",
     "otro": "Otro",
 }
-SOURCE_LABELS = {
-    "comprasmx": "ComprasMX",
-    "cfe": "CFE",
-    "pemex": "PEMEX",
-    "jalisco": "Jalisco",
-    "cdmx": "CDMX",
-    "campeche": "Campeche",
-    "guanajuato": "Guanajuato",
-    "nuevo_leon": "Nuevo León",
-    "banxico": "Banxico",
-    "oaj": "Poder Judicial (OAJ)",
-    "dof": "DOF",
-    "tabasco": "Tabasco",
-    "edomex": "Estado de México",
-}
+# Tablas por fuente, derivadas del registro único (fuentes.py).
+SOURCE_LABELS = {f.clave: f.nombre for f in FUENTES}
+SOURCE_SCOPE = {f.clave: f.ambito for f in FUENTES}
 # Portales propios (estados, organismos autónomos y resúmenes del DOF): lo que se compra fuera
 # de ComprasMX. Prefijo para el id del comprador.
-STATE_SOURCES = {
-    "jalisco": "jal",
-    "cdmx": "cdmx",
-    "campeche": "camp",
-    "guanajuato": "gto",
-    "nuevo_leon": "nl",
-    "banxico": "bmx",
-    "oaj": "oaj",
-    "dof": "dof",
-    "tabasco": "tab",
-    "edomex": "mex",
-}
-# Ámbito de cada fuente, para agruparlas en el sitio.
-SOURCE_SCOPE = {
-    "comprasmx": "federal",
-    "cfe": "federal",
-    "pemex": "federal",
-    "jalisco": "estatal",
-    "cdmx": "estatal",
-    "campeche": "estatal",
-    "guanajuato": "estatal",
-    "nuevo_leon": "estatal",
-    "banxico": "autonomo",
-    "oaj": "autonomo",
-    "dof": "dof",
-    "tabasco": "estatal",
-    "edomex": "estatal",
-}
+STATE_SOURCES = {f.clave: f.prefijo_comprador for f in PORTALES.values()}
 # Fuentes cuyo estatus de "abierta" viene de la propia fuente (no se estima).
-OFFICIAL_STATUS = {"jalisco", "nuevo_leon", "banxico", "tabasco"}
+OFFICIAL_STATUS = {f.clave for f in FUENTES if f.estatus_oficial}
 # Adjudicaciones con ganador y monto en el propio procedimiento.
-AWARD_SOURCES = {"cfe", "nuevo_leon", "tabasco"}
-# Tabasco publica el importe con IVA; para comparar con los demás se quita [SUPUESTO: 16%].
+AWARD_SOURCES = {f.clave for f in FUENTES if f.adjudicaciones}
+# Fuentes que publican el importe con IVA; para comparar se quita [SUPUESTO: 16%].
 IVA = 1.16
 # Una abierta sin fecha de apertura se da por concluida después de este tiempo [SUPUESTO].
 STATE_STALE_DAYS = 60
-STALE_DAYS = {"guanajuato": 30, "oaj": 30, "dof": 30, "edomex": 14}
+STALE_DAYS = {f.clave: f.dias_vigencia for f in FUENTES if f.dias_vigencia}
 _WORD = re.compile(r"[a-z0-9]{4,}")
 _STOP = {
     "para",
@@ -282,12 +244,8 @@ def buyer_of(rec: dict[str, Any], cfe_names: dict[str, str]) -> tuple[str, str]:
         return slug(name), name
     if rec["fuente"] in STATE_SOURCES:
         name = title_name(rec.get("comprador")) or SOURCE_LABELS[rec["fuente"]]
-        state = SOURCE_LABELS[rec["fuente"]]
-        label = (
-            name
-            if fold(state) in fold(name) or rec["fuente"] in ("campeche", "dof", "banxico", "oaj")
-            else f"{name} ({state})"
-        )
+        entidad = PORTALES[rec["fuente"]].entidad
+        label = f"{name} ({entidad})" if entidad and fold(entidad) not in fold(name) else name
         return f"{STATE_SOURCES[rec['fuente']]}-{slug(name)}", label
     siglas = rec.get("siglas") or ""
     buyer = rules.match_buyer(rec.get("comprador"), siglas)
@@ -330,6 +288,10 @@ def final_status(rec: dict[str, Any], today: date) -> tuple[str, bool]:
         if rec.get("apertura"):
             return "abierta", estimated
         if official:  # la fuente dice que está vigente y no da fecha de apertura
+            published = day_of(rec.get("publicado"))
+            limit = STALE_DAYS.get(rec["fuente"], STATE_STALE_DAYS)
+            if published and (today - date.fromisoformat(published)).days > limit:
+                return "concluida", True  # la fuente dejó de actualizarse o no lo cerró
             return "abierta", False
         published = day_of(rec.get("publicado"))
         if published:
@@ -467,7 +429,7 @@ def build_awards(
                 "tipo_procedimiento": rec.get("tipo_procedimiento"),
                 "fecha": day_of(rec.get("fallo") or rec.get("publicado")),
                 "monto_mxn": round(rec["monto"] / IVA, 2)
-                if rec.get("monto_nota") == "con IVA"
+                if POR_CLAVE[rec["fuente"]].iva_incluido or rec.get("monto_nota") == "con IVA"
                 else rec["monto"],
                 "moneda": "MXN",
                 "ganadores": rec.get("ganadores") or [],
@@ -1082,14 +1044,13 @@ def build_site(
         },
         "fuentes": {
             f: {
-                "nombre": SOURCE_LABELS[f],
-                "ambito": SOURCE_SCOPE[f],
+                **info,
                 "procedimientos": counts.get(f, 0),
                 "abiertas": open_counts.get(f, 0),
                 "ultima_ok": (estado.get(f) or {}).get("ultima_ok"),
                 "falla_desde": (estado.get(f) or {}).get("falla_desde"),
             }
-            for f in SOURCE_LABELS
+            for f, info in fuentes.para_meta().items()
         },
         "categorias": [
             {

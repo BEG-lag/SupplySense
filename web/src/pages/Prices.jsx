@@ -4,7 +4,7 @@ import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip,
 import PriceRange from '../components/PriceRange.jsx'
 import { useJson } from '../lib/data.js'
 import { formatDate, formatMXN, formatMXNShort, formatNumber } from '../lib/format.js'
-import { buyerName, SOURCE_NAMES, useMeta } from '../lib/meta.jsx'
+import { buyerName, sourceName, useMeta } from '../lib/meta.jsx'
 import { describePercentile, percentileOf } from '../lib/prices.js'
 import { Card, ErrorNote, Input, Loading, PageHeader, Section, Stat } from '../ui/index.jsx'
 import { displayTitle } from '../lib/text.js'
@@ -167,7 +167,7 @@ export function PriceCategory() {
                 <tr key={a.id} className="align-top">
                   <td className="max-w-md px-4 py-2.5">
                     <Link to={`/licitacion/${encodeURIComponent(a.procedimiento_id || a.id)}`} className="hover:text-accent">{displayTitle(a.titulo)}</Link>
-                    <div className="text-xs text-ink-3">{buyerName(meta, a.comprador_id)} · {SOURCE_NAMES[a.fuente]}</div>
+                    <div className="text-xs text-ink-3">{buyerName(meta, a.comprador_id)} · {sourceName(meta, a.fuente)}</div>
                   </td>
                   <td className="px-4 py-2.5 text-ink-2">{a.ganadores.slice(0, 2).join(', ')}{a.ganadores.length > 2 ? '…' : ''}</td>
                   <td className="num whitespace-nowrap px-4 py-2.5 text-ink-2">{formatDate(a.fecha)}</td>

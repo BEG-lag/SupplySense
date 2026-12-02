@@ -5,7 +5,7 @@ import TenderTable from '../components/TenderTable.jsx'
 import { exportCSV } from '../lib/csv.js'
 import { loadJson, toRecords } from '../lib/data.js'
 import { liveStatus, todayMx } from '../lib/dates.js'
-import { buyerName, categoryName, SOURCE_NAMES, useMeta } from '../lib/meta.jsx'
+import { buyerName, categoryName, sourceName, useMeta } from '../lib/meta.jsx'
 import { useSaved } from '../lib/saved.js'
 import { inferCategories } from '../lib/giros.js'
 import { loadSemantic, scoreOpen } from '../lib/semantica.js'
@@ -117,7 +117,7 @@ export default function Search() {
   const doExport = () => exportCSV(results, [
     { label: 'Número', value: (r) => r.numero },
     { label: 'Título', value: (r) => r.titulo },
-    { label: 'Fuente', value: (r) => SOURCE_NAMES[r.fuente] },
+    { label: 'Fuente', value: (r) => sourceName(meta, r.fuente) },
     { label: 'Comprador', value: (r) => buyerName(meta, r.comprador_id) },
     { label: 'Entidad', value: (r) => r.entidad },
     { label: 'Categoría', value: (r) => categoryName(meta, r.categoria) },
@@ -168,7 +168,7 @@ export default function Search() {
           </Filter>
           <Filter label="Fuente" value={filters.fuente} onChange={(v) => update({ fuente: v })}>
             <option value="">Todas</option>
-            {Object.entries(SOURCE_NAMES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            {Object.entries(meta?.fuentes || {}).map(([k, f]) => <option key={k} value={k}>{f.nombre}</option>)}
           </Filter>
           <Filter label="Categoría" value={filters.categoria} onChange={(v) => update({ categoria: v })}>
             <option value="">Todas</option>

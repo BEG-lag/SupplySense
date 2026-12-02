@@ -10,24 +10,12 @@ from typing import Any
 from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
+from .fuentes import FUENTES
+
 SITE_URL = "https://beg-lag.github.io/SupplySense/"
 TAG_PREFIX = "tag:beg-lag.github.io,2026:SupplySense/"
 MAX_ENTRIES = 100
-SOURCES = {
-    "comprasmx": "ComprasMX",
-    "cfe": "CFE",
-    "pemex": "PEMEX",
-    "jalisco": "Jalisco",
-    "cdmx": "CDMX",
-    "campeche": "Campeche",
-    "guanajuato": "Guanajuato",
-    "nuevo_leon": "Nuevo León",
-    "banxico": "Banxico",
-    "oaj": "Poder Judicial (OAJ)",
-    "dof": "DOF",
-    "tabasco": "Tabasco",
-    "edomex": "Estado de México",
-}
+SOURCES = {f.clave: f.nombre for f in FUENTES}
 
 
 def _updated(rec: dict[str, Any]) -> str:

@@ -206,13 +206,22 @@ def test_edomex_central_and_others():
 
 
 def test_official_status_without_dates_stays_open():
+    # Oficial y reciente: abierta, sin estimar.
+    rec = {
+        "fuente": "edomex",
+        "estatus": "abierta",
+        "estatus_oficial": True,
+        "publicado": "2026-11-20",
+    }
+    assert final_status(rec, TODAY) == ("abierta", False)
+    # Oficial pero viejo (la fuente dejó de actualizarse): caduca.
     rec = {
         "fuente": "edomex",
         "estatus": "abierta",
         "estatus_oficial": True,
         "publicado": "2026-10-01",
     }
-    assert final_status(rec, TODAY) == ("abierta", False)
+    assert final_status(rec, TODAY) == ("concluida", True)
     rec = {"fuente": "edomex", "estatus": "abierta", "publicado": "2026-10-01"}
     assert final_status(rec, TODAY) == ("concluida", True)
 
@@ -239,3 +248,50 @@ def test_tabasco_periodico_oficial_enrichment():
     assert recs[1]["titulo"] == "Licitación 5627A122-001-2026 de H. Ayuntamiento de Macuspana"
     # El convocante que falta se toma del prefijo del número.
     assert recs[2]["comprador"] == "COLEGIO DE BACHILLERES DE TABASCO"
+
+
+def test_chihuahua_export_groups_and_dates():
+    from supplysense.sources import chihuahua
+
+    recs = chihuahua.parse_xls((FIXTURES / "chihuahua_noviembre.xls").read_bytes())
+    assert len(recs) == 129
+    juarez = next(r for r in recs if r["numero"] == "OP-249-2026")
+    assert juarez["comprador"] == "Municipio de Juárez"
+    assert juarez["orden_gobierno"] == "Municipal"
+    assert juarez["publicado"] == "2026-11-28"
+    assert juarez["aclaraciones"] == "2026-12-02T10:30:00"
+    assert juarez["apertura"] == "2026-12-09T11:30:00"
+    assert juarez["url"].startswith("https://contrataciones.chihuahua.gob.mx/licitaciones/")
+    # El "Vigente" del portal no manda: se deja abierta y el sitio decide con las fechas.
+    assert {r["estatus"] for r in recs} == {"abierta"}
+    assert final_status({**juarez, "fuente": "chihuahua"}, TODAY) == ("abierta", True)
+
+
+def test_puebla_lists_and_pdfs():
+    from supplysense.sources import puebla
+
+    adq = puebla.parse_adquisiciones(read("puebla_adquisiciones.html"))
+    assert len(adq) == 3
+    assert adq[0]["numero"].startswith("GEP-SPFA-")
+    assert adq[0]["comprador"]
+    assert adq[0]["publicado"]
+    assert adq[0]["url"].startswith("https://licitaciones.puebla.gob.mx/images/")
+    assert " " not in adq[0]["url"]
+
+    obra = puebla.parse_obra(read("puebla_obra.html"), {2026})
+    assert obra
+    assert all(r["numero"].startswith("SPFA-") and "-LPE-2026" in r["numero"] for r in obra)
+    assert all(r["url"].endswith(".pdf") for r in obra)
+    assert puebla.parse_obra(read("puebla_obra.html"), {2025}) == []
+
+    cal = puebla.parse_bases(read("puebla_bases_calendario.txt"))
+    assert cal["registro"] == "2026-12-04T16:00:00"
+    assert cal["aclaraciones"] == "2026-12-11T12:30:00"
+    assert cal["apertura"] == "2026-12-16T10:00:00"
+    assert cal["apertura_economica"] == "2026-12-18T16:00:00"
+
+    conv = puebla.parse_obra_pdf(read("puebla_obra_convocatoria.txt") + " Plazo")
+    assert conv["titulo"].startswith("CONSTRUCCIÓN DEL EDIFICIO")
+    assert conv["aclaraciones"] == "2026-12-07T16:30:00"
+    assert conv["apertura"] == "2026-12-10T10:00:00"
+    assert conv["fallo"] == "2026-12-11T16:30:00"

@@ -16,12 +16,14 @@ from typing import Any
 
 from . import store
 from .dates import day_of
+from .fuentes import FUENTES
 from .http import FetchError, PoliteClient
 from .sources import (
     banxico,
     campeche,
     cdmx,
     cfe,
+    chihuahua,
     comprasmx,
     dof,
     edomex,
@@ -31,6 +33,7 @@ from .sources import (
     nuevo_leon,
     oaj,
     pemex,
+    puebla,
     tabasco,
 )
 
@@ -40,20 +43,8 @@ CACHE_DIR = Path(".cache/raw")
 # Tope de tiempo por fuente (segundos): un portal lento no consume la corrida de las demás.
 SOURCE_BUDGET = 12 * 60
 # Fuentes guardadas en data/procedimientos (ComprasMX vive en la caché) y orden de lectura.
-PORTAL_SOURCES = (
-    "cfe",
-    "pemex",
-    "jalisco",
-    "cdmx",
-    "campeche",
-    "guanajuato",
-    "nuevo_leon",
-    "banxico",
-    "oaj",
-    "dof",
-    "tabasco",
-    "edomex",
-)
+# Fuentes guardadas en data/procedimientos (todas menos ComprasMX, que vive en la caché).
+PORTAL_SOURCES = tuple(f.clave for f in FUENTES if f.clave != "comprasmx")
 SOURCES = ("cfe", "pemex", "comprasmx", *PORTAL_SOURCES[2:], "fix")
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
@@ -422,6 +413,67 @@ def update_edomex(
     return procs
 
 
+def update_chihuahua(
+    client: PoliteClient, procs: dict[str, dict[str, Any]], today: date, backfill: int = 0
+) -> dict[str, dict[str, Any]]:
+    start, end = chihuahua.window(today, bool(backfill))
+    fresh = chihuahua.fetch(client, start, end)
+    if not fresh:
+        raise ValueError("Chihuahua: la exportación vino vacía")
+    upsert(procs, fresh, today, STATE_KEEP)
+    return procs
+
+
+PUE_FROM_PDF = (
+    "titulo",
+    "registro",
+    "aclaraciones",
+    "apertura",
+    "apertura_economica",
+    "fallo",
+    "detalle_leido",
+)
+
+
+def update_puebla(
+    client: PoliteClient,
+    procs: dict[str, dict[str, Any]],
+    today: date,
+    backfill: int = 0,
+    max_pdfs: int = 40,
+) -> dict[str, dict[str, Any]]:
+    """Adquisiciones vigentes y obra estatal del año; fechas (y objeto de obra) del PDF de las
+    recientes, una vez por procedimiento."""
+    years = {today.year, today.year - 1} if backfill else {today.year}
+    fresh = puebla.fetch(client, years)
+    if not fresh:
+        raise ValueError("Puebla: el listado vino vacío")
+    for rec in fresh:
+        prev = procs.get(rec["id"])
+        if prev and prev.get("detalle_leido"):
+            rec.update({k: prev[k] for k in PUE_FROM_PDF if prev.get(k)})
+    upsert(procs, fresh, today, STATE_KEEP)
+    recent = (today - timedelta(days=75)).isoformat()
+    pending = [
+        procs[r["id"]]
+        for r in fresh
+        if not procs[r["id"]].get("detalle_leido")
+        and procs[r["id"]]["url"].lower().endswith(".pdf")
+        and (backfill or (r.get("publicado") or "") >= recent)
+    ]
+    for rec in pending[: max(max_pdfs, 400 if backfill else 0)]:
+        rec["detalle_leido"] = today.isoformat()
+        try:
+            text = puebla.pdf_text(client.get_ok(rec["url"]).content)
+        except (FetchError, ValueError):
+            continue
+        if rec["tipo_contratacion"] == "Obra pública":
+            rec.update(puebla.parse_obra_pdf(text))
+        else:
+            rec.update(puebla.parse_bases(text))
+    return procs
+
+
 def raw_path(cache_dir: Path, kind: str, year: int) -> Path:
     return cache_dir / comprasmx.FILES[kind].format(year=year)
 
@@ -536,6 +588,8 @@ def update(
             ("dof", update_dof, {"backfill": backfill}),
             ("tabasco", update_tabasco, {"backfill": backfill}),
             ("edomex", update_edomex, {}),
+            ("chihuahua", update_chihuahua, {"backfill": backfill}),
+            ("puebla", update_puebla, {"backfill": backfill}),
         ):
             if name in sources:
                 result = report.run(name, func, client, procs, today, **extra)

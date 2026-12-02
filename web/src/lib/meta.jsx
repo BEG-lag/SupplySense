@@ -21,15 +21,16 @@ export function buyerName(meta, id) {
   return meta?.compradores?.[id] || id
 }
 
-export const SOURCE_NAMES = {
-  comprasmx: 'ComprasMX', cfe: 'CFE', pemex: 'PEMEX',
-  jalisco: 'Jalisco', cdmx: 'CDMX', campeche: 'Campeche', guanajuato: 'Guanajuato', nuevo_leon: 'Nuevo León',
-  tabasco: 'Tabasco', edomex: 'Estado de México',
-  banxico: 'Banxico', oaj: 'Poder Judicial (OAJ)', dof: 'DOF',
+// Las fuentes vienen de meta.json (registro único en src/supplysense/fuentes.py).
+export function sourceName(meta, key) {
+  return meta?.fuentes?.[key]?.nombre || key
 }
-// Portales estatales con compras de recursos propios.
-export const STATE_SOURCES = ['jalisco', 'cdmx', 'campeche', 'guanajuato', 'nuevo_leon', 'tabasco', 'edomex']
-// Organismos que compran con normativa propia, fuera de ComprasMX.
-export const AUTONOMOUS_SOURCES = ['banxico', 'oaj']
-// Estados con su portal integrado (para la página de cada estado).
-export const STATES_WITH_PORTAL = ['Jalisco', 'Ciudad de México', 'Campeche', 'Guanajuato', 'Nuevo León', 'Tabasco', 'Estado de México']
+
+export function sourceInfo(meta, key) {
+  return meta?.fuentes?.[key] || {}
+}
+
+/** Estados con su portal de compras integrado. */
+export function statesWithPortal(meta) {
+  return Object.values(meta?.fuentes || {}).filter((f) => f.ambito === 'estatal' && f.entidad).map((f) => f.entidad)
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import __version__, store
 from .dates import today_mx
+from .fuentes import FUENTES
 
 
 def _date(text: str) -> date:
@@ -29,8 +30,7 @@ def main(argv: list[str] | None = None) -> int:
         "--solo",
         nargs="*",
         default=None,
-        help="solo estas fuentes (cfe pemex comprasmx jalisco cdmx campeche guanajuato "
-        "nuevo_leon banxico oaj dof tabasco edomex fix)",
+        help="solo estas fuentes (" + " ".join([*(f.clave for f in FUENTES), "fix"]) + ")",
     )
     upd.add_argument("--anios", nargs="*", type=int, default=None, help="años de ComprasMX")
     upd.add_argument(

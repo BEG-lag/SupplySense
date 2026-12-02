@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useJson } from '../lib/data.js'
 import { closingLabel, liveStatus, todayMx } from '../lib/dates.js'
 import { formatDate, formatMXNShort } from '../lib/format.js'
-import { buyerName, categoryName, SOURCE_NAMES, useMeta } from '../lib/meta.jsx'
+import { buyerName, categoryName, sourceName, useMeta } from '../lib/meta.jsx'
 import { StatusBadge, Tag } from '../ui/index.jsx'
 import { displayTitle } from '../lib/text.js'
 
@@ -70,7 +70,7 @@ export default function TenderTable({ records, showWinner = false, viaGiro, viaS
                 </td>
                 <td className="px-4 py-3 text-ink-2">
                   <Link to={`/comprador/${rec.comprador_id}`} className="hover:text-ink">{buyerName(meta, rec.comprador_id)}</Link>
-                  <div className="text-xs text-ink-3">{SOURCE_NAMES[rec.fuente]}</div>
+                  <div className="text-xs text-ink-3">{sourceName(meta, rec.fuente)}</div>
                 </td>
                 <td className="px-4 py-3 text-ink-2">{rec.entidad || <span className="text-ink-3">N/D</span>}</td>
                 <td className="num whitespace-nowrap px-4 py-3 text-ink-2">{formatDate(rec.publicado)}</td>

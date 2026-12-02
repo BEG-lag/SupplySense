@@ -4,7 +4,7 @@ import PriceRange from '../components/PriceRange.jsx'
 import { loadDetail, useJson } from '../lib/data.js'
 import { closingLabel, liveStatus, todayMx } from '../lib/dates.js'
 import { formatDate, formatDateTime, formatMXN, formatMXNShort } from '../lib/format.js'
-import { buyerName, categoryName, SOURCE_NAMES, useMeta } from '../lib/meta.jsx'
+import { buyerName, categoryName, sourceInfo, sourceName, useMeta } from '../lib/meta.jsx'
 import { describePercentile, percentileOf } from '../lib/prices.js'
 import { Button, Card, Empty, Loading, Section, StatusBadge, Tag } from '../ui/index.jsx'
 import { displayTitle } from '../lib/text.js'
@@ -30,26 +30,14 @@ function officialUrl(rec) {
   return rec.url || null
 }
 
-function OfficialLink({ rec }) {
+function OfficialLink({ rec, meta }) {
   const [copied, setCopied] = useState(false)
   const copy = () => {
     navigator.clipboard?.writeText(rec.numero).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) })
   }
-  const label = {
-    cfe: 'Abrir el buscador de CFE',
-    pemex: 'Ver en el portal de PEMEX',
-    comprasmx: 'Ver en ComprasMX',
-    jalisco: 'Ver en Compras Jalisco',
-    cdmx: 'Ver en Concurso Digital CDMX',
-    campeche: 'Descargar la convocatoria (PDF)',
-    guanajuato: rec.url?.toLowerCase().endsWith('.pdf') ? 'Descargar la convocatoria (PDF)' : 'Ver en el portal de Guanajuato',
-    nuevo_leon: 'Ver la subasta en Nuevo León',
-    banxico: 'Abrir el Portal de Proveedores de Banxico',
-    oaj: 'Ver la convocatoria del OAJ',
-    dof: 'Ver el resumen en el DOF',
-    tabasco: 'Descargar la convocatoria (PDF)',
-    edomex: 'Buscar en COMPRAMEX',
-  }[rec.fuente]
+  const label = rec.url?.toLowerCase().endsWith('.pdf')
+    ? 'Descargar la convocatoria (PDF)'
+    : sourceInfo(meta, rec.fuente).liga || 'Ver en la fuente oficial'
   const url = officialUrl(rec)
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -107,7 +95,7 @@ export default function Tender() {
   return (
     <>
       <nav className="mb-4 text-[13px] text-ink-3" aria-label="Ruta">
-        <Link to="/buscar" className="hover:text-ink">Buscar</Link> / <span>{SOURCE_NAMES[rec.fuente]}</span> / <span className="num">{rec.numero || rec.numero_contrato}</span>
+        <Link to="/buscar" className="hover:text-ink">Buscar</Link> / <span>{sourceName(meta, rec.fuente)}</span> / <span className="num">{rec.numero || rec.numero_contrato}</span>
       </nav>
       <div className="flex flex-wrap items-center gap-2">
         {status && <StatusBadge status={status} label={meta.estatus[status]} estimated={rec.estatus_estimado} />}
@@ -118,7 +106,7 @@ export default function Tender() {
       <h1 className="mt-3 max-w-4xl text-[24px] font-semibold leading-snug tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-[30px]">{displayTitle(rec.titulo)}</h1>
       {rec.descripcion && <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-2 [overflow-wrap:anywhere]">{displayTitle(rec.descripcion)}</p>}
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <OfficialLink rec={rec} />
+        <OfficialLink rec={rec} meta={meta} />
         <FollowButton tipo="licitacion" id={rec.id} nombre={rec.titulo} snapshot={{ estatus: status }} />
       </div>
 
@@ -157,7 +145,7 @@ export default function Tender() {
           <Fact label="Participantes">{rec.participantes?.length > 0 && <span>{rec.participantes.length}: {rec.participantes.join(', ')}</span>}</Fact>
           <Fact label="Testigo social">{rec.testigo_social ? 'Sí' : null}</Fact>
           <Fact label="Sector">{rec.sector === 'energia' ? `Energía y O&G (${(rec.motivo_alcance || '').replace('comprador:', 'comprador del sector: ').replace('palabra:', 'palabra de contexto: ')})` : 'General'}</Fact>
-          <Fact label="Fuente">{SOURCE_NAMES[rec.fuente]} · visto por primera vez el {formatDate(rec.primera_vez)}</Fact>
+          <Fact label="Fuente">{sourceName(meta, rec.fuente)} · visto por primera vez el {formatDate(rec.primera_vez)}</Fact>
         </dl>
       </Section>
 

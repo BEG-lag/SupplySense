@@ -1,0 +1,293 @@
+"""Registro único de fuentes. Todo lo que el build, los feeds, el pipeline y el sitio necesitan
+saber de cada fuente sale de aquí: nombre, ámbito, prefijos, cómo se estima su estatus, la
+etiqueta del botón a la fuente oficial y el texto de la página de Fuentes.
+
+Agregar un portal: su lector en ``sources/``, una entrada aquí y su función en el pipeline.
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+
+
+@dataclass(frozen=True)
+class Fuente:
+    clave: str
+    nombre: str
+    ambito: str  # federal | estatal | autonomo | dof
+    id_prefijo: str  # inicio del id de cada registro ("jal:")
+    portal: str  # página oficial que se cita
+    que: str  # qué aporta
+    limites: str  # qué no hace o cómo se estima
+    liga: str = "Ver en la fuente oficial"  # texto del botón a la fuente
+    entidad: str | None = None  # estado de un portal estatal
+    prefijo_comprador: str | None = None  # id de comprador de portales propios ("jal-…")
+    estatus_oficial: bool = False  # el portal dice si está abierta (no se estima)
+    adjudicaciones: bool = False  # trae ganador y monto en el propio procedimiento
+    dias_vigencia: int | None = None  # sin fecha de apertura: abierta estos días tras publicarse
+    iva_incluido: bool = False  # el monto publicado trae IVA
+
+    @property
+    def portal_propio(self) -> bool:
+        return self.prefijo_comprador is not None
+
+
+FUENTES: tuple[Fuente, ...] = (
+    Fuente(
+        "comprasmx",
+        "ComprasMX",
+        "federal",
+        "cmx:",
+        "https://comprasmx.buengobierno.gob.mx/datos-abiertos",
+        "Todos los expedientes y contratos 2025 y 2026 de la Administración Pública Federal y de "
+        "los estados y municipios cuando usan dinero federal: más de 800 compradores. Los de IMP, "
+        "CENACE, CENAGAS, SENER, INEEL, ASEA, CNE y CONUEE, y los que hablan de gasoductos, "
+        "hidrocarburos o refinerías, forman la vertical de energía.",
+        "CFE y PEMEX no publican en ComprasMX. Los archivos son fotos completas de cada año: se "
+        "descargan cada día y no se guardan en el repositorio. Vienen en una codificación mixta "
+        "que se corrige al leerlos.",
+        liga="Ver en ComprasMX",
+    ),
+    Fuente(
+        "cfe",
+        "CFE",
+        "federal",
+        "cfe:",
+        "https://msc.cfe.mx/Aplicaciones/NCFE/Concursos/",
+        "Todos los procedimientos del Micrositio de Concursos desde 2015: estatus, ganadores y "
+        "monto adjudicado. De los vigentes se lee además el detalle (empresa de CFE y fechas de "
+        "apertura y fallo).",
+        "El detalle no tiene liga pública directa: el sitio te lleva al buscador de CFE y te da "
+        "el número para copiarlo.",
+        liga="Abrir el buscador de CFE",
+        adjudicaciones=True,
+    ),
+    Fuente(
+        "pemex",
+        "PEMEX",
+        "federal",
+        "pemex:",
+        "https://www.pemex.com/procura/procedimientos-de-contratacion/concursosabiertos/Paginas/"
+        "default.aspx",
+        "Los avisos de concursos abiertos que PEMEX publica por segmento (Exploración y "
+        "Producción, Transformación Industrial, Logística y soporte).",
+        "PEMEX no publica en datos abiertos la fecha límite, el monto ni el ganador. Un aviso se "
+        "marca como abierto (estimado) durante 30 días desde su publicación.",
+        liga="Ver en el portal de PEMEX",
+    ),
+    Fuente(
+        "jalisco",
+        "Jalisco",
+        "estatal",
+        "jal:",
+        "https://compras.jalisco.gob.mx/requisition/tree",
+        "Compras con recursos propios del gobierno de Jalisco (Secretaría de Administración): "
+        "convocatorias abiertas, en junta, en evaluación y canceladas, con el calendario de junta, "
+        "apertura y fallo.",
+        "El portal solo lista lo vigente: lo que sale del listado se conserva con su último "
+        "estado y se da por concluido cuando pasa la fecha de fallo. Lo que tiene número federal "
+        "ya viene de ComprasMX y no se duplica.",
+        liga="Ver en Compras Jalisco",
+        entidad="Jalisco",
+        prefijo_comprador="jal",
+        estatus_oficial=True,
+    ),
+    Fuente(
+        "cdmx",
+        "CDMX",
+        "estatal",
+        "cdmx:",
+        "https://concursodigital.finanzas.cdmx.gob.mx/convocatorias_publicas",
+        "Concurso Digital de la Ciudad de México: convocatorias de dependencias locales con "
+        "fechas de junta de aclaraciones, apertura y fallo.",
+        "El portal no publica estatus: se estima por fechas. No se guardan el nombre del servidor "
+        "público responsable ni datos bancarios que muestra la página.",
+        liga="Ver en Concurso Digital CDMX",
+        entidad="Ciudad de México",
+        prefijo_comprador="cdmx",
+    ),
+    Fuente(
+        "campeche",
+        "Campeche",
+        "estatal",
+        "camp:",
+        "https://safin.campeche.gob.mx/convocatorias/estatales",
+        "Licitaciones públicas estatales de la Secretaría de Administración, Finanzas y "
+        "Planeación de Campeche, leídas del PDF de cada convocatoria: objeto, dependencia que "
+        "solicita, ley aplicable y fechas.",
+        "Solo las de esa Secretaría; las de salud, obra pública y municipios (Carmen incluido) "
+        "aún no. El estatus se estima por fechas.",
+        liga="Descargar la convocatoria (PDF)",
+        entidad="Campeche",
+        prefijo_comprador="camp",
+    ),
+    Fuente(
+        "guanajuato",
+        "Guanajuato",
+        "estatal",
+        "gto:",
+        "https://transparencia.guanajuato.gob.mx/transparencia/informacion_publica_licitaciones.php",
+        "Licitaciones, invitaciones y adjudicaciones del gobierno de Guanajuato desde 2021, en el "
+        "portal de la Unidad de Transparencia. De las recientes se leen las fechas y la ley "
+        "aplicable en la convocatoria (incluso dentro del ZIP de la Secretaría de Finanzas, sin "
+        "bajarlo completo).",
+        "No publica estatus: con acta de fallo se da por concluida, con acta de apertura queda en "
+        "evaluación, y si no, se estima por fechas. Las convocatorias escaneadas (Educación) no "
+        "dan fechas. Lo pagado con recursos federales se descarta porque ya está en ComprasMX.",
+        liga="Ver la convocatoria de Guanajuato",
+        entidad="Guanajuato",
+        prefijo_comprador="gto",
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "nuevo_leon",
+        "Nuevo León",
+        "estatal",
+        "nl:",
+        "https://subasta.nl.gob.mx/monitoreosubastas.asp",
+        "Subastas electrónicas inversas del gobierno de Nuevo León desde 2016: dependencia que "
+        "solicita, fecha, precio base, ganador, mejor oferta y proveedores que participaron.",
+        "Las convocatorias de licitación de nl.gob.mx rechazan a los lectores automáticos y no se "
+        "leen; las de Agua y Drenaje de Monterrey están escaneadas.",
+        liga="Ver la subasta en Nuevo León",
+        entidad="Nuevo León",
+        prefijo_comprador="nl",
+        estatus_oficial=True,
+        adjudicaciones=True,
+    ),
+    Fuente(
+        "tabasco",
+        "Tabasco",
+        "estatal",
+        "tab:",
+        "https://portalanticorrupcion.tabasco.gob.mx:85/compranet/Publico/"
+        "Licitacion_Adquisiciones/Adq_Seguimiento.aspx",
+        "Licitaciones estatales de adquisiciones y obra en el Compranet 3.0 de la Secretaría "
+        "Anticorrupción y Buen Gobierno de Tabasco: estatus oficial, convocatoria y, cuando hay "
+        "contrato, proveedor e importe. El objeto y la publicación salen del Periódico Oficial.",
+        "La mayoría de las convocatorias son escaneos sin texto: si la nota del Periódico Oficial "
+        "no casa por número o consecutivo, queda como «Licitación <número> de <convocante>». El "
+        "importe de los contratos viene con IVA; en precios se le quita el 16%.",
+        liga="Descargar la convocatoria (PDF)",
+        entidad="Tabasco",
+        prefijo_comprador="tab",
+        estatus_oficial=True,
+        adjudicaciones=True,
+        iva_incluido=True,
+    ),
+    Fuente(
+        "edomex",
+        "Estado de México",
+        "estatal",
+        "mex:",
+        "https://compramex.edomex.gob.mx/compramex/public/catalogosExternos/"
+        "procedimientsoAdquisitivos.xhtml",
+        "COMPRAMEX: procedimientos del sector central del Estado de México (con estatus y etapa "
+        "oficiales) y licitaciones e invitaciones de organismos auxiliares y municipios que traen "
+        "su objeto.",
+        "No hay liga directa a cada procedimiento ni dice qué dependencia compra en organismos y "
+        "municipios (se deduce del prefijo cuando es inequívoco). Ahí el estatus se estima: "
+        "abierta solo 14 días tras publicarse. Se leen unas 24 páginas al día porque el portal "
+        "bloquea por volumen; los documentos subidos como procedimientos y las adjudicaciones "
+        "directas se descartan.",
+        liga="Buscar en COMPRAMEX",
+        entidad="Estado de México",
+        prefijo_comprador="mex",
+        dias_vigencia=14,
+    ),
+    Fuente(
+        "chihuahua",
+        "Chihuahua",
+        "estatal",
+        "chih:",
+        "https://contrataciones.chihuahua.gob.mx/",
+        "Portal de Contrataciones Abiertas de la Secretaría de la Función Pública de Chihuahua: "
+        "licitaciones e invitaciones con recursos estatales de 215 entes (dependencias, "
+        "organismos, autónomos y municipios como Juárez), con fechas de junta, apertura y fallo y, "
+        "cuando hay contrato, proveedor y monto.",
+        "El estatus «Vigente» del portal no se actualiza: el sitio lo calcula con las fechas. Se "
+        "lee lo de los últimos 120 días y lo programado a 60; lo anterior se conserva.",
+        liga="Ver en Contrataciones Abiertas",
+        entidad="Chihuahua",
+        prefijo_comprador="chih",
+        adjudicaciones=True,
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "puebla",
+        "Puebla",
+        "estatal",
+        "pue:",
+        "https://licitaciones.puebla.gob.mx/",
+        "Licitaciones del gobierno de Puebla: adquisiciones vigentes con dependencia, objeto y "
+        "bases, y obra pública estatal; las fechas de junta, apertura y fallo se leen del "
+        "calendario de las bases y de la convocatoria de obra.",
+        "Las invitaciones y adjudicaciones no se publican como convocatoria. No hay ganadores por "
+        "procedimiento. Lo de obra con recursos federales se deja porque está en ComprasMX.",
+        liga="Descargar las bases (PDF)",
+        entidad="Puebla",
+        prefijo_comprador="pue",
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "banxico",
+        "Banxico",
+        "autonomo",
+        "bmx:",
+        "https://www.banxico.org.mx/PortalProveedores/",
+        "Licitaciones e invitaciones del Banco de México desde 2021 (adquisiciones, enajenaciones "
+        "y obra), con el calendario de cada etapa.",
+        "Banxico no publica en ComprasMX. Ganador y monto solo vienen en las actas en PDF y no se "
+        "leen.",
+        liga="Abrir el Portal de Proveedores de Banxico",
+        prefijo_comprador="bmx",
+        estatus_oficial=True,
+    ),
+    Fuente(
+        "oaj",
+        "Poder Judicial (OAJ)",
+        "autonomo",
+        "oaj:",
+        "https://www.oaj.gob.mx/convocatoriasDGRMSG.htm",
+        "Convocatorias del Órgano de Administración Judicial (antes Consejo de la Judicatura "
+        "Federal), de Recursos Materiales e Inmuebles y Mantenimiento. También compra para la "
+        "Suprema Corte y el Tribunal Electoral.",
+        "No publica estatus: con acta de fallo se da por concluida y, si no, se estima por la "
+        "fecha de publicación. El portal no responde a los servidores de la actualización diaria: "
+        "puede quedarse con los datos de la última lectura buena.",
+        liga="Ver la convocatoria del OAJ",
+        prefijo_comprador="oaj",
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "dof",
+        "DOF",
+        "dof",
+        "dof:",
+        "https://www.dof.gob.mx/",
+        "Resúmenes de convocatoria de la sección de concursos del Diario Oficial: universidades, "
+        "poderes, organismos autónomos, estados y municipios que no publican en ComprasMX (INE, "
+        "Cámara de Diputados, UNAM, universidades estatales, entre otros).",
+        "Solo licitaciones públicas (las invitaciones no se publican ahí). Se descarta lo que ya "
+        "trae número de ComprasMX y lo de los portales que ya leemos. El texto del DOF a veces "
+        "corta palabras; el estatus se estima por fechas.",
+        liga="Ver el resumen en el DOF",
+        prefijo_comprador="dof",
+        dias_vigencia=30,
+    ),
+)
+
+POR_CLAVE = {f.clave: f for f in FUENTES}
+PORTALES = {f.clave: f for f in FUENTES if f.portal_propio}
+
+
+def para_meta() -> dict[str, dict]:
+    """Lo que el sitio necesita de cada fuente (sin los conteos, que agrega el build)."""
+    out = {}
+    for f in FUENTES:
+        d = asdict(f)
+        d.pop("clave")
+        d.pop("id_prefijo")
+        d.pop("prefijo_comprador")
+        out[f.clave] = d
+    return out

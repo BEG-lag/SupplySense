@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import TenderTable from '../components/TenderTable.jsx'
 import { toRecords, useJson } from '../lib/data.js'
 import { formatDate, formatMXNShort, formatNumber } from '../lib/format.js'
-import { useMeta } from '../lib/meta.jsx'
+import { statesWithPortal, useMeta } from '../lib/meta.jsx'
 import { Button, Card, ErrorNote, Loading, Section, Stat } from '../ui/index.jsx'
 
 const EXAMPLES = ['medicamentos', 'limpieza', 'vehículos', 'válvulas', 'transformadores', 'construcción', 'equipo de cómputo']
@@ -21,7 +21,7 @@ function SearchHero({ meta }) {
       {meta && (
         <p className="eyebrow mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5">
           <span className="live" aria-hidden />
-          <span className="text-accent">{formatNumber(meta.totales.abiertas)}</span> convocatorias abiertas · ComprasMX, CFE, PEMEX y 3 estados
+          <span className="text-accent">{formatNumber(meta.totales.abiertas)}</span> convocatorias abiertas · {Object.keys(meta.fuentes).length} fuentes oficiales, {statesWithPortal(meta).length} estados con portal propio
         </p>
       )}
       <h1 className="text-[38px] leading-[1] tracking-[-0.05em] sm:text-[60px]">
@@ -29,7 +29,7 @@ function SearchHero({ meta }) {
       </h1>
       <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
         Cada mañana reunimos las convocatorias abiertas de todo el gobierno federal en ComprasMX,
-        más CFE, PEMEX, siete portales estatales, Banxico, el Poder Judicial y los resúmenes del
+        más CFE, PEMEX, {meta ? statesWithPortal(meta).length : 'los'} portales estatales, Banxico, el Poder Judicial y los resúmenes del
         DOF, y las cruzamos con más de 300 mil adjudicaciones: quién ganó, a qué precio y para
         qué comprador.
       </p>

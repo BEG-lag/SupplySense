@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useJson } from '../lib/data.js'
 import CategoryOptions from '../components/CategoryOptions.jsx'
 import { formatDate, formatMXNShort } from '../lib/format.js'
-import { buyerName, categoryName, SOURCE_NAMES, useMeta } from '../lib/meta.jsx'
+import { buyerName, categoryName, sourceName, useMeta } from '../lib/meta.jsx'
 import { Card, ErrorNote, Loading, PageHeader, Pagination, Section, Select, Tag } from '../ui/index.jsx'
 import { displayTitle } from '../lib/text.js'
 
@@ -57,7 +57,7 @@ export default function Winners() {
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-3">
                       <span>{buyerName(meta, a.comprador_id)}</span>
                       {a.entidad && <span>· {a.entidad}</span>}
-                      <span>· {SOURCE_NAMES[a.fuente]}</span>
+                      <span>· {sourceName(meta, a.fuente)}</span>
                       <Tag tone="accent">{categoryName(meta, a.categoria)}</Tag>
                     </div>
                   </div>

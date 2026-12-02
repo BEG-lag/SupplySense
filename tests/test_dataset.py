@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from supplysense import store
+from supplysense.fuentes import POR_CLAVE
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 PERSONAL_RFC = re.compile(r"\b[A-ZÑ&]{4}\d{6}[A-Z0-9]{3}\b")
@@ -26,21 +27,7 @@ def contracts():
 
 def test_ids_match_source(procs, contracts):
     for rec in list(procs.values()) + list(contracts.values()):
-        prefix = {
-            "cfe": "cfe:",
-            "pemex": "pemex:",
-            "comprasmx": "cmx:",
-            "jalisco": "jal:",
-            "cdmx": "cdmx:",
-            "campeche": "camp:",
-            "guanajuato": "gto:",
-            "nuevo_leon": "nl:",
-            "banxico": "bmx:",
-            "oaj": "oaj:",
-            "dof": "dof:",
-            "tabasco": "tab:",
-            "edomex": "mex:",
-        }[rec["fuente"]]
+        prefix = POR_CLAVE[rec["fuente"]].id_prefijo
         assert rec["id"].startswith(prefix), rec["id"]
 
 
