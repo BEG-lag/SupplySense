@@ -3,6 +3,9 @@
 * Peticiones en serie, al menos ``min_interval`` segundos entre una y otra al mismo host.
 * User-Agent genérico y descriptivo, sin datos personales.
 * Reintentos con espera exponencial en errores de red, 429 y 5xx.
+* Un host que falla dos veces seguidas por red (sin respuesta) se da por caído en la corrida, y
+  cada fuente tiene un tope de tiempo (``deadline``): un portal que no contesta no tumba la
+  actualización de las demás.
 * Descargas grandes en streaming a disco, con GET condicional (ETag / Last-Modified).
 """
 
@@ -22,6 +25,8 @@ log = logging.getLogger(__name__)
 
 USER_AGENT = f"SupplySense/{__version__} (+https://github.com/BEG-lag/SupplySense)"
 RETRY_STATUS = {429, 500, 502, 503, 504}
+CONNECT_TIMEOUT = 20.0
+MAX_HOST_FAILS = 2
 
 
 class FetchError(RuntimeError):
@@ -39,10 +44,13 @@ class PoliteClient:
     ) -> None:
         self.min_interval = min_interval
         self.retries = retries
+        self.deadline: float | None = None  # time.monotonic() tope para la fuente en curso
         self._last: dict[str, float] = {}
+        self._fails: dict[str, int] = {}
+        self._dead: set[str] = set()
         self._client = httpx.Client(
             headers={"User-Agent": USER_AGENT},
-            timeout=timeout,
+            timeout=httpx.Timeout(timeout, connect=CONNECT_TIMEOUT),
             follow_redirects=True,
             transport=transport,
         )
@@ -64,6 +72,18 @@ class PoliteClient:
                 time.sleep(delay)
         self._last[host] = time.monotonic()
 
+    def _check(self, host: str) -> None:
+        if host in self._dead:
+            raise FetchError(f"{host} no responde en esta corrida")
+        if self.deadline is not None and time.monotonic() > self.deadline:
+            raise FetchError("se acabó el tiempo asignado a esta fuente")
+
+    def _network_failure(self, host: str) -> None:
+        self._fails[host] = self._fails.get(host, 0) + 1
+        if self._fails[host] >= MAX_HOST_FAILS:
+            self._dead.add(host)
+            raise FetchError(f"{host} no responde: se deja para la siguiente corrida")
+
     def request(
         self, method: str, url: str, *, retries: int | None = None, **kwargs: Any
     ) -> httpx.Response:
@@ -71,13 +91,16 @@ class PoliteClient:
         error: Exception | None = None
         retries = self.retries if retries is None else retries
         for attempt in range(retries + 1):
+            self._check(host)
             self._wait(host)
             try:
                 response = self._client.request(method, url, **kwargs)
             except httpx.HTTPError as exc:
                 error = exc
                 log.warning("%s %s falló (%s), intento %d", method, url, exc, attempt + 1)
+                self._network_failure(host)
             else:
+                self._fails[host] = 0
                 if response.status_code not in RETRY_STATUS:
                     return response
                 error = FetchError(f"HTTP {response.status_code} en {url}")
@@ -117,6 +140,7 @@ class PoliteClient:
         host = urlsplit(url).netloc
         error: Exception | None = None
         for attempt in range(self.retries + 1):
+            self._check(host)
             self._wait(host)
             tmp = dest.with_suffix(dest.suffix + ".part")
             try:
@@ -140,6 +164,8 @@ class PoliteClient:
                 error = exc
                 log.warning("descarga %s falló (%s), intento %d", url, exc, attempt + 1)
                 tmp.unlink(missing_ok=True)
+                if isinstance(exc, httpx.TransportError):
+                    self._network_failure(host)
             if attempt < self.retries:
                 time.sleep(min(2**attempt * 5, 60))
         raise FetchError(f"Se abandona la descarga de {url}: {error}")

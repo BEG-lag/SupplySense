@@ -8,6 +8,7 @@ recortada: si una fuente trae menos del 70% de los registros que ya teníamos, s
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
@@ -36,6 +37,8 @@ from .sources import (
 log = logging.getLogger(__name__)
 
 CACHE_DIR = Path(".cache/raw")
+# Tope de tiempo por fuente (segundos): un portal lento no consume la corrida de las demás.
+SOURCE_BUDGET = 12 * 60
 # Fuentes guardadas en data/procedimientos (ComprasMX vive en la caché) y orden de lectura.
 PORTAL_SOURCES = (
     "cfe",
@@ -72,6 +75,11 @@ class Report:
     counts: dict[str, int] = field(default_factory=dict)
 
     def run(self, name: str, func: Any, *args: Any, **kwargs: Any) -> Any:
+        """Corre una fuente aislada: si falla o se pasa de ``SOURCE_BUDGET`` segundos, se anota y
+        la corrida sigue con las demás."""
+        client = next((a for a in args if isinstance(a, PoliteClient)), None)
+        if client is not None:
+            client.deadline = time.monotonic() + SOURCE_BUDGET
         try:
             result = func(*args, **kwargs)
         except (FetchError, ValueError, KeyError) as exc:
@@ -82,6 +90,9 @@ class Report:
             log.warning("%s falló inesperadamente: %r", name, exc)
             self.failed[name] = repr(exc)[:300]
             return None
+        finally:
+            if client is not None:
+                client.deadline = None
         self.ok.append(name)
         return result
 
