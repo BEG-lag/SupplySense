@@ -1,62 +1,66 @@
 {
   "banxico": {
-    "registros": 977,
-    "ultima_ok": "2026-11-26"
+    "registros": 979,
+    "ultima_ok": "2026-12-02"
   },
   "campeche": {
-    "registros": 335,
-    "ultima_ok": "2026-11-25"
+    "registros": 340,
+    "ultima_ok": "2026-12-02"
   },
   "cdmx": {
-    "registros": 511,
-    "ultima_ok": "2026-11-25"
+    "registros": 514,
+    "ultima_ok": "2026-12-02"
   },
   "cfe": {
-    "registros": 114977,
-    "ultima_ok": "2026-11-25"
+    "registros": 115211,
+    "ultima_ok": "2026-12-02"
   },
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129112,
-      "Contratos_ComprasMX_2026.csv": 92547,
+      "Contratos_ComprasMX_2026.csv": 94517,
       "Expedientes_ComprasMX_2025.csv": 95094,
-      "Expedientes_ComprasMX_2026.csv": 88103
+      "Expedientes_ComprasMX_2026.csv": 90178
     },
-    "ultima_ok": "2026-11-25"
+    "ultima_ok": "2026-12-02"
   },
   "dof": {
-    "registros": 62,
-    "ultima_ok": "2026-11-26"
+    "registros": 72,
+    "ultima_ok": "2026-12-02"
   },
   "edomex": {
+    "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-02",
     "registros": 370,
     "ultima_ok": "2026-11-26"
   },
   "fix": {
-    "ultima_ok": "2026-11-25"
+    "ultima_ok": "2026-12-02"
   },
   "guanajuato": {
-    "registros": 2301,
-    "ultima_ok": "2026-11-26"
+    "registros": 2307,
+    "ultima_ok": "2026-12-02"
   },
   "jalisco": {
-    "registros": 131,
-    "ultima_ok": "2026-11-25"
+    "registros": 151,
+    "ultima_ok": "2026-12-02"
   },
   "nuevo_leon": {
-    "registros": 521,
-    "ultima_ok": "2026-11-26"
+    "registros": 523,
+    "ultima_ok": "2026-12-02"
   },
   "oaj": {
+    "error": "oaj: OAJ: el listado vino vacío",
+    "falla_desde": "2026-12-02",
     "registros": 605,
     "ultima_ok": "2026-11-26"
   },
   "pemex": {
-    "registros": 11926,
-    "ultima_ok": "2026-11-25"
+    "registros": 11946,
+    "ultima_ok": "2026-12-02"
   },
   "tabasco": {
     "registros": 176,
-    "ultima_ok": "2026-11-26"
+    "ultima_ok": "2026-12-02"
   }
 }
