@@ -295,3 +295,20 @@ def test_puebla_lists_and_pdfs():
     assert conv["aclaraciones"] == "2026-12-07T16:30:00"
     assert conv["apertura"] == "2026-12-10T10:00:00"
     assert conv["fallo"] == "2026-12-11T16:30:00"
+
+
+def test_oaxaca_tables():
+    from supplysense.sources import oaxaca
+
+    sa = oaxaca.parse_table(read("oaxaca_sa.html"), "sa")
+    first = sa[0]
+    assert first["numero"] == "LPE-SA-CB-0172-11/2026"
+    assert first["comprador"] == "Caminos Bienestar"  # de "SOLICITADO POR …"
+    assert "SOLICITADO" not in first["titulo"]
+    assert first["publicado"] == "2026-12-02"
+    assert first["tipo_procedimiento"] == "Licitación pública estatal"
+    assert first["url"].endswith(".pdf")
+    assert {"abierta", "en_evaluacion", "concluida"} <= {r["estatus"] for r in sa}
+    sinfra = oaxaca.parse_table(read("oaxaca_sinfra.html"), "sinfra")
+    assert all(r["tipo_contratacion"] == "Obra pública" for r in sinfra)
+    assert all(r["entidad"] == "Oaxaca" for r in sa + sinfra)

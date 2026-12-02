@@ -230,6 +230,138 @@ FUENTES: tuple[Fuente, ...] = (
         dias_vigencia=30,
     ),
     Fuente(
+        "oaxaca",
+        "Oaxaca",
+        "estatal",
+        "oax:",
+        "https://www.oaxaca.gob.mx/administracion/licitaciones/",
+        "Licitaciones e invitaciones de la Secretaría de Administración (compras de todas las "
+        "dependencias, con la que solicita) y obra pública de la Secretaría de Infraestructuras "
+        "(SINFRA), con las bases y actas publicadas.",
+        "No publica estatus: con acta de fallo se da por concluida, con acta de apertura queda en "
+        "evaluación y, si no, se considera abierta 15 días tras publicarse. Las fechas de cada "
+        "acto están en las bases y aún no se leen.",
+        liga="Descargar las bases (PDF)",
+        entidad="Oaxaca",
+        prefijo_comprador="oax",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "durango",
+        "Durango",
+        "estatal",
+        "dgo:",
+        "https://comprasestatal.durango.gob.mx/consulta/ProcedimientosDeContratacion",
+        "CompraNet Estatal de Durango (Secretaría de Contraloría): licitaciones, invitaciones y "
+        "adjudicaciones directas de dependencias, organismos, el instituto electoral y municipios "
+        "desde 2017; de las recientes se leen la unidad compradora y las fechas de junta, apertura "
+        "y fallo.",
+        "No publica estatus ni ganadores: las adjudicaciones directas se dan por concluidas y lo "
+        "demás se estima por fechas. Lo que trae número de control federal (LA-, IA-…) se descarta "
+        "porque ya está en ComprasMX.",
+        liga="Ver en CompraNet Durango",
+        entidad="Durango",
+        prefijo_comprador="dgo",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "zacatecas",
+        "Zacatecas",
+        "estatal",
+        "zac:",
+        "https://funcionpublica.zacatecas.gob.mx/licitaciones",
+        "Licitaciones e invitaciones del gobierno de Zacatecas en el portal de la Secretaría de la "
+        "Función Pública (Administración, Obras Públicas, Salud, DIF, INZACE y otras): objeto, "
+        "convocante, límite de bases y, del detalle, junta, apertura y fallo.",
+        "«Convocatoria abierta» es oficial mientras se venden bases; después el estatus se estima "
+        "por fechas. No hay ganadores. Los números con prefijo federal (LA-, IA-…) se descartan.",
+        liga="Ver en Función Pública Zacatecas",
+        entidad="Zacatecas",
+        prefijo_comprador="zac",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "colima",
+        "Colima",
+        "estatal",
+        "col:",
+        "https://secop.col.gob.mx/",
+        "SECOP, el sistema de compras públicas de Colima: licitaciones de Planeación y Finanzas, "
+        "Salud, Educación, DIF, Seguridad, IPECOL, Infraestructura y CIAPACOV desde 2017, con "
+        "estatus oficial (en proceso, concluida, desierta o cancelada) y fechas de bases, junta, "
+        "presentación de propuestas y fallo.",
+        "No publica fecha de publicación ni ganadores; el comité que convoca se traduce a su "
+        "dependencia. Las de número LO- o LA- (recursos federales, sobre todo del INCOIFED) se "
+        "descartan.",
+        liga="Ver en SECOP Colima",
+        entidad="Colima",
+        prefijo_comprador="col",
+    ),
+    Fuente(
+        "bcs",
+        "Baja California Sur",
+        "estatal",
+        "bcs:",
+        "https://finanzas.bcs.gob.mx/licitaciones-finanzas/",
+        "Licitaciones públicas estatales de la Secretaría de Finanzas y Administración de Baja "
+        "California Sur; de la convocatoria en PDF se leen el área usuaria, el periodo de bases, "
+        "la junta, la apertura técnica y económica y el fallo.",
+        "Solo hay publicaciones desde octubre de 2026. No hay estatus ni ganadores: se estima por "
+        "fechas. El fallo es la fecha límite que da la convocatoria.",
+        liga="Ver la licitación en Finanzas BCS",
+        entidad="Baja California Sur",
+        prefijo_comprador="bcs",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "baja_california",
+        "Baja California",
+        "estatal",
+        "bc:",
+        "https://tramites.ebajacalifornia.gob.mx/Compras/Licitaciones",
+        "Licitaciones estatales de la Oficialía Mayor de Gobierno de Baja California en la "
+        "Plataforma Integral de Adquisiciones, con carácter, descripción y fechas de junta, "
+        "apertura técnica, apertura económica y fallo.",
+        "El estatus del portal (convocatoria o fallo) no se actualiza a tiempo: se estima por "
+        "fechas. No hay ganadores. Las licitaciones federales del mismo portal ya están en "
+        "ComprasMX.",
+        liga="Ver en Compras Baja California",
+        entidad="Baja California",
+        prefijo_comprador="bc",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "yucatan",
+        "Yucatán",
+        "estatal",
+        "yuc:",
+        "https://adquisiciones.yucatan.gob.mx/licitaciones",
+        "Licitaciones públicas de dependencias y entidades de Yucatán en la Plataforma de "
+        "Adquisiciones: las que están en proceso, con fechas de bases, junta, apertura y fallo, y "
+        "todas las del año con su publicación en el Diario Oficial del Estado.",
+        "Lo que sale de «en proceso» se da por concluido; no hay ganadores. Las de recurso federal "
+        "se descartan porque ya están en ComprasMX.",
+        liga="Ver la convocatoria en el Diario Oficial",
+        entidad="Yucatán",
+        prefijo_comprador="yuc",
+        dias_vigencia=12,
+    ),
+    Fuente(
+        "michoacan",
+        "Michoacán",
+        "estatal",
+        "mich:",
+        "https://sip.cadpe.michoacan.gob.mx/CADPE/#/procedimientos",
+        "CompraMich: licitaciones, invitaciones restringidas y concursos estatales del Comité de "
+        "Adquisiciones del Poder Ejecutivo de Michoacán, con dependencia y objeto.",
+        "No publica fechas (las convocatorias son escaneos y sus ligas caducan): con venta de "
+        "bases abierta es abierta oficial y, si no, queda en evaluación. Las nacionales e "
+        "internacionales (recursos federales) se descartan.",
+        liga="Buscar en CompraMich",
+        entidad="Michoacán",
+        prefijo_comprador="mich",
+    ),
+    Fuente(
         "banxico",
         "Banxico",
         "autonomo",

@@ -1,0 +1,108 @@
+{
+ "Exito": true,
+ "Mensaje": null,
+ "Datos": {
+  "Data": [
+   {
+    "Id": "202600000857",
+    "NumeroLicitacion": "32065001-120-2026",
+    "CaracterProcedimiento": "REGIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "ADQUISICIÓN DE SOLUCIÓN INTEGRAL DE TELEFONÍA IP PARA LA SECRETARÍA DE SEGURIDAD CIUDADANA DEL ESTAD...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-27T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000859",
+    "NumeroLicitacion": "OM-CESISPE-171-2026",
+    "CaracterProcedimiento": "REGIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "Suministro de uniformes tácticos  para la Comisión Estatal del Sistema Penitenciario de Baja Califor...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-27T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000858",
+    "NumeroLicitacion": "32065001-122-2026",
+    "CaracterProcedimiento": "REGIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "“10010069499-02EIU0001X-ADQUISICIÓN DE MOBILIARIO ESCOLAR PARA LOS LABORATORIOS DE FORMACIÓN EN ENFE...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-27T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000856",
+    "NumeroLicitacion": "32065001-117-2026",
+    "CaracterProcedimiento": "INTERNACIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "SUMINISTRO DE EQUIPO DE PROTECCIÓN PARA LA FUERZA ESTATAL DE LA SECRETARÍA DE SEGURIDAD CIUDADANA DE...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-26T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000855",
+    "NumeroLicitacion": "32065001-121-2026",
+    "CaracterProcedimiento": "INTERNACIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "Suministro de chalecos balísticos para la Secretaría de Seguridad Ciudadana del Estado",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-26T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000853",
+    "NumeroLicitacion": "OM-CESPT-169-2026",
+    "CaracterProcedimiento": "REGIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "SERVICIO DE REPARACIÓN DE MOTORES DE 700 HP DE LA PLANTA DE BOMBEO DE LA COMISIÓN ESTATAL DE SERVICI...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-20T00:00:00",
+    "TipoProcedimiento": "ESTATAL",
+    "TipoProcedimientoId": 1
+   },
+   {
+    "Id": "202600000860",
+    "NumeroLicitacion": "LA-61-N87-902002994-I-246-2026",
+    "CaracterProcedimiento": "INTERNACIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "Suministro de uniformes para la Secretaría de Seguridad Ciudadana de Baja California",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-12-01T00:00:00",
+    "TipoProcedimiento": "FEDERAL",
+    "TipoProcedimientoId": 2
+   },
+   {
+    "Id": "202600000854",
+    "NumeroLicitacion": "LA-61-N87-902002994-I-165-2026",
+    "CaracterProcedimiento": "INTERNACIONAL",
+    "Ramo": "OFICIALÍA MAYOR DE GOBIERNO",
+    "Dependencia": null,
+    "Descripcion": "SUMINISTRO DE CHALECOS BALÍSTICOS PARA LA SECRETARÍA DE SEGURIDAD CIUDADANA DEL ESTADO DE BAJA CALIF...",
+    "EstatusNombre": "CONVOCATORIA",
+    "FechaPublicacion": "2026-11-20T00:00:00",
+    "TipoProcedimiento": "FEDERAL",
+    "TipoProcedimientoId": 2
+   }
+  ],
+  "Total": 8,
+  "AggregateResults": null,
+  "Errors": null
+ },
+ "Excepcion": null
+}

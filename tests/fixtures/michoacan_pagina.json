@@ -1,0 +1,620 @@
+{
+ "success": true,
+ "status_code": 200,
+ "data": {
+  "total_pages": 12,
+  "total_items": 224,
+  "data": [
+   {
+    "id": "1930",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-142/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE FINANZAS Y ADMINISTRACION"
+     },
+     {
+      "key": "description",
+      "value": "SEGUROS DE BIENES PATRIMONIALES."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1929",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-141/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE FINANZAS Y ADMINISTRACION"
+     },
+     {
+      "key": "description",
+      "value": "SEGUROS DE BIENES PATRIMONIALES."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1926",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Invitación Nacional Electrónica"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-INE-013/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARÍA DE EDUCACIÓN EN EL ESTADO"
+     },
+     {
+      "key": "description",
+      "value": "MATERIALES Y SUMINISTROS PARA PLANTELES EDUCATIVOS."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1925",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Invitación Nacional Electrónica"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-INE-012/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE CONTRALORIA"
+     },
+     {
+      "key": "description",
+      "value": "VEHÍCULOS Y EQUIPOS TERRESTRES DESTINADOS A SERVICIOS PÚBLICOS Y LA OPERACIÓN DE PROGRAMAS PÚBLICOS"
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1924",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Invitación Nacional Electrónica"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-INE-011/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE IGUALDAD SUSTANTIVA Y DESARROLLO DE LAS MUJERES MICHOACANAS"
+     },
+     {
+      "key": "description",
+      "value": "SERVICIOS PARA CAPACITACIÓN A SERVIDORES PÚBLICOS."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1923",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Invitación Nacional Electrónica"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-INE-010/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE GOBIERNO"
+     },
+     {
+      "key": "description",
+      "value": "EQUIPO MÉDICO Y DE LABORATORIO."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1921",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-140/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE COMUNICACIONES Y OBRAS PUBLICAS"
+     },
+     {
+      "key": "description",
+      "value": "MOBILIARIO Y EQUIPO EDUCACIONAL"
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1920",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-139/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE COMUNICACIONES Y OBRAS PUBLICAS"
+     },
+     {
+      "key": "description",
+      "value": "MOBILIARIO Y EQUIPO EDUCACIONAL; BIENES INFORMÁTICOS."
+     },
+     {
+      "key": "bases",
+      "value": "true"
+     }
+    ]
+   },
+   {
+    "id": "1922",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Invitación Nacional Electrónica"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-INE-009/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE GOBIERNO"
+     },
+     {
+      "key": "description",
+      "value": "MAQUINARIA Y EQUIPO DE CONSTRUCCIÓN."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1919",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-138/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE COMUNICACIONES Y OBRAS PUBLICAS"
+     },
+     {
+      "key": "description",
+      "value": "MOBILIARIO Y EQUIPO EDUCACIONAL; BIENES INFORMÁTICOS."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1918",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-137/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SISTEMA PARA EL DESARROLLO INTEGRAL DE LA FAMILIA, MICHOACÁN "
+     },
+     {
+      "key": "description",
+      "value": "MANTENIMIENTO Y CONSERVACION DE INMUEBLES PARA LA PRESTACION DE SERVICIOS PUBLICOS"
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1915",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-136/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SERVICIOS DE SALUD DE MICHOACAN"
+     },
+     {
+      "key": "description",
+      "value": "VESTUARIO Y UNIFORMES."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1914",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-135/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SISTEMA PARA EL DESARROLLO INTEGRAL DE LA FAMILIA, MICHOACÁN "
+     },
+     {
+      "key": "description",
+      "value": "OTROS BIENES MUEBLES; HERRAMIENTAS Y MAQUINAS HERRAMIENTA.; SISTEMAS DE AIRE ACONDICIONADO, CALEFACCIÓN Y DE REFRIGERACIÓN INDUSTRIAL Y COMERCIAL.; MAQUINARIA Y EQUIPO INDUSTRIAL.; INSTRUMENTAL MÉDICO Y DE LABORATORIO.; EQUIPO MÉDICO Y DE LABORATORIO.; MOBILIARIO Y EQUIPO RECREATIVO; MOBILIARIO Y EQUIPO EDUCACIONAL..."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1913",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-134/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE MICHOACAN"
+     },
+     {
+      "key": "description",
+      "value": "BIENES INFORMÁTICOS."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1912",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-133/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE MICHOACAN"
+     },
+     {
+      "key": "description",
+      "value": "MOBILIARIO Y EQUIPO RECREATIVO; MOBILIARIO."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1911",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-132/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "COLEGIO DE ESTUDIOS CIENTIFICOS Y TECNOLOGICOS DEL ESTADO DE MICHOACAN"
+     },
+     {
+      "key": "description",
+      "value": "CUOTAS PARA EL SEGURO DE VIDA DEL PERSONAL."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1910",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-131/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE DESARROLLO URBANO Y MOVILIDAD"
+     },
+     {
+      "key": "description",
+      "value": "SUBSIDIOS A LA PRESTACIÓN DE SERVICIOS PÚBLICOS."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1909",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-130/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SISTEMA PARA EL DESARROLLO INTEGRAL DE LA FAMILIA, MICHOACÁN "
+     },
+     {
+      "key": "description",
+      "value": "MATERIALES, ACCESORIOS Y SUMINISTROS MÉDICOS.; MEDICINAS Y PRODUCTOS FARMACÉUTICOS."
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1908",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Nacional"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPN-005/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SECRETARIA DE GOBIERNO"
+     },
+     {
+      "key": "description",
+      "value": "VEHÍCULOS Y EQUIPOS TERRESTRES DESTINADOS A SERVICIOS PÚBLICOS Y LA OPERACIÓN DE PROGRAMAS PÚBLICOS"
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1905",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Licitación Pública Estatal"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-LPE-129/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "COORDINACION DE COMUNICACIÓN"
+     },
+     {
+      "key": "description",
+      "value": "VEHÍCULOS Y EQUIPOS TERRESTRES DESTINADOS A SERVICIOS ADMINISTRATIVOS"
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   },
+   {
+    "id": "1728",
+    "fields": [
+     {
+      "key": "year",
+      "value": "2026"
+     },
+     {
+      "key": "type_procedure",
+      "value": "Concurso Público"
+     },
+     {
+      "key": "number_procedure",
+      "value": "CADPE-EM-CP-004/2026"
+     },
+     {
+      "key": "dependency",
+      "value": "SISTEMA PARA EL DESARROLLO INTEGRAL DE LA FAMILIA, MICHOACÁN "
+     },
+     {
+      "key": "description",
+      "value": "Nº CADPE-EM-CP-004/2026-2ª (CADPE-EM-CP-001/2026) PRODUCTOS ALIMENTICIOS PARA PERSONAS DERIVADO DE LA PRESTACIÓN DE SERVICIOS PÚBLICOS EN UNIDADES DE SALUD, EDUCATIVAS, DE READAPTACIÓN SOCIAL Y OTRAS"
+     },
+     {
+      "key": "bases",
+      "value": "false"
+     }
+    ]
+   }
+  ]
+ },
+ "error": null
+}

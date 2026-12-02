@@ -1,6 +1,14 @@
 {
+  "baja_california": {
+    "registros": 531,
+    "ultima_ok": "2026-12-02"
+  },
   "banxico": {
     "registros": 979,
+    "ultima_ok": "2026-12-02"
+  },
+  "bcs": {
+    "registros": 55,
     "ultima_ok": "2026-12-02"
   },
   "campeche": {
@@ -15,6 +23,14 @@
     "registros": 115211,
     "ultima_ok": "2026-12-02"
   },
+  "chihuahua": {
+    "registros": 2701,
+    "ultima_ok": "2026-12-02"
+  },
+  "colima": {
+    "registros": 235,
+    "ultima_ok": "2026-12-02"
+  },
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129112,
@@ -26,6 +42,10 @@
   },
   "dof": {
     "registros": 72,
+    "ultima_ok": "2026-12-02"
+  },
+  "durango": {
+    "registros": 2105,
     "ultima_ok": "2026-12-02"
   },
   "edomex": {
@@ -45,6 +65,10 @@
     "registros": 151,
     "ultima_ok": "2026-12-02"
   },
+  "michoacan": {
+    "registros": 440,
+    "ultima_ok": "2026-12-02"
+  },
   "nuevo_leon": {
     "registros": 523,
     "ultima_ok": "2026-12-02"
@@ -55,12 +79,28 @@
     "registros": 605,
     "ultima_ok": "2026-11-26"
   },
+  "oaxaca": {
+    "registros": 728,
+    "ultima_ok": "2026-12-02"
+  },
   "pemex": {
     "registros": 11946,
     "ultima_ok": "2026-12-02"
   },
+  "puebla": {
+    "registros": 480,
+    "ultima_ok": "2026-12-02"
+  },
   "tabasco": {
     "registros": 176,
+    "ultima_ok": "2026-12-02"
+  },
+  "yucatan": {
+    "registros": 248,
+    "ultima_ok": "2026-12-02"
+  },
+  "zacatecas": {
+    "registros": 578,
     "ultima_ok": "2026-12-02"
   }
 }

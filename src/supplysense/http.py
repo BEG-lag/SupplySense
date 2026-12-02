@@ -7,16 +7,21 @@
   cada fuente tiene un tope de tiempo (``deadline``): un portal que no contesta no tumba la
   actualización de las demás.
 * Descargas grandes en streaming a disco, con GET condicional (ETag / Last-Modified).
+* Verificación TLS completa con los certificados raíz de certifi más los intermedios oficiales de
+  ``certs/`` que algunos servidores de gobierno no envían (por ejemplo RapidSSL TLS RSA CA G1, de
+  DigiCert, en finanzas.bcs.gob.mx). No se desactiva ninguna verificación.
 """
 
 from __future__ import annotations
 
 import logging
+import ssl
 import time
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+import certifi
 import httpx
 
 from . import __version__
@@ -27,6 +32,17 @@ USER_AGENT = f"SupplySense/{__version__} (+https://github.com/BEG-lag/SupplySens
 RETRY_STATUS = {429, 500, 502, 503, 504}
 CONNECT_TIMEOUT = 20.0
 MAX_HOST_FAILS = 2
+
+
+CERTS_DIR = Path(__file__).parent / "certs"
+
+
+def ssl_context() -> ssl.SSLContext:
+    """Raíces de certifi más los intermedios incluidos en ``certs/``."""
+    context = ssl.create_default_context(cafile=certifi.where())
+    for pem in sorted(CERTS_DIR.glob("*.pem")):
+        context.load_verify_locations(cafile=str(pem))
+    return context
 
 
 class FetchError(RuntimeError):
@@ -51,6 +67,7 @@ class PoliteClient:
         self._client = httpx.Client(
             headers={"User-Agent": USER_AGENT},
             timeout=httpx.Timeout(timeout, connect=CONNECT_TIMEOUT),
+            verify=ssl_context(),
             follow_redirects=True,
             transport=transport,
         )

@@ -7,6 +7,7 @@ recortada: si una fuente trae menos del 70% de los registros que ya teníamos, s
 
 from __future__ import annotations
 
+import importlib
 import logging
 import time
 from dataclasses import dataclass, field
@@ -46,6 +47,17 @@ SOURCE_BUDGET = 12 * 60
 # Fuentes guardadas en data/procedimientos (todas menos ComprasMX, que vive en la caché).
 PORTAL_SOURCES = tuple(f.clave for f in FUENTES if f.clave != "comprasmx")
 SOURCES = ("cfe", "pemex", "comprasmx", *PORTAL_SOURCES[2:], "fix")
+# Portales con lector genérico (``fetch_list`` y opcional ``fetch_detail``): ver update_portal.
+GENERIC_PORTALS = (
+    "oaxaca",
+    "durango",
+    "zacatecas",
+    "colima",
+    "bcs",
+    "baja_california",
+    "yucatan",
+    "michoacan",
+)
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
 KEEP_FROM_PREVIOUS = (
@@ -474,6 +486,51 @@ def update_puebla(
     return procs
 
 
+def update_portal(
+    module: Any,
+    client: PoliteClient,
+    procs: dict[str, dict[str, Any]],
+    today: date,
+    backfill: int = 0,
+    max_details: int = 40,
+) -> dict[str, dict[str, Any]]:
+    """Portal genérico: ``module.fetch_list`` y, si existe, ``module.fetch_detail`` una sola vez
+    por registro publicado en los últimos ``module.DETAIL_DAYS`` días (todos en la carga
+    inicial). Lo que salió del detalle se conserva entre corridas."""
+    fresh = module.fetch_list(client, today, bool(backfill))
+    if not fresh:
+        raise ValueError(f"{module.__name__.rsplit('.', 1)[-1]}: el listado vino vacío")
+    for rec in fresh:
+        prev = procs.get(rec["id"]) or {}
+        for key in prev.get("campos_detalle") or []:
+            if prev.get(key) not in (None, ""):
+                rec[key] = prev[key]
+        for key in ("campos_detalle", "detalle_leido"):
+            if prev.get(key):
+                rec[key] = prev[key]
+    upsert(procs, fresh, today, STATE_KEEP)
+    if not hasattr(module, "fetch_detail"):
+        return procs
+    # En la carga inicial también solo lo reciente (120 días), con tope, para no cargar al portal.
+    days = 120 if backfill else getattr(module, "DETAIL_DAYS", 45)
+    since = (today - timedelta(days=days)).isoformat()
+    pending = [
+        procs[r["id"]]
+        for r in fresh
+        if not procs[r["id"]].get("detalle_leido")
+        and (r.get("publicado") or r.get("apertura") or "") >= since
+    ]
+    for rec in pending[: 150 if backfill else max_details]:
+        rec["detalle_leido"] = today.isoformat()
+        try:
+            detail = {k: v for k, v in module.fetch_detail(client, rec).items() if v}
+        except (FetchError, ValueError):
+            continue
+        rec.update(detail)
+        rec["campos_detalle"] = sorted(detail)
+    return procs
+
+
 def raw_path(cache_dir: Path, kind: str, year: int) -> Path:
     return cache_dir / comprasmx.FILES[kind].format(year=year)
 
@@ -593,6 +650,14 @@ def update(
         ):
             if name in sources:
                 result = report.run(name, func, client, procs, today, **extra)
+                if result is not None:
+                    procs = result
+        for name in GENERIC_PORTALS:
+            if name in sources:
+                module = importlib.import_module(f".sources.{name}", __package__)
+                result = report.run(
+                    name, update_portal, module, client, procs, today, backfill=backfill
+                )
                 if result is not None:
                     procs = result
         if "fix" in sources:

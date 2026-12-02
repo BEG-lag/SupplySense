@@ -69,6 +69,8 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 | DOF, convocatorias | AMARILLO | Resúmenes de licitaciones públicas de quien no publica en ComprasMX (universidades, INE, Diputados, estados, municipios) |
 | Tabasco, Compranet 3.0 | AMARILLO | Estatus oficial, convocatoria en PDF (OCR) y contratos con proveedor e importe |
 | Estado de México, COMPRAMEX | AMARILLO | Sector central con estatus oficial; organismos y municipios solo cuando la fila trae el objeto. Unas 24 peticiones al día: el portal bloquea por volumen |
+| Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | VERDE | Portales estatales de compras; Chihuahua trae contratos con proveedor y monto |
+| Michoacán | AMARILLO | Lista con dependencia y objeto; sin fechas (PDF escaneados) |
 | Veracruz y TEPJF | ROJO | CAPTCHA anti-robots (no se salta); sus resúmenes en el DOF y lo que pagan con dinero federal sí aparecen |
 
 El detalle de cada endpoint, formato y rareza está en [`docs/fuentes.md`](docs/fuentes.md).

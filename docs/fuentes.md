@@ -17,6 +17,21 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 | DOF, sección de concursos | AMARILLO | Resúmenes de licitaciones públicas de quien no publica en ComprasMX (universidades, INE, Diputados, estados, municipios) | 60 a 140 notas por edición, la mayoría ya en ComprasMX |
 | Tabasco | AMARILLO | Compranet 3.0 estatal: estatus oficial, convocatoria y contratos con proveedor e importe | Unas 85 licitaciones al año; objeto y fechas del PDF con OCR |
 | Estado de México | AMARILLO | COMPRAMEX: sector central completo; organismos y municipios solo con objeto | 220 del sector central en 2026; unas 150 de organismos y municipios con objeto |
+| Chihuahua | VERDE | Contrataciones Abiertas: 215 entes estatales y municipales, con contratos, proveedor y monto | Unas 1,400 licitaciones al año |
+| Puebla | VERDE | Adquisiciones vigentes con calendario de las bases y obra pública estatal | Unas 350 de adquisiciones y 150 a 340 de obra al año |
+| Oaxaca | VERDE | Secretaría de Administración (todas las dependencias) y SINFRA (obra) | Unas 320 y 130 al año |
+| Durango | VERDE | CompraNet Estatal: dependencias, organismos y municipios desde 2017 | Unas 1,000 al año |
+| Zacatecas | VERDE | Función Pública: Administración, Obras, Salud, DIF y otros | Unas 300 al año |
+| Colima | VERDE | SECOP: estatus oficial y fechas de bases, junta, propuestas y fallo | Unas 130 al año |
+| Baja California Sur | VERDE | Secretaría de Finanzas y Administración; fechas del PDF | Desde octubre de 2026; 250 a 300 al año [ESTIMADO] |
+| Baja California | VERDE | Plataforma Integral de Adquisiciones de la Oficialía Mayor | Unas 280 al año |
+| Yucatán | VERDE | Plataforma de Adquisiciones: en proceso con fechas y el año completo | Unas 125 al año |
+| Michoacán | AMARILLO | CompraMich: lista con dependencia y objeto; sin fechas (PDF escaneados) | Unas 200 al año |
+| Hidalgo, San Luis Potosí, Chiapas, Aguascalientes, Morelos, Sinaloa | AMARILLO | Viables con más trabajo (objeto o fechas solo en PDF, o portal por dependencia) | Pendientes |
+| Sonora | AMARILLO | API completa, pero su host lleva guion bajo y OpenSSL no acepta el certificado comodín | Pendiente de decisión |
+| Tamaulipas | ROJO / AMARILLO | Portal con CAPTCHA (no se salta); el Periódico Oficial sí se podría leer | Pendiente |
+| Querétaro | ROJO | Su robots.txt prohíbe toda lectura automática; se respeta | No se lee |
+| Coahuila y Quintana Roo | ROJO | Coahuila con verificación anti-robots; Quintana Roo sin canal central vigente | No se leen |
 | Nuevo León, licitaciones | ROJO | nl.gob.mx rechaza a lectores automáticos (HTTP 403) | No se lee: se respeta el bloqueo |
 | Veracruz y TEPJF | ROJO | Verificación anti-robots (CAPTCHA) | No se lee; lo que publican en el DOF o con dinero federal sí aparece |
 | Tipo de cambio FIX | VERDE | Conversión de contratos en dólares | Serie diaria desde 1991, del repo indicadores-mx |
@@ -78,6 +93,12 @@ Los portales estatales solo muestran lo vigente: lo que sale del listado se cons
 - **Subastas**: `GET https://subasta.nl.gob.mx/monitoreosubastas.asp`, una sola página (cp1252 sin declarar, con comentarios HTML que se quitan) con las 521 subastas desde 2016: número, objeto con "SOLICITADO POR <dependencia>", fecha y las actas en `/docs/{tipo}_{id}.pdf`.
 - **Detalle**: `monitoreopartidassubasta.asp?ids=N`: estatus ("Registro" mientras se inscriben, "Cerrada" al terminar), precio base por partida, ganador con su mejor oferta y proveedores participantes. Con ganador, el monto entra a precios y ganadores igual que CFE. Se lee el de las recientes que no han terminado.
 - **Licitaciones de nl.gob.mx**: responden 403 a un lector que se identifica como tal; no se intenta saltar el bloqueo. Agua y Drenaje de Monterrey publica PDF escaneados.
+
+### Portales estatales con lector genérico
+
+Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán y Michoacán tienen su lector en `src/supplysense/sources/<clave>.py`, con la receta en el docstring de cada módulo. Los de lector genérico exponen `fetch_list` y, si hace falta, `fetch_detail`: el pipeline pide el detalle una sola vez por registro reciente y conserva lo que salió de él. El registro de cada fuente (nombre, reglas de estatus, textos del sitio) está en `src/supplysense/fuentes.py`.
+
+**Acceso desde GitHub Actions**: OAJ, COMPRAMEX (Estado de México) y el Periódico Oficial de Tabasco no responden a los servidores de la actualización diaria. Un portal caído se corta tras dos fallas de red y cada fuente tiene un tope de 12 minutos, así que la corrida sigue; esas fuentes se quedan con su última lectura buena y sus estatus caducan por antigüedad.
 
 ## Organismos fuera de ComprasMX
 

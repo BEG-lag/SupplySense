@@ -69,6 +69,8 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | DOF, tender notices | AMBER | Public tender summaries from bodies outside ComprasMX (universities, INE, Congress, states, cities) |
 | Tabasco, Compranet 3.0 | AMBER | Official status, call PDF (OCR) and contracts with supplier and amount |
 | State of Mexico, COMPRAMEX | AMBER | Central government with official status; agencies and municipalities only when the row carries the purchase object. About 24 requests a day: the site blocks by volume |
+| Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | GREEN | State procurement portals; Chihuahua adds contracts with supplier and amount |
+| Michoacán | AMBER | List with buyer and object; no dates (scanned PDFs) |
 | Veracruz and TEPJF | RED | Behind an anti-bot CAPTCHA (not bypassed); their DOF notices and federal-funded tenders do appear |
 
 Endpoints, formats and quirks are documented in [`docs/fuentes.md`](docs/fuentes.md) (Spanish).

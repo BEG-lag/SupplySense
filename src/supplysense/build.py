@@ -273,8 +273,11 @@ def final_status(rec: dict[str, Any], today: date) -> tuple[str, bool]:
     iso = today.isoformat()
     if rec["fuente"] in STATE_SOURCES and status == "en_evaluacion":
         # En evaluación sin novedad por meses: el procedimiento ya terminó.
-        last = day_of(rec.get("apertura") or rec.get("publicado"))
+        last = day_of(rec.get("apertura") or rec.get("publicado") or rec.get("primera_vez"))
         if last and (today - date.fromisoformat(last)).days > STATE_STALE_DAYS:
+            return "concluida", True
+        year = re.search(r"(20\d{2})\b", rec.get("numero") or "")
+        if not rec.get("apertura") and year and int(year.group(1)) < today.year:
             return "concluida", True
         return status, rec["fuente"] not in OFFICIAL_STATUS and not rec.get("estatus_oficial")
     if rec["fuente"] in STATE_SOURCES and status == "abierta":
@@ -642,7 +645,16 @@ def compact_row(rec: dict[str, Any]) -> list[Any]:
     ]
 
 
-PUBLIC_DROP = {"archivo", "detalle_leido", "fuente_id", "siglas"}
+PUBLIC_DROP = {
+    "archivo",
+    "detalle_leido",
+    "campos_detalle",
+    "fuente_id",
+    "siglas",
+    "convocatoria_archivo",
+    "actas",
+    "documentos",
+}
 CONTRACT_FIELDS = (
     "id",
     "numero_contrato",
