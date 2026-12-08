@@ -1,11 +1,11 @@
 {
   "baja_california": {
     "registros": 535,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "banxico": {
-    "registros": 981,
-    "ultima_ok": "2026-12-06"
+    "registros": 982,
+    "ultima_ok": "2026-12-07"
   },
   "bcs": {
     "error": "bcs: finanzas.bcs.gob.mx no responde: se deja para la siguiente corrida",
@@ -14,41 +14,45 @@
     "ultima_ok": "2026-12-04"
   },
   "campeche": {
+    "error": "campeche: safin.campeche.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-07",
     "registros": 340,
     "ultima_ok": "2026-12-06"
   },
   "cdmx": {
-    "registros": 521,
-    "ultima_ok": "2026-12-06"
+    "registros": 522,
+    "ultima_ok": "2026-12-07"
   },
   "cfe": {
-    "registros": 115330,
-    "ultima_ok": "2026-12-06"
+    "registros": 115384,
+    "ultima_ok": "2026-12-07"
   },
   "chihuahua": {
+    "error": "chihuahua: contrataciones.chihuahua.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-07",
     "registros": 2724,
     "ultima_ok": "2026-12-06"
   },
   "colima": {
-    "registros": 235,
-    "ultima_ok": "2026-12-06"
+    "registros": 238,
+    "ultima_ok": "2026-12-07"
   },
   "comprasmx": {
     "archivos": {
-      "Contratos_ComprasMX_2025.csv": 129112,
-      "Contratos_ComprasMX_2026.csv": 95589,
-      "Expedientes_ComprasMX_2025.csv": 95094,
-      "Expedientes_ComprasMX_2026.csv": 92048
+      "Contratos_ComprasMX_2025.csv": 129218,
+      "Contratos_ComprasMX_2026.csv": 95761,
+      "Expedientes_ComprasMX_2025.csv": 95093,
+      "Expedientes_ComprasMX_2026.csv": 92455
     },
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "dof": {
     "registros": 81,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "durango": {
-    "registros": 2113,
-    "ultima_ok": "2026-12-06"
+    "registros": 2115,
+    "ultima_ok": "2026-12-07"
   },
   "edomex": {
     "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
@@ -57,13 +61,15 @@
     "ultima_ok": "2026-11-26"
   },
   "fix": {
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "guanajuato": {
-    "registros": 2309,
-    "ultima_ok": "2026-12-06"
+    "registros": 2312,
+    "ultima_ok": "2026-12-07"
   },
   "jalisco": {
+    "error": "jalisco: compras.jalisco.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-07",
     "registros": 160,
     "ultima_ok": "2026-12-06"
   },
@@ -75,7 +81,7 @@
   },
   "nuevo_leon": {
     "registros": 523,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "oaj": {
     "error": "oaj: OAJ: el listado vino vacío",
@@ -84,30 +90,30 @@
     "ultima_ok": "2026-11-26"
   },
   "oaxaca": {
-    "error": "oaxaca: Se abandona https://www.oaxaca.gob.mx/administracion/licitaciones/: HTTP 500 en https://www.oaxaca.gob.mx/administracion/licitaciones/",
-    "falla_desde": "2026-12-03",
-    "registros": 728,
-    "ultima_ok": "2026-12-02"
+    "registros": 740,
+    "ultima_ok": "2026-12-07"
   },
   "pemex": {
-    "registros": 11950,
-    "ultima_ok": "2026-12-06"
+    "registros": 11953,
+    "ultima_ok": "2026-12-07"
   },
   "puebla": {
-    "error": "puebla: HTTP 404 en https://licitaciones.puebla.gob.mx/index.php/aquisiciones-bienes-y-servicios/convocatorias-aquisiciones-bienes-y-servicios",
+    "error": "puebla: licitaciones.puebla.gob.mx no responde: se deja para la siguiente corrida",
     "falla_desde": "2026-12-05",
     "registros": 494,
     "ultima_ok": "2026-12-04"
   },
   "tabasco": {
     "registros": 176,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "yucatan": {
     "registros": 249,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-07"
   },
   "zacatecas": {
+    "error": "zacatecas: funcionpublica.zacatecas.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-07",
     "registros": 585,
     "ultima_ok": "2026-12-06"
   }
