@@ -1,11 +1,11 @@
 {
   "baja_california": {
     "registros": 535,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "banxico": {
     "registros": 982,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "bcs": {
     "error": "bcs: finanzas.bcs.gob.mx no responde: se deja para la siguiente corrida",
@@ -14,45 +14,41 @@
     "ultima_ok": "2026-12-04"
   },
   "campeche": {
-    "error": "campeche: safin.campeche.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-07",
     "registros": 340,
-    "ultima_ok": "2026-12-06"
+    "ultima_ok": "2026-12-08"
   },
   "cdmx": {
     "registros": 522,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "cfe": {
-    "registros": 115384,
-    "ultima_ok": "2026-12-07"
+    "registros": 115418,
+    "ultima_ok": "2026-12-08"
   },
   "chihuahua": {
-    "error": "chihuahua: contrataciones.chihuahua.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-07",
-    "registros": 2724,
-    "ultima_ok": "2026-12-06"
+    "registros": 2732,
+    "ultima_ok": "2026-12-08"
   },
   "colima": {
     "registros": 238,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 95761,
+      "Contratos_ComprasMX_2026.csv": 96074,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 92455
+      "Expedientes_ComprasMX_2026.csv": 92923
     },
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "dof": {
-    "registros": 81,
-    "ultima_ok": "2026-12-07"
+    "registros": 93,
+    "ultima_ok": "2026-12-08"
   },
   "durango": {
-    "registros": 2115,
-    "ultima_ok": "2026-12-07"
+    "registros": 2124,
+    "ultima_ok": "2026-12-08"
   },
   "edomex": {
     "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
@@ -61,17 +57,15 @@
     "ultima_ok": "2026-11-26"
   },
   "fix": {
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "guanajuato": {
-    "registros": 2312,
-    "ultima_ok": "2026-12-07"
+    "registros": 2314,
+    "ultima_ok": "2026-12-08"
   },
   "jalisco": {
-    "error": "jalisco: compras.jalisco.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-07",
-    "registros": 160,
-    "ultima_ok": "2026-12-06"
+    "registros": 164,
+    "ultima_ok": "2026-12-08"
   },
   "michoacan": {
     "error": "michoacan: HTTP 403 en https://sip.cadpe.michoacan.gob.mx/api/compramich/procedures/list",
@@ -81,7 +75,7 @@
   },
   "nuevo_leon": {
     "registros": 523,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "oaj": {
     "error": "oaj: OAJ: el listado vino vacío",
@@ -90,31 +84,31 @@
     "ultima_ok": "2026-11-26"
   },
   "oaxaca": {
+    "error": "oaxaca: Se abandona https://www.oaxaca.gob.mx/administracion/licitaciones/: HTTP 500 en https://www.oaxaca.gob.mx/administracion/licitaciones/",
+    "falla_desde": "2026-12-08",
     "registros": 740,
     "ultima_ok": "2026-12-07"
   },
   "pemex": {
-    "registros": 11953,
-    "ultima_ok": "2026-12-07"
+    "registros": 11954,
+    "ultima_ok": "2026-12-08"
   },
   "puebla": {
-    "error": "puebla: licitaciones.puebla.gob.mx no responde: se deja para la siguiente corrida",
+    "error": "puebla: HTTP 404 en https://licitaciones.puebla.gob.mx/index.php/aquisiciones-bienes-y-servicios/convocatorias-aquisiciones-bienes-y-servicios",
     "falla_desde": "2026-12-05",
     "registros": 494,
     "ultima_ok": "2026-12-04"
   },
   "tabasco": {
     "registros": 176,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "yucatan": {
     "registros": 249,
-    "ultima_ok": "2026-12-07"
+    "ultima_ok": "2026-12-08"
   },
   "zacatecas": {
-    "error": "zacatecas: funcionpublica.zacatecas.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-07",
-    "registros": 585,
-    "ultima_ok": "2026-12-06"
+    "registros": 595,
+    "ultima_ok": "2026-12-08"
   }
 }
