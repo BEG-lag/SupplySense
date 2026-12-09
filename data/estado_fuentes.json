@@ -49,10 +49,8 @@
     "ultima_ok": "2026-12-09"
   },
   "edomex": {
-    "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-02",
-    "registros": 370,
-    "ultima_ok": "2026-11-26"
+    "registros": 426,
+    "ultima_ok": "2026-12-09"
   },
   "fix": {
     "ultima_ok": "2026-12-09"
@@ -62,10 +60,8 @@
     "ultima_ok": "2026-12-09"
   },
   "jalisco": {
-    "error": "jalisco: compras.jalisco.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-09",
     "registros": 164,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "michoacan": {
     "error": "michoacan: HTTP 403 en https://sip.cadpe.michoacan.gob.mx/api/compramich/procedures/list",
@@ -78,16 +74,12 @@
     "ultima_ok": "2026-12-09"
   },
   "oaj": {
-    "error": "oaj: OAJ: el listado vino vacío",
-    "falla_desde": "2026-12-02",
-    "registros": 605,
-    "ultima_ok": "2026-11-26"
+    "registros": 626,
+    "ultima_ok": "2026-12-09"
   },
   "oaxaca": {
-    "error": "oaxaca: Se abandona https://www.oaxaca.gob.mx/administracion/licitaciones/: HTTP 500 en https://www.oaxaca.gob.mx/administracion/licitaciones/",
-    "falla_desde": "2026-12-08",
-    "registros": 740,
-    "ultima_ok": "2026-12-07"
+    "registros": 742,
+    "ultima_ok": "2026-12-09"
   },
   "pemex": {
     "registros": 11957,
