@@ -95,10 +95,12 @@ class PoliteClient:
         if self.deadline is not None and time.monotonic() > self.deadline:
             raise FetchError("se acabó el tiempo asignado a esta fuente")
 
-    def _network_failure(self, host: str) -> None:
+    def _network_failure(self, host: str, exc: Exception) -> None:
         self._fails[host] = self._fails.get(host, 0) + 1
         if self._fails[host] >= MAX_HOST_FAILS:
             self._dead.add(host)
+            if "CERTIFICATE_VERIFY_FAILED" in str(exc):
+                raise FetchError(f"{host}: el certificado TLS no se pudo verificar")
             raise FetchError(f"{host} no responde: se deja para la siguiente corrida")
 
     def request(
@@ -115,7 +117,7 @@ class PoliteClient:
             except httpx.HTTPError as exc:
                 error = exc
                 log.warning("%s %s falló (%s), intento %d", method, url, exc, attempt + 1)
-                self._network_failure(host)
+                self._network_failure(host, exc)
             else:
                 self._fails[host] = 0
                 if response.status_code not in RETRY_STATUS:
@@ -182,7 +184,7 @@ class PoliteClient:
                 log.warning("descarga %s falló (%s), intento %d", url, exc, attempt + 1)
                 tmp.unlink(missing_ok=True)
                 if isinstance(exc, httpx.TransportError):
-                    self._network_failure(host)
+                    self._network_failure(host, exc)
             if attempt < self.retries:
                 time.sleep(min(2**attempt * 5, 60))
         raise FetchError(f"Se abandona la descarga de {url}: {error}")

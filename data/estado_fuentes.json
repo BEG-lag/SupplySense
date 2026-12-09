@@ -8,10 +8,8 @@
     "ultima_ok": "2026-12-09"
   },
   "bcs": {
-    "error": "bcs: finanzas.bcs.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-05",
-    "registros": 55,
-    "ultima_ok": "2026-12-04"
+    "registros": 61,
+    "ultima_ok": "2026-12-09"
   },
   "campeche": {
     "registros": 342,

@@ -50,3 +50,13 @@ def test_source_budget_stops_a_slow_source(monkeypatch):
         assert "tiempo" in report.failed["portal"]
         assert client.deadline is None  # el tope no se queda para la siguiente fuente
         assert client.get_ok("https://portal.gob.mx/").text == "ok"
+
+
+def test_certificate_error_is_named(monkeypatch):
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+
+    def handler(request):
+        raise httpx.ConnectError("[SSL: CERTIFICATE_VERIFY_FAILED] unable to get local issuer")
+
+    with _client(handler) as client, pytest.raises(FetchError, match="certificado"):
+        client.get_ok("https://sin-intermedio.gob.mx/")
