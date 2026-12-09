@@ -1,11 +1,11 @@
 {
   "baja_california": {
     "registros": 535,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "banxico": {
-    "registros": 982,
-    "ultima_ok": "2026-12-08"
+    "registros": 983,
+    "ultima_ok": "2026-12-09"
   },
   "bcs": {
     "error": "bcs: finanzas.bcs.gob.mx no responde: se deja para la siguiente corrida",
@@ -14,24 +14,24 @@
     "ultima_ok": "2026-12-04"
   },
   "campeche": {
-    "registros": 340,
-    "ultima_ok": "2026-12-08"
+    "registros": 342,
+    "ultima_ok": "2026-12-09"
   },
   "cdmx": {
-    "registros": 522,
-    "ultima_ok": "2026-12-08"
+    "registros": 524,
+    "ultima_ok": "2026-12-09"
   },
   "cfe": {
-    "registros": 115418,
-    "ultima_ok": "2026-12-08"
+    "registros": 115454,
+    "ultima_ok": "2026-12-09"
   },
   "chihuahua": {
-    "registros": 2732,
-    "ultima_ok": "2026-12-08"
+    "registros": 2737,
+    "ultima_ok": "2026-12-09"
   },
   "colima": {
     "registros": 238,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "comprasmx": {
     "archivos": {
@@ -40,15 +40,15 @@
       "Expedientes_ComprasMX_2025.csv": 95093,
       "Expedientes_ComprasMX_2026.csv": 92923
     },
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "dof": {
     "registros": 93,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "durango": {
-    "registros": 2124,
-    "ultima_ok": "2026-12-08"
+    "registros": 2126,
+    "ultima_ok": "2026-12-09"
   },
   "edomex": {
     "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
@@ -57,13 +57,15 @@
     "ultima_ok": "2026-11-26"
   },
   "fix": {
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "guanajuato": {
     "registros": 2314,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "jalisco": {
+    "error": "jalisco: compras.jalisco.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-09",
     "registros": 164,
     "ultima_ok": "2026-12-08"
   },
@@ -75,7 +77,7 @@
   },
   "nuevo_leon": {
     "registros": 523,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "oaj": {
     "error": "oaj: OAJ: el listado vino vacío",
@@ -90,8 +92,8 @@
     "ultima_ok": "2026-12-07"
   },
   "pemex": {
-    "registros": 11954,
-    "ultima_ok": "2026-12-08"
+    "registros": 11957,
+    "ultima_ok": "2026-12-09"
   },
   "puebla": {
     "registros": 759,
@@ -99,14 +101,14 @@
   },
   "tabasco": {
     "registros": 176,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "yucatan": {
     "registros": 249,
-    "ultima_ok": "2026-12-08"
+    "ultima_ok": "2026-12-09"
   },
   "zacatecas": {
-    "registros": 595,
-    "ultima_ok": "2026-12-08"
+    "registros": 597,
+    "ultima_ok": "2026-12-09"
   }
 }
