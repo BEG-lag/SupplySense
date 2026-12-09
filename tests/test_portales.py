@@ -271,30 +271,51 @@ def test_puebla_lists_and_pdfs():
     from supplysense.sources import puebla
 
     adq = puebla.parse_adquisiciones(read("puebla_adquisiciones.html"))
-    assert len(adq) == 3
-    assert adq[0]["numero"].startswith("GEP-SPFA-")
-    assert adq[0]["comprador"]
-    assert adq[0]["publicado"]
-    assert adq[0]["url"].startswith("https://licitaciones.puebla.gob.mx/images/")
-    assert " " not in adq[0]["url"]
+    assert len(adq) == 3  # solo la tabla estatal: la federal ya está en ComprasMX
+    first = adq[0]
+    assert first["numero"] == "GEP-SPFA-LPN-374-012/2027-A/2026"
+    assert first["comprador"] == "Secretaría de Planeación, Finanzas y Administración"
+    assert first["publicado"] == "2026-12-08"
+    assert first["registro"] == "2026-12-10T16:00:00"  # sin los segundos al azar del portal
+    assert first["aclaraciones"] == "2026-12-16"
+    assert first["apertura"] == "2026-12-21"
+    assert first["apertura_economica"] == "2026-12-28"
+    assert first["fallo"] == "2026-12-30"
+    assert first["url"].endswith("?adq_q=GEP-SPFA-LPN-374-012%2F2027-A%2F2026")
 
-    obra = puebla.parse_obra(read("puebla_obra.html"), {2026})
-    assert obra
-    assert all(r["numero"].startswith("SPFA-") and "-LPE-2026" in r["numero"] for r in obra)
-    assert all(r["url"].endswith(".pdf") for r in obra)
-    assert puebla.parse_obra(read("puebla_obra.html"), {2025}) == []
-
-    cal = puebla.parse_bases(read("puebla_bases_calendario.txt"))
-    assert cal["registro"] == "2026-12-04T16:00:00"
-    assert cal["aclaraciones"] == "2026-12-11T12:30:00"
-    assert cal["apertura"] == "2026-12-16T10:00:00"
-    assert cal["apertura_economica"] == "2026-12-18T16:00:00"
+    obra = puebla.parse_obra(read("puebla_obra.html"))
+    assert len(obra) == 2
+    assert obra[0]["numero"] == "SPFA-OP-LPE-2026-136"
+    assert obra[0]["comprador"].startswith("COMITÉ ADMINISTRADOR POBLANO")
+    assert obra[0]["publicado"] == "2026-12-09"
+    assert obra[0]["registro"] == "2026-12-14"
+    assert obra[0]["apertura"] == "2026-12-17"  # técnica y económica en un solo acto
+    assert "apertura_economica" not in obra[0]
+    assert obra[0]["convocatoria_archivo"].endswith(".pdf")
 
     conv = puebla.parse_obra_pdf(read("puebla_obra_convocatoria.txt") + " Plazo")
     assert conv["titulo"].startswith("CONSTRUCCIÓN DEL EDIFICIO")
-    assert conv["aclaraciones"] == "2026-12-07T16:30:00"
     assert conv["apertura"] == "2026-12-10T10:00:00"
     assert conv["fallo"] == "2026-12-11T16:30:00"
+
+
+def test_puebla_keeps_hours_only_for_the_same_day():
+    from supplysense.sources import puebla
+
+    rec = {"apertura": "2026-12-17", "fallo": "2026-12-20"}
+    puebla.with_hours(
+        rec,
+        {
+            "apertura": "2026-12-17T10:00:00",  # mismo día: se conserva la hora
+            "fallo": "2026-12-18T16:00:00",  # se reprogramó: manda el portal
+            "aclaraciones": "2026-12-14T16:30:00",
+        },
+    )
+    assert rec == {
+        "apertura": "2026-12-17T10:00:00",
+        "fallo": "2026-12-20",
+        "aclaraciones": "2026-12-14T16:30:00",
+    }
 
 
 def test_oaxaca_tables():

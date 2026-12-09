@@ -134,7 +134,7 @@ function Footer() {
           </p>
           {meta && (
             <p className="eyebrow mt-4 flex items-center gap-2">
-              <span className="live" aria-hidden /> Datos al {formatDate(meta.generado)} · cada mañana
+              <span className="live" aria-hidden /> Datos al {formatDate(meta.generado)} · se actualiza cada día
             </p>
           )}
           <InstallButton />

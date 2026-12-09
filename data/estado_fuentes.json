@@ -94,10 +94,8 @@
     "ultima_ok": "2026-12-08"
   },
   "puebla": {
-    "error": "puebla: HTTP 404 en https://licitaciones.puebla.gob.mx/index.php/aquisiciones-bienes-y-servicios/convocatorias-aquisiciones-bienes-y-servicios",
-    "falla_desde": "2026-12-05",
-    "registros": 494,
-    "ultima_ok": "2026-12-04"
+    "registros": 759,
+    "ultima_ok": "2026-12-09"
   },
   "tabasco": {
     "registros": 176,

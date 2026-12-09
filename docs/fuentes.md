@@ -18,7 +18,7 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 | Tabasco | AMARILLO | Compranet 3.0 estatal: estatus oficial, convocatoria y contratos con proveedor e importe | Unas 85 licitaciones al año; objeto y fechas del PDF con OCR |
 | Estado de México | AMARILLO | COMPRAMEX: sector central completo; organismos y municipios solo con objeto | 220 del sector central en 2026; unas 150 de organismos y municipios con objeto |
 | Chihuahua | VERDE | Contrataciones Abiertas: 215 entes estatales y municipales, con contratos, proveedor y monto | Unas 1,400 licitaciones al año |
-| Puebla | VERDE | Adquisiciones vigentes con calendario de las bases y obra pública estatal | Unas 350 de adquisiciones y 150 a 340 de obra al año |
+| Puebla | VERDE | Adquisiciones (página de datos abiertos, con calendario completo) y obra pública estatal (fichas; objeto del PDF) | Unas 350 de adquisiciones y 150 a 340 de obra al año |
 | Oaxaca | VERDE | Secretaría de Administración (todas las dependencias) y SINFRA (obra) | Unas 320 y 130 al año |
 | Durango | VERDE | CompraNet Estatal: dependencias, organismos y municipios desde 2017 | Unas 1,000 al año |
 | Zacatecas | VERDE | Función Pública: Administración, Obras, Salud, DIF y otros | Unas 300 al año |

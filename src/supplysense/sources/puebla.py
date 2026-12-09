@@ -1,14 +1,13 @@
-"""Puebla: licitaciones del gobierno estatal (licitaciones.puebla.gob.mx, Joomla).
+"""Puebla: licitaciones del gobierno estatal (licitaciones.puebla.gob.mx, Joomla, rediseñado en
+diciembre de 2026).
 
-* Adquisiciones: la página de convocatorias trae la sección "Convocatorias y Bases Vigentes", un
-  bloque por licitación con número, dependencia, fecha de publicación, objeto y liga a las bases
-  en PDF. La página 2 de las bases ("CALENDARIO") trae compra de bases, junta, apertura técnica,
-  apertura económica y fallo.
-* Obra pública: acordeón año > mes > "Pública Estatal" o "Pública Federal", con número y liga a la
-  convocatoria en PDF, que trae el objeto y la tabla de fechas (visita, junta, apertura técnica,
-  apertura económica, fallo). Lo federal se deja: está en ComprasMX.
+* Adquisiciones: ``/datos-abiertos`` trae en una sola página la tabla "Procedimientos estatales" del
+  año, con dependencia, objeto y el calendario completo (bases, junta, aperturas y fallo).
+* Obra pública: ``/obra-publica?obr_tipo=estatal`` da fichas (10 por página) con número,
+  dependencia, calendario y la convocatoria en PDF. El objeto solo está en el PDF, que tiene texto.
 
-Los PDF tienen texto. Los nombres de archivo traen espacios y acentos: se codifican.
+Los dos filtran lo estatal; lo federal está en ComprasMX. La liga de cada registro es el buscador
+del portal con su número: los archivos cambian de ruta (las del portal anterior dan 404).
 """
 
 from __future__ import annotations
@@ -17,126 +16,134 @@ import html
 import io
 import logging
 import re
+from datetime import date, timedelta
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from pypdf import PdfReader
 
-from ..dates import MONTHS, from_dmy, from_loose
+from ..dates import from_dmy, from_loose
 from ..http import PoliteClient
 from ..text import clean
 
 BASE = "https://licitaciones.puebla.gob.mx"
-ADQ_URL = (
-    BASE
-    + "/index.php/aquisiciones-bienes-y-servicios/convocatorias-aquisiciones-bienes-y-servicios"
-)
-OBRA_URL = BASE + "/index.php/obra-publica-1/convocatorias-obra-publica"
+DATA_URL = BASE + "/datos-abiertos"
+ADQ_URL = BASE + "/adquisiciones-bienes-y-servicios"
+OBRA_URL = BASE + "/obra-publica"
 LAW_ADQ = "Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público Estatal y Municipal"
 LAW_OBRA = "Ley de Obra Pública y Servicios Relacionados con la Misma para el Estado de Puebla"
-_P = re.compile(r"<p[^>]*>(.*?)</p>", re.S)
-_HREF = re.compile(r'href="([^"]+\.pdf)"', re.I)
-_TOKEN = re.compile(
-    r'uk-accordion-title[^>]*>\s*([^<]+?)\s*</a>|fw-semibold">\s*([^<]+?)\s*</p>|href="([^"]+\.pdf)"',
-    re.I,
-)
+DATE_KEYS = ("registro", "aclaraciones", "apertura", "apertura_economica", "fallo")
+MAX_PAGES = 30
+_ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_CELL = re.compile(r"<t[hd][^>]*>(.*?)</t[hd]>", re.S)
+_CARD = re.compile(r'<article[^>]*class="[^"]*obr-card.*?</article>', re.S)
+_PDF = re.compile(r'href="([^"]+\.pdf)"', re.I)
 
 
 def _text(fragment: str) -> str:
     return clean(html.unescape(re.sub(r"<[^>]+>", " ", fragment))) or ""
 
 
-def _url(href: str) -> str:
-    path = href if href.startswith("/") else "/" + href.split(BASE, 1)[-1].lstrip("/")
-    return BASE + quote(html.unescape(path), safe="/%")
-
-
 def _key(numero: str) -> str:
     return re.sub(r"[^A-Z0-9]+", "-", numero.upper()).strip("-")
 
 
+def _when(value: str) -> str | None:
+    """Fecha del portal, sin los segundos al azar que le agrega ("2026-12-10 16:00:26")."""
+    m = re.match(r"(\d{4}-\d\d-\d\d)(?:[ T](\d\d:\d\d))?", value)
+    if m:
+        return f"{m.group(1)}T{m.group(2)}:00" if m.group(2) else m.group(1)
+    return from_dmy(value) or from_loose(value)
+
+
+def _date_key(label: str) -> str | None:
+    """Campo de calendario que corresponde a un encabezado o renglón del portal."""
+    label = label.lower()
+    if "bases" in label:
+        return "registro" if "inicial" not in label else None
+    if "inscripci" in label:
+        return "registro"
+    if "junta" in label:
+        return "aclaraciones"
+    if "apertura" in label:  # "técnicas y económicas" en un solo acto es la apertura
+        only_economic = re.search(r"econ[óo]mic", label) and "presentaci" not in label
+        return "apertura_economica" if only_economic else "apertura"
+    if "fallo" in label:
+        return "fallo"
+    return None
+
+
+def _record(numero: str, kind: str) -> dict[str, Any]:
+    obra = kind == "obra"
+    query = {"obr_q" if obra else "adq_q": numero}
+    return {
+        "id": f"pue:{_key(numero)}",
+        "fuente": "puebla",
+        "fuente_id": numero,
+        "numero": numero,
+        "entidad": "Puebla",
+        "orden_gobierno": "GEM",
+        "tipo_procedimiento": "Licitación pública estatal" if obra else "Licitación pública",
+        "tipo_contratacion": "Obra pública" if obra else "Adquisiciones",
+        "estatus": "abierta",
+        "ley": LAW_OBRA if obra else LAW_ADQ,
+        "url": f"{OBRA_URL if obra else ADQ_URL}?{urlencode(query)}",
+    }
+
+
 def parse_adquisiciones(page: str) -> list[dict[str, Any]]:
-    start = page.find("Convocatorias y Bases Vigentes")
-    end = page.find("Histórico de", start)
-    section = page[start : end if end > 0 else None] if start >= 0 else ""
+    """Tabla de procedimientos estatales de la página de datos abiertos."""
+    m = re.search(r'<table[^>]*id="[^"]*-estatal"[^>]*>(.*?)</table>', page, re.S)
+    rows = [[_text(c) for c in _CELL.findall(r)] for r in _ROW.findall(m.group(1))] if m else []
+    if not rows:
+        return []
+    header = rows[0]
+    dates = {i: key for i, label in enumerate(header) if (key := _date_key(label))}
+    published = next((i for i, h in enumerate(header) if "PUBLICACI" in h.upper()), None)
     records = []
-    for block in re.findall(r"<div>\s*(<p.*?)<hr", section, re.S):
-        cells = [_text(p) for p in _P.findall(block)]
-        if len(cells) < 4 or not re.search(r"\d", cells[0]):
+    for cells in rows[1:]:
+        if len(cells) < len(header) or not re.search(r"\d", cells[0]):
             continue
-        numero, dependencia, fecha, objeto = cells[:4]
-        pdf = _HREF.search(block)
-        records.append(
-            {
-                "id": f"pue:{_key(numero)}",
-                "fuente": "puebla",
-                "fuente_id": numero,
-                "numero": numero,
-                "titulo": objeto or numero,
-                "comprador": dependencia,
-                "entidad": "Puebla",
-                "orden_gobierno": "GEM",
-                "tipo_procedimiento": "Licitación pública",
-                "tipo_contratacion": "Adquisiciones",
-                "estatus": "abierta",
-                "publicado": from_dmy(fecha),
-                "ley": LAW_ADQ,
-                "url": _url(pdf.group(1)) if pdf else ADQ_URL,
-            }
-        )
+        rec = _record(cells[0], "adq")
+        rec["comprador"] = cells[1]
+        rec["titulo"] = cells[2] or cells[0]
+        if published is not None:
+            rec["publicado"] = _when(cells[published])
+        for i, key in dates.items():
+            if when := _when(cells[i]):
+                rec[key] = when
+        records.append(rec)
     return records
 
 
-def parse_obra(page: str, years: set[int]) -> list[dict[str, Any]]:
-    """Licitaciones de obra estatales de los años pedidos, en el orden del acordeón."""
+def parse_obra(page: str) -> list[dict[str, Any]]:
+    """Fichas de obra pública. El objeto queda pendiente: viene en el PDF de la convocatoria."""
+    page = re.sub(r"<!--.*?-->", "", page, flags=re.S)  # el portal deja duplicados comentados
     records = []
-    year = month = kind = None
-    current: dict[str, Any] | None = None
-    for title, numero, pdf in _TOKEN.findall(page):
-        if title:
-            t = title.strip()
-            if re.fullmatch(r"20\d{2}", t):
-                year = int(t)
-            elif t.lower() in MONTHS:
-                month = MONTHS[t.lower()]
-            elif t.lower().startswith("pública"):
-                kind = t
+    for card in _CARD.findall(page):
+        title = re.search(r'obr-card__title[^"]*">(.*?)</h3>', card, re.S)
+        numero = _text(title.group(1)) if title else ""
+        if not numero:
             continue
-        if numero and year in years and kind and "estatal" in kind.lower():
-            current = {
-                "id": f"pue:{_key(numero)}",
-                "fuente": "puebla",
-                "fuente_id": numero,
-                "numero": numero,
-                "titulo": f"Obra pública {numero}",
-                "comprador": "Secretaría de Planeación, Finanzas y Administración",
-                "unidad": "Dirección de Licitaciones y Contratación de Obra Pública",
-                "entidad": "Puebla",
-                "orden_gobierno": "GEM",
-                "tipo_procedimiento": "Licitación pública estatal",
-                "tipo_contratacion": "Obra pública",
-                "estatus": "abierta",
-                "publicado": f"{year}-{month:02d}-01" if month else None,
-                "ley": LAW_OBRA,
-                "url": OBRA_URL,
-            }
-            records.append(current)
-        elif numero:
-            current = None
-        elif pdf and current is not None and current["url"] == OBRA_URL:
-            current["url"] = _url(pdf)
+        rec = _record(numero, "obra")
+        rec["titulo"] = f"Obra pública {numero}"
+        dep = re.search(r'obr-card__dep[^"]*">(.*?)</p>', card, re.S)
+        rec["comprador"] = _text(dep.group(1)) if dep else None
+        day = re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', card)
+        rec["publicado"] = day.group(1) if day else None
+        pdf = _PDF.search(card)
+        if pdf:
+            rec["convocatoria_archivo"] = quote(html.unescape(pdf.group(1)), safe=":/%")
+        for label, value in re.findall(r'<th scope="row">(.*?)</th>\s*<td>(.*?)</td>', card, re.S):
+            key = _date_key(_text(label))
+            if key and (when := _when(_text(value))):
+                rec[key] = when
+        records.append(rec)
     return records
 
 
-# ── PDF ──────────────────────────────────────────────────────────────────────
+# ── PDF de obra ──────────────────────────────────────────────────────────────
 
-_CAL = {
-    "registro": r"COMPRA DE BASES.{0,120}?HASTA EL (.{10,45}?HORAS)",
-    "aclaraciones": r"JUNTA DE ACLARACIONES EL (.{10,45}?HORAS)",
-    "apertura": r"APERTURA DE PROPUESTAS T[ÉE]CNICAS EL (.{10,45}?HORAS)",
-    "apertura_economica": r"APERTURA DE PROPUESTAS ECON[ÓO]MICAS EL (.{10,45}?HORAS)",
-    "fallo": r"FALLO.{0,80}?HORAS DEL (\d{1,2} DE [A-ZÁÉÍÓÚ]+ DE \d{4})",
-}
 _DMY_TIME = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})")
 _OBRA_KEYS = ("visita", "aclaraciones", "apertura", "apertura_economica", "fallo")
 
@@ -147,18 +154,11 @@ def pdf_text(data: bytes, pages: int = 3) -> str:
     return re.sub(r"\s+", " ", " ".join((p.extract_text() or "") for p in reader.pages[:pages]))
 
 
-def parse_bases(text: str) -> dict[str, str]:
-    """Calendario de las bases de adquisiciones."""
-    out = {}
-    upper = text.upper()
-    for key, pattern in _CAL.items():
-        m = re.search(pattern, upper)
-        if m and (when := from_loose(m.group(1))):
-            out[key] = when
-    return out
-
-
-def parse_obra_pdf(text: str) -> dict[str, Any]:
+def parse_obra_pdf(text: str, numero: str | None = None) -> dict[str, Any]:
+    """Objeto y fechas con hora. Si la convocatoria agrupa varias licitaciones, las de
+    ``numero``."""
+    if numero and (i := text.find(f"No. de Licitación {numero}")) >= 0:
+        text = text[i:]
     out: dict[str, Any] = {}
     m = re.search(
         r"Descripci[óo]n General de la Obra P[úu]blica:\s*(.{10,1500}?)\s*Fechas y horarios", text
@@ -174,7 +174,27 @@ def parse_obra_pdf(text: str) -> dict[str, Any]:
     return out
 
 
-def fetch(client: PoliteClient, years: set[int]) -> list[dict[str, Any]]:
-    records = parse_adquisiciones(client.get_ok(ADQ_URL).text)
-    records += parse_obra(client.get_ok(OBRA_URL).text, years)
+def with_hours(rec: dict[str, Any], known: dict[str, Any]) -> None:
+    """Las fechas del portal mandan (se reprograman), pero suelen venir sin hora: si el PDF o una
+    lectura anterior dan el mismo día con hora, se conserva esa."""
+    for key in DATE_KEYS:
+        new, old = rec.get(key), known.get(key)
+        if old and (not new or (len(new) == 10 and len(old) > 10 and old[:10] == new)):
+            rec[key] = old
+
+
+# ── lectura ──────────────────────────────────────────────────────────────────
+
+
+def fetch(client: PoliteClient, today: date, backfill: bool) -> list[dict[str, Any]]:
+    """Adquisiciones del año y obra de los últimos 75 días (todo el año en la carga inicial)."""
+    records = parse_adquisiciones(client.get_ok(DATA_URL).text)
+    since = "" if backfill else (today - timedelta(days=75)).isoformat()
+    for page in range(1, MAX_PAGES + 1):
+        params = {"obr_tipo": "estatal", "obr_desde": since, "obr_pag": page}
+        found = parse_obra(client.get_ok(OBRA_URL, params=params).text)
+        seen = {r["id"] for r in records}
+        records += [r for r in found if r["id"] not in seen]
+        if len(found) < 10 or all(r["id"] in seen for r in found):
+            break
     return records

@@ -6,7 +6,7 @@
 
 <p><a href="README.md">English</a> · <b>Español</b></p>
 
-**Licitaciones del gobierno de México, con lo que ya se pagó por lo mismo.** Cada mañana
+**Licitaciones del gobierno de México, con lo que ya se pagó por lo mismo.** Cada día
 SupplySense lee todas las convocatorias abiertas del gobierno federal en ComprasMX, más CFE y
 PEMEX, y las cruza con más de 300 mil adjudicaciones: quién ganó, a qué precio y para qué
 comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuente oficial.
@@ -90,7 +90,8 @@ GitHub Actions (06:30 CDMX)
 - **Sin servidor ni base de datos en línea.** El sitio es estático: no hay login, API ni llaves
   que proteger.
 - **Fuentes aisladas y con freno.** Si una fuente falla se conserva lo último bueno; si trae menos
-  del 70% de lo que había, se rechaza. El workflow avisa cuando una fuente lleva 3 días fallando.
+  del 70% de lo que había, se rechaza. Las fuentes caídas se ven en la página
+  de Fuentes; no marcan la corrida como fallida.
 - **Reglas legibles.** Compradores del sector, palabras de contexto, categorías, estatus y
   correcciones manuales viven en [`reglas/`](reglas/) como CSV. Cambiar una regla no exige volver
   a descargar nada: se aplica en `build`.

@@ -436,17 +436,6 @@ def update_chihuahua(
     return procs
 
 
-PUE_FROM_PDF = (
-    "titulo",
-    "registro",
-    "aclaraciones",
-    "apertura",
-    "apertura_economica",
-    "fallo",
-    "detalle_leido",
-)
-
-
 def update_puebla(
     client: PoliteClient,
     procs: dict[str, dict[str, Any]],
@@ -454,35 +443,35 @@ def update_puebla(
     backfill: int = 0,
     max_pdfs: int = 40,
 ) -> dict[str, dict[str, Any]]:
-    """Adquisiciones vigentes y obra estatal del año; fechas (y objeto de obra) del PDF de las
-    recientes, una vez por procedimiento."""
-    years = {today.year, today.year - 1} if backfill else {today.year}
-    fresh = puebla.fetch(client, years)
+    """Adquisiciones y obra estatales; el objeto de cada obra, de su convocatoria en PDF, una sola
+    vez por procedimiento."""
+    fresh = puebla.fetch(client, today, bool(backfill))
     if not fresh:
         raise ValueError("Puebla: el listado vino vacío")
     for rec in fresh:
-        prev = procs.get(rec["id"])
-        if prev and prev.get("detalle_leido"):
-            rec.update({k: prev[k] for k in PUE_FROM_PDF if prev.get(k)})
-    upsert(procs, fresh, today, STATE_KEEP)
-    recent = (today - timedelta(days=75)).isoformat()
+        prev = procs.get(rec["id"]) or {}
+        puebla.with_hours(rec, prev)
+        if rec["titulo"].startswith("Obra pública ") and prev.get("titulo"):
+            rec["titulo"] = prev["titulo"]
+    upsert(procs, fresh, today)
+    # Las ligas del portal anterior (antes del rediseño de diciembre de 2026) ya no existen.
+    for rec in procs.values():
+        if rec["fuente"] == "puebla" and puebla.BASE + "/images/" in rec["url"]:
+            obra = rec["tipo_contratacion"] == "Obra pública"
+            rec["url"] = puebla.OBRA_URL if obra else puebla.ADQ_URL
     pending = [
         procs[r["id"]]
         for r in fresh
-        if not procs[r["id"]].get("detalle_leido")
-        and procs[r["id"]]["url"].lower().endswith(".pdf")
-        and (backfill or (r.get("publicado") or "") >= recent)
+        if r["titulo"].startswith("Obra pública ") and r.get("convocatoria_archivo")
     ]
-    for rec in pending[: max(max_pdfs, 400 if backfill else 0)]:
-        rec["detalle_leido"] = today.isoformat()
+    for rec in pending[:max_pdfs]:
         try:
-            text = puebla.pdf_text(client.get_ok(rec["url"]).content)
+            text = puebla.pdf_text(client.get_ok(rec["convocatoria_archivo"]).content)
         except (FetchError, ValueError):
             continue
-        if rec["tipo_contratacion"] == "Obra pública":
-            rec.update(puebla.parse_obra_pdf(text))
-        else:
-            rec.update(puebla.parse_bases(text))
+        detail = puebla.parse_obra_pdf(text, rec["numero"])
+        rec["titulo"] = detail.get("titulo") or rec["titulo"]
+        puebla.with_hours(rec, detail)
     return procs
 
 

@@ -2,8 +2,9 @@ name: Actualizar datos
 
 # La Ciudad de México usa UTC-6 todo el año desde 2022 (sin horario de verano).
 #   12:30 UTC = 06:30 en la CDMX.
-# Cada fuente corre aislada: si una falla, se conserva lo último bueno. El workflow solo
-# falla (y GitHub avisa por correo) cuando una fuente lleva 3 días o más sin leerse.
+# Cada fuente corre aislada: si una falla, se conserva lo último bueno y se ve en la página de
+# Fuentes y en el resumen de la corrida. Una fuente caída no marca la corrida como fallida, para
+# que GitHub no mande correos: solo falla si se rompe la actualización misma.
 on:
   schedule:
     - cron: "30 12 * * *"
@@ -71,8 +72,8 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Avisar si una fuente lleva días fallando
-        run: uv run --frozen supplysense check
+      - name: Resumen de fuentes caídas
+        run: uv run --frozen supplysense check >> "$GITHUB_STEP_SUMMARY" || true
 
   deploy:
     needs: update

@@ -219,12 +219,11 @@ FUENTES: tuple[Fuente, ...] = (
         "estatal",
         "pue:",
         "https://licitaciones.puebla.gob.mx/",
-        "Licitaciones del gobierno de Puebla: adquisiciones vigentes con dependencia, objeto y "
-        "bases, y obra pública estatal; las fechas de junta, apertura y fallo se leen del "
-        "calendario de las bases y de la convocatoria de obra.",
+        "Licitaciones estatales de Puebla, de adquisiciones y de obra pública, con dependencia, "
+        "objeto y el calendario completo que publica el portal (bases, junta, aperturas y fallo).",
         "Las invitaciones y adjudicaciones no se publican como convocatoria. No hay ganadores por "
-        "procedimiento. Lo de obra con recursos federales se deja porque está en ComprasMX.",
-        liga="Descargar las bases (PDF)",
+        "procedimiento. Lo de recursos federales se deja porque está en ComprasMX.",
+        liga="Ver en Licitaciones Puebla",
         entidad="Puebla",
         prefijo_comprador="pue",
         dias_vigencia=30,

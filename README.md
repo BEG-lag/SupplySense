@@ -89,8 +89,8 @@ GitHub Actions (06:30 Mexico City)
 
 - **No server or online database.** The site is static: no login, API or keys to protect.
 - **Isolated sources with a brake.** A failing source keeps its last good data; a response with
-  less than 70% of the stored records is rejected. The workflow fails, and GitHub emails, when a
-  source has been failing for 3 days.
+  less than 70% of the stored records is rejected. A source that is
+  down shows on the Sources page; it does not mark the run as failed.
 - **Readable rules.** Sector buyers, context words, categories, statuses and manual corrections
   live in [`reglas/`](reglas/) as CSV and are applied at build time, so changing a rule never
   requires re-downloading.

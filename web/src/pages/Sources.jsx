@@ -43,7 +43,7 @@ export default function Sources() {
 
       <Section title="Cómo se arma">
         <ol className="list-decimal space-y-2 pl-5 text-[15px] leading-relaxed text-ink-2">
-          <li>Cada mañana, un proceso automático (GitHub Actions) lee todas las fuentes. Si una falla, se conserva lo último bueno y se avisa al tercer día.</li>
+          <li>Cada día, un proceso automático (GitHub Actions) lee todas las fuentes. Si una falla, se conserva lo último bueno y aquí mismo se ve desde cuándo.</li>
           <li>Los registros se guardan en archivos de texto versionados: cada cambio de una fuente queda en el historial público del repositorio.</li>
           <li>Las reglas son archivos legibles: compradores del sector, palabras de contexto, categorías y correcciones manuales.</li>
           <li>Cada registro lleva una de 35 categorías, en tres grupos: energía y O&amp;G, salud y general. La vertical de energía reúne a CFE, PEMEX, las dependencias del sector y lo que menciona gasoductos, hidrocarburos o refinerías.</li>
