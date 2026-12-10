@@ -8,7 +8,7 @@
     "ultima_ok": "2026-12-09"
   },
   "bcs": {
-    "registros": 61,
+    "registros": 65,
     "ultima_ok": "2026-12-09"
   },
   "campeche": {
@@ -16,15 +16,15 @@
     "ultima_ok": "2026-12-09"
   },
   "cdmx": {
-    "registros": 524,
+    "registros": 539,
     "ultima_ok": "2026-12-09"
   },
   "cfe": {
-    "registros": 115454,
+    "registros": 115484,
     "ultima_ok": "2026-12-09"
   },
   "chihuahua": {
-    "registros": 2737,
+    "registros": 2741,
     "ultima_ok": "2026-12-09"
   },
   "colima": {
@@ -34,9 +34,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 96074,
+      "Contratos_ComprasMX_2026.csv": 96426,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 92923
+      "Expedientes_ComprasMX_2026.csv": 93371
     },
     "ultima_ok": "2026-12-09"
   },
@@ -45,10 +45,12 @@
     "ultima_ok": "2026-12-09"
   },
   "durango": {
-    "registros": 2126,
+    "registros": 2128,
     "ultima_ok": "2026-12-09"
   },
   "edomex": {
+    "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-09",
     "registros": 426,
     "ultima_ok": "2026-12-09"
   },
@@ -56,11 +58,13 @@
     "ultima_ok": "2026-12-09"
   },
   "guanajuato": {
+    "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
+    "falla_desde": "2026-12-09",
     "registros": 2314,
     "ultima_ok": "2026-12-09"
   },
   "jalisco": {
-    "registros": 164,
+    "registros": 168,
     "ultima_ok": "2026-12-09"
   },
   "michoacan": {
@@ -74,15 +78,19 @@
     "ultima_ok": "2026-12-09"
   },
   "oaj": {
+    "error": "oaj: OAJ: el listado vino vacío",
+    "falla_desde": "2026-12-09",
     "registros": 626,
     "ultima_ok": "2026-12-09"
   },
   "oaxaca": {
+    "error": "oaxaca: Se abandona https://www.oaxaca.gob.mx/administracion/licitaciones/: HTTP 500 en https://www.oaxaca.gob.mx/administracion/licitaciones/",
+    "falla_desde": "2026-12-09",
     "registros": 742,
     "ultima_ok": "2026-12-09"
   },
   "pemex": {
-    "registros": 11957,
+    "registros": 11958,
     "ultima_ok": "2026-12-09"
   },
   "puebla": {
