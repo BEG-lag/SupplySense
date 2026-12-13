@@ -34,9 +34,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 97217,
+      "Contratos_ComprasMX_2026.csv": 97327,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 94193
+      "Expedientes_ComprasMX_2026.csv": 94284
     },
     "ultima_ok": "2026-12-12"
   },
@@ -45,7 +45,7 @@
     "ultima_ok": "2026-12-12"
   },
   "durango": {
-    "registros": 2137,
+    "registros": 2139,
     "ultima_ok": "2026-12-12"
   },
   "edomex": {
@@ -106,7 +106,7 @@
     "ultima_ok": "2026-12-12"
   },
   "zacatecas": {
-    "registros": 599,
+    "registros": 602,
     "ultima_ok": "2026-12-12"
   }
 }
