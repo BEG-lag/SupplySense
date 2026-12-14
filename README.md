@@ -72,6 +72,8 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | GREEN | State procurement portals; Chihuahua adds contracts with supplier and amount |
 | Sonora, CompraNet Sonora | GREEN | State and municipal tenders and direct awards since April 2024, with official status; winner and amount only in scanned minutes |
 | Michoacán | AMBER | List with buyer and object; no dates (scanned PDFs) |
+| Zapopan, supplier portal | GREEN | Municipal tenders, active and since 2017 (~8,000), with dates and terms; the description is the budget line |
+| SEAPAL Vallarta | GREEN | Tenders of Puerto Vallarta's water utility, active and expired since 2020, with the call |
 | Veracruz and TEPJF | RED | Behind an anti-bot CAPTCHA (not bypassed); their DOF notices and federal-funded tenders do appear |
 
 Endpoints, formats and quirks are documented in [`docs/fuentes.md`](docs/fuentes.md) (Spanish).

@@ -97,6 +97,10 @@
     "registros": 767,
     "ultima_ok": "2026-12-13"
   },
+  "seapal": {
+    "registros": 432,
+    "ultima_ok": "2026-12-14"
+  },
   "sonora": {
     "registros": 8575,
     "ultima_ok": "2026-12-14"
@@ -112,5 +116,9 @@
   "zacatecas": {
     "registros": 603,
     "ultima_ok": "2026-12-13"
+  },
+  "zapopan": {
+    "registros": 8044,
+    "ultima_ok": "2026-12-14"
   }
 }

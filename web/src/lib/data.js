@@ -3,12 +3,22 @@ import { useEffect, useState } from 'react'
 const BASE = `${import.meta.env.BASE_URL}data/`
 const cache = new Map()
 
-/** Lee un JSON del sitio una sola vez por sesión. */
+/** Texto de un ``.json.gz``: se descomprime aquí salvo que el servidor ya lo haya hecho (se
+ *  revisan los dos primeros bytes de gzip, 1f 8b). */
+export async function gunzipText(buffer) {
+  const bytes = new Uint8Array(buffer)
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return new TextDecoder().decode(bytes)
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).text()
+}
+
+/** Lee un JSON del sitio una sola vez por sesión. Los fragmentos grandes vienen en gzip. */
 export function loadJson(path) {
   if (!cache.has(path)) {
-    const promise = fetch(BASE + path).then((res) => {
+    const promise = fetch(BASE + path).then(async (res) => {
       if (!res.ok) throw new Error(`No se pudo leer ${path} (HTTP ${res.status})`)
-      return res.json()
+      if (!path.endsWith('.gz')) return res.json()
+      return JSON.parse(await gunzipText(await res.arrayBuffer()))
     })
     promise.catch(() => cache.delete(path))
     cache.set(path, promise)
@@ -45,13 +55,13 @@ export async function shardOf(id) {
 
 export async function loadDetail(id) {
   const shard = await shardOf(id)
-  const items = await loadJson(`detalle/${shard}.json`)
+  const items = await loadJson(`detalle/${shard}.json.gz`)
   return items[id] || null
 }
 
 export async function loadCompany(id) {
   const shard = await shardOf(id)
-  const items = await loadJson(`empresas/${shard}.json`)
+  const items = await loadJson(`empresas/${shard}.json.gz`)
   return items[id] || null
 }
 

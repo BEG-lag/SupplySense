@@ -29,6 +29,9 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 | Michoacán | AMARILLO | CompraMich: lista con dependencia y objeto; sin fechas (PDF escaneados) | Unas 200 al año |
 | Hidalgo, San Luis Potosí, Chiapas, Aguascalientes, Morelos, Sinaloa | AMARILLO | Viables con más trabajo (objeto o fechas solo en PDF, o portal por dependencia) | Pendientes |
 | Sonora | VERDE | CompraNet Sonora v2: API pública con estatus oficial; fechas del detalle de lo vigente. El host lleva guion bajo: se verifica la cadena como siempre y el nombre con una regla propia (aprobado por BEG el 14-12-2026) | 8,575 desde abril de 2024 (6,300 adjudicaciones directas sin fecha); unas 30 vigentes |
+| Zapopan | VERDE | Portal de Proveedores: `pagos.zapopan.gob.mx/PortalProveedores/Inicio/listLicitaciones` (activas) y `listFallos?fecha_inicio&fecha_fin` (histórico), JSON sin token | 8,044 desde 2017; sin ganador ni monto; descripción = partida del gasto |
+| SEAPAL Vallarta | VERDE | `www.seapal.gob.mx/concursos-y-licitaciones`: tablas de activas y vencidas en HTML, con fecha de finalización y documentos | 432 desde 2020 |
+| Guadalajara | ROJO | Su sección "Compras y licitaciones" ahora es `contratacionesabiertas.guadalajara.gob.mx:4000`, que no completa la conexión TLS (el navegador marca error de privacidad); las páginas viejas `licitaciones20AA` dan 404 | [BRECHA DE DATO]: no se lee sin certificado válido |
 | Tamaulipas | ROJO / AMARILLO | Portal con CAPTCHA (no se salta); el Periódico Oficial sí se podría leer | Pendiente |
 | Querétaro | ROJO | Su robots.txt prohíbe toda lectura automática; se respeta | No se lee |
 | Coahuila y Quintana Roo | ROJO | Coahuila con verificación anti-robots; Quintana Roo sin canal central vigente | No se leen |

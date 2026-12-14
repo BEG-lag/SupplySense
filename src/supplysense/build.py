@@ -20,6 +20,7 @@ Salida:
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import math
@@ -179,6 +180,15 @@ def shard(key: str) -> str:
 def write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def write_json_gz(path: Path, value: Any) -> None:
+    """JSON comprimido (``.json.gz``) para los fragmentos grandes: detalle, empresas e índice.
+    GitHub Pages admite hasta 1 GB por sitio; comprimidos pesan una quinta parte. El navegador
+    los descomprime (``web/src/lib/data.js``). Sin fecha en la cabecera: salida reproducible."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
 
 
 def fx_rate(fix: dict[str, float], day: str | None) -> float | None:
@@ -760,7 +770,7 @@ def build_site(
         year = (rec.get("publicado") or "0000")[:4]
         by_year[(year, rec.get("sector") or "general")].append(compact_row(rec))
     for (year, sector), rows in by_year.items():
-        write_json(out / "indice" / f"{year}-{sector}.json", rows)
+        write_json_gz(out / "indice" / f"{year}-{sector}.json.gz", rows)
     years_index = sorted({year for year, _ in by_year}, reverse=True)
 
     # Detalle por fragmentos (procedimientos y contratos).
@@ -792,7 +802,7 @@ def build_site(
         item["tipo"] = "contrato"
         shards[shard(c["id"])][c["id"]] = item
     for key, items in shards.items():
-        write_json(out / "detalle" / f"{key}.json", items)
+        write_json_gz(out / "detalle" / f"{key}.json.gz", items)
 
     # Precios.
     tables = price_tables(awards, today, cache_dir)
@@ -925,7 +935,7 @@ def build_site(
     company_index.sort(key=lambda r: (-r[3], r[0]))
     write_json(out / "empresas.json", company_index)
     for key, items in company_shards.items():
-        write_json(out / "empresas" / f"{key}.json", items)
+        write_json_gz(out / "empresas" / f"{key}.json.gz", items)
 
     # Compradores.
     buyer_stats: dict[str, dict[str, Any]] = {

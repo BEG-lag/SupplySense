@@ -52,7 +52,7 @@ export default function Search() {
     if (!meta || filesKey == null) return undefined
     let alive = true
     setState({ records: null, error: null })
-    const files = filesKey === 'abiertas' ? ['abiertas.json'] : filesKey.split(',').filter(Boolean).map((f) => `indice/${f}.json`)
+    const files = filesKey === 'abiertas' ? ['abiertas.json'] : filesKey.split(',').filter(Boolean).map((f) => `indice/${f}.json.gz`)
     Promise.all(files.map(loadJson)).then(
       (chunks) => {
         if (!alive) return

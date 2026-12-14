@@ -34,3 +34,8 @@ export function sourceInfo(meta, key) {
 export function statesWithPortal(meta) {
   return Object.values(meta?.fuentes || {}).filter((f) => f.ambito === 'estatal' && f.entidad).map((f) => f.entidad)
 }
+
+/** Municipios y organismos municipales con su portal integrado. */
+export function municipalSources(meta) {
+  return Object.values(meta?.fuentes || {}).filter((f) => f.ambito === 'municipal').map((f) => f.nombre)
+}

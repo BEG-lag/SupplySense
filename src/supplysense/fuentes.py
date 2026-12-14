@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass
 class Fuente:
     clave: str
     nombre: str
-    ambito: str  # federal | estatal | autonomo | dof
+    ambito: str  # federal | estatal | municipal | autonomo | dof
     id_prefijo: str  # inicio del id de cada registro ("jal:")
     portal: str  # página oficial que se cita
     que: str  # qué aporta
@@ -363,6 +363,34 @@ FUENTES: tuple[Fuente, ...] = (
         entidad="Sonora",
         prefijo_comprador="son",
         estatus_oficial=True,
+    ),
+    Fuente(
+        "zapopan",
+        "Zapopan",
+        "municipal",
+        "zap:",
+        "https://pagos.zapopan.gob.mx/PortalProveedores/Inicio/Licitaciones",
+        "Portal de Proveedores del Gobierno Municipal de Zapopan: licitaciones públicas activas y "
+        "su histórico desde 2017 (unas 800 al año), con fechas de publicación y cierre y las bases "
+        "en PDF.",
+        "La descripción es la partida del gasto; el objeto preciso está en las bases. Sin ganador "
+        "ni monto. El estatus se estima con la fecha de cierre.",
+        liga="Ver las bases",
+        entidad="Jalisco",
+        prefijo_comprador="zap",
+    ),
+    Fuente(
+        "seapal",
+        "SEAPAL Vallarta",
+        "municipal",
+        "seapal:",
+        "https://www.seapal.gob.mx/concursos-y-licitaciones",
+        "Licitaciones del Sistema de Agua Potable, Drenaje y Alcantarillado de Puerto Vallarta: "
+        "activas y vencidas desde 2020, con fecha de cierre, convocatoria y actas.",
+        "Sin fecha de publicación, ganador ni monto. El estatus se estima con la fecha de cierre.",
+        liga="Ver la convocatoria",
+        entidad="Jalisco",
+        prefijo_comprador="seapal",
     ),
     Fuente(
         "michoacan",

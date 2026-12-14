@@ -96,6 +96,20 @@ def test_build_site_end_to_end(tmp_path):
     usd = next(a for a in ganadores["recientes"] if a["id"] == "cmx:c:1")
     assert usd["monto_mxn"] == 1_960_000.0  # 100,000 USD x FIX del 1 de junio
     assert (out / "feed.xml").read_text().count("<entry>") == 2
+    # Detalle, empresas e índice van comprimidos (GitHub Pages admite 1 GB por sitio).
+    import gzip
+
+    shards = sorted((out / "detalle").glob("*.json.gz"))
+    assert shards
+    assert not list((out / "detalle").glob("*.json"))
+    detail = {}
+    for path in shards:
+        detail.update(json.loads(gzip.decompress(path.read_bytes())))
+    assert detail["cfe:900"]["tipo"] == "procedimiento"
+    assert meta["indice_archivos"]
+    for name in meta["indice_archivos"]:
+        assert json.loads(gzip.decompress((out / "indice" / f"{name}.json.gz").read_bytes()))
+    assert list((out / "empresas").glob("*.json.gz"))
 
 
 def test_no_personal_rfc_in_outputs(tmp_path):

@@ -58,6 +58,8 @@ GENERIC_PORTALS = (
     "yucatan",
     "michoacan",
     "sonora",
+    "zapopan",
+    "seapal",
 )
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
