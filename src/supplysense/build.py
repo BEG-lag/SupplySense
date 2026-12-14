@@ -32,7 +32,7 @@ from typing import Any
 
 import duckdb
 
-from . import feeds, fuentes, rules, semantica, store
+from . import antecedentes, feeds, fuentes, rules, semantica, store
 from .dates import day_of
 from .fuentes import FUENTES, POR_CLAVE, PORTALES
 from .sources import comprasmx, pemex
@@ -733,6 +733,7 @@ def build_site(
 
     # Abiertas y similares.
     similar = similar_awards(procs, awards, today)
+    previous = antecedentes.find(procs, awards, today)
     open_recs = sorted(
         (r for r in procs.values() if r["estatus"] == "abierta"),
         key=lambda r: (r.get("publicado") or "", r["id"]),
@@ -762,6 +763,8 @@ def build_site(
         item["tipo"] = "procedimiento"
         if rec["id"] in similar:
             item["similares"] = similar[rec["id"]]
+        if rec["id"] in previous:
+            item["la_vez_pasada"] = previous[rec["id"]]
         if rec["id"] in contracts_by_proc:
             linked = sorted(
                 contracts_by_proc[rec["id"]], key=lambda c: (-(c.get("monto") or 0), c["id"])
@@ -1041,6 +1044,11 @@ def build_site(
             "contratos": len(contracts),
             "adjudicaciones": len(awards),
             "abiertas": len(open_recs),
+            # Abiertas que el mismo comprador ya compró antes (y de cuántas se sabe quién ganó).
+            "con_antecedente": sum(1 for r in open_recs if r["id"] in previous),
+            "con_ganador_previo": sum(
+                1 for r in open_recs if previous.get(r["id"], {}).get("con_ganador")
+            ),
             "nuevas_hoy": new_today,
             "cierran_48h": closing,
             "empresas": len(company_index),

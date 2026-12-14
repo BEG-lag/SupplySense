@@ -9,6 +9,7 @@ import { describePercentile, percentileOf } from '../lib/prices.js'
 import { Button, Card, Empty, Loading, Section, StatusBadge, Tag } from '../ui/index.jsx'
 import { displayTitle } from '../lib/text.js'
 import FollowButton from '../components/FollowButton.jsx'
+import LastTime from '../components/LastTime.jsx'
 import Legal from '../components/Legal.jsx'
 
 function Fact({ label, children }) {
@@ -117,6 +118,8 @@ export default function Tender() {
           o en SISCeP{rec.siscep ? ` (evento ${rec.siscep})` : ''}.
         </p>
       )}
+
+      <LastTime data={rec.la_vez_pasada} meta={meta} />
 
       <Section title="Datos del procedimiento" className="mt-8">
         <dl className="border-t border-line">
