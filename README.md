@@ -72,6 +72,9 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | GREEN | State procurement portals; Chihuahua adds contracts with supplier and amount |
 | Sonora, CompraNet Sonora | GREEN | State and municipal tenders and direct awards since April 2024, with official status; winner and amount only in scanned minutes |
 | Michoacán | AMBER | List with buyer and object; no dates (scanned PDFs) |
+| Sinaloa, CompraNet Sinaloa | AMBER | About 78 state agencies, city halls and water boards since 2012; stage from the published minutes |
+| Hidalgo, public works (SIPDUS) | GREEN | State public works since 2018 with object, bid-document sale and minutes; the central purchasing office not yet |
+| Morelos, Finance and Administration | AMBER | State tenders and invitations of the year; dates only in scanned PDFs |
 | Zapopan, supplier portal | GREEN | Municipal tenders, active and since 2017 (~8,000), with dates and terms; the description is the budget line |
 | SEAPAL Vallarta | GREEN | Tenders of Puerto Vallarta's water utility, active and expired since 2020, with the call |
 | Veracruz and TEPJF | RED | Behind an anti-bot CAPTCHA (not bypassed); their DOF notices and federal-funded tenders do appear |

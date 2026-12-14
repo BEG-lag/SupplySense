@@ -365,6 +365,54 @@ FUENTES: tuple[Fuente, ...] = (
         estatus_oficial=True,
     ),
     Fuente(
+        "sinaloa",
+        "Sinaloa",
+        "estatal",
+        "sin:",
+        "https://compranet.sinaloa.gob.mx/",
+        "CompraNet Sinaloa: licitaciones de unas 78 dependencias estatales, ayuntamientos y "
+        "juntas de agua desde 2012, con su convocatoria y las actas de junta, apertura y fallo.",
+        "Las fechas de junta y apertura solo vienen en los documentos: la etapa sale de las actas "
+        "publicadas y la fecha de alta en el portal se toma como publicación. Sin ganador ni "
+        "monto. Las de más movimiento se leen cada día; el resto, cada semana.",
+        liga="Ver la convocatoria",
+        entidad="Sinaloa",
+        prefijo_comprador="sin",
+        dias_vigencia=20,
+    ),
+    Fuente(
+        "hidalgo",
+        "Hidalgo",
+        "estatal",
+        "hgo:",
+        "https://s-infraestructura.hidalgo.gob.mx/",
+        "Obra pública de la Secretaría de Infraestructura Pública y Desarrollo Urbano Sostenible "
+        "(antes SOPOT) desde 2018: objeto y localidad, venta de bases, bases y actas publicadas.",
+        "Las compras de la Oficialía Mayor (sistema SIOM) traen el objeto solo en PDF y aún no se "
+        "leen. La etapa sale de las actas; sin ganador ni monto.",
+        liga="Bajar las bases",
+        entidad="Hidalgo",
+        prefijo_comprador="hgo",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "morelos",
+        "Morelos",
+        "estatal",
+        "mor:",
+        "https://compras.morelos.gob.mx/procedimientos?tipo=LPN",
+        "Portal de compras de la Secretaría de Administración y Finanzas: licitaciones públicas e "
+        "invitaciones estatales del año, con convocatoria, bases y actas.",
+        "Las fechas solo están en PDF escaneados: la etapa sale de las actas publicadas (apertura, "
+        "fallo). Las invitaciones traen fecha de emisión; las licitaciones, no. Lo anterior a "
+        "2026 está en otro sitio que no se lee.",
+        liga="Ver la convocatoria",
+        entidad="Morelos",
+        prefijo_comprador="mor",
+        estatus_oficial=True,
+        dias_vigencia=20,
+    ),
+    Fuente(
         "zapopan",
         "Zapopan",
         "municipal",

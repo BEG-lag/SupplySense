@@ -72,6 +72,9 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 | Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | VERDE | Portales estatales de compras; Chihuahua trae contratos con proveedor y monto |
 | Sonora, CompraNet Sonora | VERDE | Licitaciones y adjudicaciones directas estatales y municipales desde abril de 2024, con estatus oficial; ganador y monto solo en actas escaneadas |
 | Michoacán | AMARILLO | Lista con dependencia y objeto; sin fechas (PDF escaneados) |
+| Sinaloa, CompraNet Sinaloa | AMARILLO | Unas 78 dependencias estatales, ayuntamientos y juntas de agua desde 2012; la etapa sale de las actas publicadas |
+| Hidalgo, obra pública (SIPDUS) | VERDE | Obra pública estatal desde 2018 con objeto, venta de bases y actas; las compras de Oficialía Mayor aún no |
+| Morelos, compras de Administración y Finanzas | AMARILLO | Licitaciones e invitaciones estatales del año; fechas solo en PDF escaneados |
 | Zapopan, Portal de Proveedores | VERDE | Licitaciones municipales activas y su histórico desde 2017 (unas 8 mil), con fechas y bases; la descripción es la partida del gasto |
 | SEAPAL Vallarta | VERDE | Licitaciones del organismo de agua de Puerto Vallarta, activas y vencidas desde 2020, con convocatoria |
 | Veracruz y TEPJF | ROJO | CAPTCHA anti-robots (no se salta); sus resúmenes en el DOF y lo que pagan con dinero federal sí aparecen |

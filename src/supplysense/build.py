@@ -646,6 +646,12 @@ def similar_awards(
     return result
 
 
+def number_year(rec: dict[str, Any]) -> str:
+    """Año al final del número (``…-2026``, ``…/2025``); si no hay, ``0000``."""
+    m = re.search(r"(20\d{2})\W*$", rec.get("numero") or "")
+    return m.group(1) if m else "0000"
+
+
 def compact_row(rec: dict[str, Any]) -> list[Any]:
     return [
         rec["id"],
@@ -767,8 +773,9 @@ def build_site(
     for rec in sorted(
         procs.values(), key=lambda r: (r.get("publicado") or "", r["id"]), reverse=True
     ):
-        # Sin fecha de publicación (SEAPAL, Colima, Nuevo León…), el año de la apertura.
-        year = (rec.get("publicado") or rec.get("apertura") or "0000")[:4]
+        # Sin fecha de publicación (SEAPAL, Colima, Nuevo León…), el año de la apertura o el
+        # del número ("EA-N25-2026", "ADA-926088944-001-2025").
+        year = (rec.get("publicado") or rec.get("apertura") or "")[:4] or number_year(rec)
         by_year[(year, rec.get("sector") or "general")].append(compact_row(rec))
     for (year, sector), rows in by_year.items():
         write_json_gz(out / "indice" / f"{year}-{sector}.json.gz", rows)

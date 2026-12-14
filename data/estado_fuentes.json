@@ -63,6 +63,10 @@
     "registros": 2314,
     "ultima_ok": "2026-12-09"
   },
+  "hidalgo": {
+    "registros": 2227,
+    "ultima_ok": "2026-12-14"
+  },
   "jalisco": {
     "registros": 175,
     "ultima_ok": "2026-12-13"
@@ -72,6 +76,10 @@
     "falla_desde": "2026-12-03",
     "registros": 440,
     "ultima_ok": "2026-12-02"
+  },
+  "morelos": {
+    "registros": 63,
+    "ultima_ok": "2026-12-14"
   },
   "nuevo_leon": {
     "registros": 525,
@@ -99,6 +107,10 @@
   },
   "seapal": {
     "registros": 432,
+    "ultima_ok": "2026-12-14"
+  },
+  "sinaloa": {
+    "registros": 13179,
     "ultima_ok": "2026-12-14"
   },
   "sonora": {
