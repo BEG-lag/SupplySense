@@ -39,13 +39,15 @@ FUENTES: tuple[Fuente, ...] = (
         "federal",
         "cmx:",
         "https://comprasmx.buengobierno.gob.mx/datos-abiertos",
-        "Todos los expedientes y contratos 2025 y 2026 de la Administración Pública Federal y de "
-        "los estados y municipios cuando usan dinero federal: más de 800 compradores. Los de IMP, "
+        "Todos los expedientes y contratos desde 2025 de la Administración Pública Federal y de "
+        "los estados y municipios cuando usan dinero federal (más de 800 compradores), y el "
+        "histórico de contratos de CompraNet 2023 y 2024. Los de IMP, "
         "CENACE, CENAGAS, SENER, INEEL, ASEA, CNE y CONUEE, y los que hablan de gasoductos, "
         "hidrocarburos o refinerías, forman la vertical de energía.",
         "CFE y PEMEX no publican en ComprasMX. Los archivos son fotos completas de cada año: se "
         "descargan cada día y no se guardan en el repositorio. Vienen en una codificación mixta "
-        "que se corrige al leerlos.",
+        "que se corrige al leerlos. De 2023 y 2024 solo quedan los contratos: se ven los "
+        "procedimientos que terminaron en contrato, sin liga al anuncio, que ya no existe.",
         liga="Ver en ComprasMX",
     ),
     Fuente(
@@ -344,6 +346,23 @@ FUENTES: tuple[Fuente, ...] = (
         entidad="Yucatán",
         prefijo_comprador="yuc",
         dias_vigencia=12,
+    ),
+    Fuente(
+        "sonora",
+        "Sonora",
+        "estatal",
+        "son:",
+        "https://compranetv2.sonora.gob.mx/inicio/portal-licitaciones",
+        "CompraNet Sonora: licitaciones públicas y simplificadas y adjudicaciones directas del "
+        "gobierno estatal, sus organismos y los municipios que lo usan, desde abril de 2024, con "
+        "estatus oficial y fechas de inscripción, junta, apertura y fallo de lo vigente.",
+        "El ganador y el monto solo vienen en actas escaneadas: no se leen. Las adjudicaciones "
+        "directas no traen fecha. El nombre del servidor lleva guion bajo: la conexión verifica "
+        "la cadena de certificados como siempre y el nombre con una regla propia.",
+        liga="Ver en CompraNet Sonora",
+        entidad="Sonora",
+        prefijo_comprador="son",
+        estatus_oficial=True,
     ),
     Fuente(
         "michoacan",

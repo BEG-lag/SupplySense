@@ -1,0 +1,101 @@
+{
+ "mensaje": "¡La información se registro correctamente!",
+ "datos": {
+  "procedimiento": {
+   "id_procedimiento_administrativo": 8416,
+   "id_estatus_procedimiento": 7,
+   "id_tipo_contratacion": 1,
+   "numero_procedimiento": "LPA-926002989-012-2026",
+   "licitacion_recortada": 0,
+   "licitacion_tecnologia": 1,
+   "descripcion_concepto_contratacion": "SERVICIO INTEGRAL PARA LA EMISIÓN DE LICENCIAS DE CONDUCIR PARA EL GOBIERNO DEL ESTADO DE SONORA",
+   "url_archivo_convocatoria": "/data/compranet_docs/173/convocatoria/Resumen convocatoria LPA-926002989-012-2026.pdf",
+   "url_archivo_bases": "/data/compranet_docs/173/base/Bases LPA-926002989-012-20261794252519.pdf",
+   "url_archivo_acta_fallo": "/data/compranet_docs/ACTA_FALLO/5df5d6605a00f681ed95ee72a5297f24/Acta_de_Fallo_LPA-926002989-012-2026-1-3.pdf",
+   "nombre_procedimiento": "Servicios",
+   "nombre_estatus_procedimiento": "Adjudicada",
+   "estilo": "badge bg-success",
+   "nombre_contratacion": "Licitación Pública",
+   "nombre_modalidad": "Electrónica",
+   "costo_inscripcion": "1395.00",
+   "nombre_unidad_responsable": "SECRETARÍA DE HACIENDA",
+   "id_tipo_unidad_responsable": 1,
+   "fecha_publicacion": "2026-11-09 00:00:00",
+   "fecha_limite_inscripcion": "2026-11-23 23:59:59",
+   "fecha_visita_lugar": null,
+   "existen_visitas_adicionales": 0,
+   "descripcion_lugar": "Hoeffer No. 37, Col. Centenario C.P. 83260.",
+   "fecha_junta_aclaraciones": "2026-11-18 11:00:00",
+   "existen_juntas_adicionales": 0,
+   "fecha_apertura": "2026-11-24 11:00:00",
+   "fecha_fallo": "2026-11-27 14:00:00",
+   "fecha_junta_aclaraciones_nueva": "2026-11-18 14:07:37",
+   "fecha_limite_inscripcion_nueva": null,
+   "fecha_apertura_nueva": null,
+   "fecha_inicio_obra_nueva": null,
+   "url_archivo_aviso_diferendo": null,
+   "url_archivo_acto_recepcion": "/data/compranet_docs/ACTA_RECEPCION_APERTURA/22c1b43a5b908782d41d621f22211418/ACTA_APERTURA_LPA-926002989-012-2026.pdf",
+   "costo_inscripcion_aut": null,
+   "archivo_convocatoria": "[OMITIDO: PDF en base64]",
+   "archivo_bases": "[OMITIDO: PDF en base64]"
+  },
+  "anexos": [
+   {
+    "id_anexo_procedimiento": 25110,
+    "id_tipo_archivo": 1,
+    "url_archivo_anexo": "/data/compranet_docs/173/anexos/ANEXO 1 Especificaciones Tecnicas.pdf",
+    "comentarios": "ANEXO 1 - ESPECIFICACIONES TECNICAS",
+    "nombre_tipo_archivo": "ANEXO DE BASES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25111,
+    "id_tipo_archivo": 1,
+    "url_archivo_anexo": "/data/compranet_docs/173/anexos/ANEXO NO. 2 - PROPUESTA TECNICA - LPA-926002989-012-2026.docx",
+    "comentarios": "Anexo 2 Propuesta tecnica",
+    "nombre_tipo_archivo": "ANEXO DE BASES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25112,
+    "id_tipo_archivo": 1,
+    "url_archivo_anexo": "/data/compranet_docs/173/anexos/ANEXO NO. 3 - PROPUESTA ECONÓMICA - LPA-926002989-012-2026.docx",
+    "comentarios": "Anexo 3 Propuesta economica",
+    "nombre_tipo_archivo": "ANEXO DE BASES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25113,
+    "id_tipo_archivo": 1,
+    "url_archivo_anexo": "/data/compranet_docs/173/anexos/ANEXO 4 Evaluacion por puntos y porcentajes.pdf",
+    "comentarios": "ANEXO 4 - EVALUACION POR PUNTOS Y PORCENTAJES",
+    "nombre_tipo_archivo": "ANEXO DE BASES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25114,
+    "id_tipo_archivo": 1,
+    "url_archivo_anexo": "/data/compranet_docs/173/anexos/Formatos1794242209.doc",
+    "comentarios": "Formatos",
+    "nombre_tipo_archivo": "ANEXO DE BASES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25451,
+    "id_tipo_archivo": 2,
+    "url_archivo_anexo": "/data/compranet_docs/RESPUESTA/3c8b967b124915f8a13c9faf5a94c73c/JUNTA_DE_ACLARACIONES.pdf",
+    "comentarios": "",
+    "nombre_tipo_archivo": "ACTA JUNTA DE ACLARACIONES",
+    "caracter": 1
+   },
+   {
+    "id_anexo_procedimiento": 25959,
+    "id_tipo_archivo": 4,
+    "url_archivo_anexo": "/data/compranet_docs/anexos/a7e75cdfcd7f29800543d8d1811a07e0/NOTA_ACLARATORIA.pdf",
+    "comentarios": null,
+    "nombre_tipo_archivo": "NOTA ACLARATORIA",
+    "caracter": 1
+   }
+  ]
+ }
+}

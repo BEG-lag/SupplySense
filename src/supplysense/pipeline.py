@@ -57,6 +57,7 @@ GENERIC_PORTALS = (
     "baja_california",
     "yucatan",
     "michoacan",
+    "sonora",
 )
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
@@ -555,14 +556,14 @@ def update_comprasmx(
 
 
 def ensure_raw(client: PoliteClient, today: date, cache_dir: Path) -> list[str]:
-    """Descarga los archivos de ComprasMX que falten en la caché (para el build)."""
+    """Descarga los archivos de ComprasMX y del histórico de CompraNet que falten en la caché
+    (para el build). Los años cerrados se bajan una sola vez y se quedan en la caché."""
     got = []
-    for year in (today.year - 1, today.year):
-        for kind in ("expedientes", "contratos"):
-            dest = raw_path(cache_dir, kind, year)
-            if not dest.exists():
-                client.download(comprasmx.url(kind, year), dest)
-                got.append(dest.name)
+    for kind, year in comprasmx.raw_files(today.year):
+        dest = raw_path(cache_dir, kind, year)
+        if not dest.exists():
+            client.download(comprasmx.url(kind, year), dest)
+            got.append(dest.name)
     return got
 
 

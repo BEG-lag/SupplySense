@@ -111,6 +111,14 @@ export default function Tender() {
         <FollowButton tipo="licitacion" id={rec.id} nombre={rec.titulo} snapshot={{ estatus: status }} />
       </div>
 
+      {rec.historico && (
+        <p className="mt-4 max-w-3xl rounded-lg bg-subtle p-3 text-[13px] text-ink-2">
+          Histórico de {rec.historico}: el anuncio original ya no está en línea. Los datos vienen del
+          archivo oficial de contratos de ese año, que sigue en los{' '}
+          <a href="https://comprasmx.buengobierno.gob.mx/datos-abiertos" target="_blank" rel="noreferrer" className="text-accent hover:underline">datos abiertos de ComprasMX</a>.
+        </p>
+      )}
+
       {rec.fuente === 'pemex' && (
         <p className="mt-4 max-w-3xl rounded-lg bg-subtle p-3 text-[13px] text-ink-2">
           * PEMEX no publica en datos abiertos la fecha límite del concurso. Lo marcamos como abierto

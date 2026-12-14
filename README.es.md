@@ -57,7 +57,7 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 |---|---|---|
 | CFE, Micrositio de Concursos | VERDE | Unos 115 mil procedimientos desde 2015 con estatus, ganador y monto; de los vigentes, fechas de apertura y fallo |
 | PEMEX, concursos abiertos | VERDE | Unos 12 mil avisos por segmento; PEMEX no publica fecha límite, monto ni ganador |
-| ComprasMX, datos abiertos | VERDE | Todos los expedientes (unos 180 mil) y contratos (unos 220 mil) 2025 y 2026 del gobierno federal y de estados y municipios con dinero federal |
+| ComprasMX, datos abiertos | VERDE | Todos los expedientes (unos 180 mil) y contratos (unos 220 mil) desde 2025 del gobierno federal y de estados y municipios con dinero federal, más el histórico de CompraNet 2023 y 2024 (unos 200 mil procedimientos con 312 mil contratos) |
 | Tipo de cambio FIX | VERDE | Del repo [indicadores-mx](https://github.com/BEG-lag/indicadores-mx), para contratos en dólares |
 | Jalisco, compras estatales | VERDE | Convocatorias del portal de la Secretaría de Administración, con calendario de junta, apertura y fallo |
 | CDMX, Concurso Digital | VERDE | Convocatorias de dependencias locales, con fechas; estatus estimado por fechas |
@@ -70,6 +70,7 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 | Tabasco, Compranet 3.0 | AMARILLO | Estatus oficial, convocatoria en PDF (OCR) y contratos con proveedor e importe |
 | Estado de México, COMPRAMEX | AMARILLO | Sector central con estatus oficial; organismos y municipios solo cuando la fila trae el objeto. Unas 24 peticiones al día: el portal bloquea por volumen |
 | Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | VERDE | Portales estatales de compras; Chihuahua trae contratos con proveedor y monto |
+| Sonora, CompraNet Sonora | VERDE | Licitaciones y adjudicaciones directas estatales y municipales desde abril de 2024, con estatus oficial; ganador y monto solo en actas escaneadas |
 | Michoacán | AMARILLO | Lista con dependencia y objeto; sin fechas (PDF escaneados) |
 | Veracruz y TEPJF | ROJO | CAPTCHA anti-robots (no se salta); sus resúmenes en el DOF y lo que pagan con dinero federal sí aparecen |
 
@@ -133,7 +134,7 @@ Pruebas: `uv run pytest`, `uv run ruff check .`, `cd web && npm test`.
 
 - La clasificación por categoría es por palabras clave: orienta, no es infalible.
 - Un monto de CFE es por procedimiento y puede cubrir varias partidas o ganadores.
-- ComprasMX cubre 2025 y 2026; el histórico más largo de precios es el de CFE (desde 2015).
+- ComprasMX cubre desde 2025 y CompraNet 2023 y 2024 (de esos dos años solo quedan los contratos, así que no aparecen las licitaciones desiertas o canceladas); el histórico más largo de precios es el de CFE (desde 2015).
 - El build lee unos 530 mil registros: tarda unos 4 minutos y usa unos 3.5 GB de memoria.
 - [SUPUESTO] Los 30 días de "abierto" de PEMEX son una estimación; confirma fechas en SISCeP.
 

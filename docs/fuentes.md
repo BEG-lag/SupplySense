@@ -6,7 +6,7 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 |---|---|---|---|
 | CFE, Micrositio de Concursos | VERDE | Convocatorias vigentes, ganadores y montos desde 2015 | 114,970 procedimientos; 608 vigentes en la fuente (406 con apertura aún por venir); 88,153 adjudicados con monto |
 | PEMEX, concursos abiertos | VERDE | Avisos de concursos de PEMEX por segmento | 11,926 avisos desde 2015; sin fecha límite, montos ni ganadores |
-| ComprasMX, datos abiertos | VERDE | Todos los procedimientos y contratos federales (y estatales con dinero federal) | 2025 y 2026: 183 mil expedientes y 222 mil contratos; unos 1,080 abiertos |
+| ComprasMX, datos abiertos | VERDE | Todos los procedimientos y contratos federales (y estatales con dinero federal) | Desde 2025: 183 mil expedientes y 222 mil contratos; unos 1,080 abiertos. Histórico CompraNet 2023 y 2024: 312 mil contratos de unos 200 mil procedimientos (`cnetassets/datos_abiertos_contratos_expedientes/Contratos_CompraNet{año}.csv` en comprasmx.buengobierno.gob.mx; los expedientes de esos años ya no se publican) |
 | Jalisco | VERDE | Compras estatales con recursos propios | Unas 60 abiertas a la vez; historial desde 2022 en el portal |
 | CDMX | VERDE | Concurso Digital: convocatorias de dependencias locales | Unas 1,500 al año [ESTIMADO]; pocas abiertas a la vez |
 | Campeche | AMARILLO | Licitaciones estatales de SAFIN, desde los PDF | 336 convocatorias de 2022 a 2026 |
@@ -28,7 +28,7 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 | Yucatán | VERDE | Plataforma de Adquisiciones: en proceso con fechas y el año completo | Unas 125 al año |
 | Michoacán | AMARILLO | CompraMich: lista con dependencia y objeto; sin fechas (PDF escaneados) | Unas 200 al año |
 | Hidalgo, San Luis Potosí, Chiapas, Aguascalientes, Morelos, Sinaloa | AMARILLO | Viables con más trabajo (objeto o fechas solo en PDF, o portal por dependencia) | Pendientes |
-| Sonora | AMARILLO | API completa, pero su host lleva guion bajo y OpenSSL no acepta el certificado comodín | Pendiente de decisión |
+| Sonora | VERDE | CompraNet Sonora v2: API pública con estatus oficial; fechas del detalle de lo vigente. El host lleva guion bajo: se verifica la cadena como siempre y el nombre con una regla propia (aprobado por BEG el 14-12-2026) | 8,575 desde abril de 2024 (6,300 adjudicaciones directas sin fecha); unas 30 vigentes |
 | Tamaulipas | ROJO / AMARILLO | Portal con CAPTCHA (no se salta); el Periódico Oficial sí se podría leer | Pendiente |
 | Querétaro | ROJO | Su robots.txt prohíbe toda lectura automática; se respeta | No se lee |
 | Coahuila y Quintana Roo | ROJO | Coahuila con verificación anti-robots; Quintana Roo sin canal central vigente | No se leen |

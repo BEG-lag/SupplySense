@@ -57,7 +57,7 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 |---|---|---|
 | CFE, Micrositio de Concursos | GREEN | ~115,000 procedures since 2015 with status, winner and amount; opening and award dates for open ones |
 | PEMEX, open tenders | GREEN | ~12,000 notices by segment; PEMEX publishes no deadline, amount or winner |
-| ComprasMX open data | GREEN | Every 2025 and 2026 procedure (~180,000) and contract (~220,000) of the federal government, and of states and municipalities spending federal funds |
+| ComprasMX open data | GREEN | Every procedure (~180,000) and contract (~220,000) since 2025 of the federal government, and of states and municipalities spending federal funds, plus the CompraNet 2023 and 2024 archive (~200,000 procedures with 312,000 contracts) |
 | FIX exchange rate | GREEN | From [indicadores-mx](https://github.com/BEG-lag/indicadores-mx), for USD contracts |
 | Jalisco, state purchases | GREEN | Calls from the state purchasing portal, with clarification, opening and award dates |
 | Mexico City, Concurso Digital | GREEN | Calls from local agencies, with dates; status estimated from dates |
@@ -70,6 +70,7 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | Tabasco, Compranet 3.0 | AMBER | Official status, call PDF (OCR) and contracts with supplier and amount |
 | State of Mexico, COMPRAMEX | AMBER | Central government with official status; agencies and municipalities only when the row carries the purchase object. About 24 requests a day: the site blocks by volume |
 | Chihuahua, Puebla, Oaxaca, Durango, Zacatecas, Colima, Baja California Sur, Baja California, Yucatán | GREEN | State procurement portals; Chihuahua adds contracts with supplier and amount |
+| Sonora, CompraNet Sonora | GREEN | State and municipal tenders and direct awards since April 2024, with official status; winner and amount only in scanned minutes |
 | Michoacán | AMBER | List with buyer and object; no dates (scanned PDFs) |
 | Veracruz and TEPJF | RED | Behind an anti-bot CAPTCHA (not bypassed); their DOF notices and federal-funded tenders do appear |
 
@@ -124,7 +125,7 @@ Tests: `uv run pytest`, `uv run ruff check .`, `cd web && npm test`.
 
 - Category classification is keyword-based: a guide, not ground truth.
 - A CFE amount is per procedure and may cover several line items or winners.
-- ComprasMX covers 2025 and 2026; the longest price history is CFE's (since 2015).
+- ComprasMX covers 2025 onward and CompraNet 2023 and 2024 (only contracts survive for those two years, so deserted or cancelled tenders are missing); the longest price history is CFE's (since 2015).
 - The build reads ~530,000 records: about 4 minutes and 3.5 GB of memory.
 - The 30-day "open" window for PEMEX is an assumption; confirm dates in SISCeP.
 

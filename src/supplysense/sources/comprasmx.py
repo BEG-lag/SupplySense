@@ -6,6 +6,11 @@ posición. Se leen todos los giros; ``motivo_alcance`` marca los que forman la v
 energía y O&G. Estos archivos son fotos completas de cada año: no se guardan en git, se bajan
 cada día y solo se registra cuándo vimos cada registro por primera vez. No se leen el nombre
 ni el correo del operador del anuncio: son datos de servidores públicos que el sitio no usa.
+
+Histórico: CompraNet dejó de publicar en línea sus expedientes de 2023 y 2024, pero sus
+archivos de contratos siguen en los datos abiertos de ComprasMX (``HIST_BASE``). De cada
+contrato se sacan también el procedimiento que lo originó (título, comprador, fechas) para que
+esos años aparezcan en la búsqueda como procedimientos adjudicados.
 """
 
 from __future__ import annotations
@@ -22,19 +27,35 @@ from ..rules import categorize, normalize_status, scope_reason
 from ..text import clean, decode_mixed, fold, public_rfc, rfc_kind
 
 BASE = "https://upcp-cnetservicios.buengobierno.gob.mx/norah/documentos/recursos/lck/expedientes/obtener/"
+HIST_BASE = "https://comprasmx.buengobierno.gob.mx/cnetassets/datos_abiertos_contratos_expedientes/"
 FILES = {
     "expedientes": "Expedientes_ComprasMX_{year}.csv",
     "contratos": "Contratos_ComprasMX_{year}.csv",
+    "historico": "Contratos_CompraNet{year}.csv",
 }
 REQUIRED = {
     "expedientes": ("codigo del expediente", "institucion", "estatus procedimiento"),
     "contratos": ("codigo del contrato", "codigo del expediente", "proveedor o contratista"),
+    "historico": ("codigo del contrato", "codigo del expediente", "titulo del expediente"),
 }
+# ComprasMX arrancó en 2025; 2023 y 2024 son los contratos de CompraNet (años cerrados).
+FIRST_YEAR = 2025
+HIST_YEARS = (2023, 2024)
+HIST_STATUS = "Con contrato en CompraNet"
 _CODE_LIKE = re.compile(r"^[\w\-/. ]{0,20}\d[\w\-/. ]*$")
 
 
 def url(kind: str, year: int) -> str:
-    return BASE + FILES[kind].format(year=year)
+    return (HIST_BASE if kind == "historico" else BASE) + FILES[kind].format(year=year)
+
+
+def raw_files(today_year: int) -> list[tuple[str, int]]:
+    """Todos los archivos que forman el sitio, del más viejo al más nuevo: el histórico de
+    CompraNet y cada año de ComprasMX hasta el actual."""
+    files = [("historico", year) for year in HIST_YEARS]
+    for year in range(FIRST_YEAR, today_year + 1):
+        files += [("expedientes", year), ("contratos", year)]
+    return files
 
 
 def _key(header: str) -> str:
@@ -165,6 +186,65 @@ def parse_contrato(row: dict[str, str]) -> dict[str, Any] | None:
         "motivo_alcance": motivo,
         "url": clean(row.get("direccion del anuncio")),
     }
+
+
+def parse_history_procedure(row: dict[str, str], year: int) -> dict[str, Any] | None:
+    """El procedimiento de un contrato de CompraNet: ya tiene contrato, así que está adjudicado.
+    El anuncio viejo (upcp-compranet.funcionpublica.gob.mx) ya no existe: no se guarda liga."""
+    codigo = clean(row.get("codigo del expediente"))
+    if not codigo:
+        return None
+    titulo = _title(row, "titulo del expediente", "titulo del contrato", "descripcion del contrato")
+    institucion = clean(row.get("institucion"))
+    siglas = clean(row.get("siglas de la institucion"))
+    motivo = scope_reason(institucion, siglas, titulo or "")
+    tipo_contratacion = clean(row.get("tipo de contratacion"))
+    publicado = (
+        from_local(row.get("fecha de publicacion"))
+        or from_local(row.get("fecha de firma del contrato"))
+        or from_local(row.get("fecha de inicio del contrato"))
+    )
+    return {
+        "id": f"cmx:{codigo}",
+        "fuente": "comprasmx",
+        "fuente_id": codigo,
+        "numero": clean(row.get("numero de procedimiento")) or codigo,
+        "titulo": titulo or codigo,
+        "comprador": institucion,
+        "siglas": siglas,
+        "unidad": clean(row.get("nombre de la uc")),
+        "orden_gobierno": clean(row.get("orden de gobierno")),
+        "tipo_procedimiento": clean(row.get("tipo procedimiento")),
+        "ley": clean(row.get("ley")),
+        "tipo_contratacion": tipo_contratacion,
+        "caracter": clean(row.get("caracter del procedimiento")),
+        "forma": clean(row.get("forma de participacion")),
+        "estatus_fuente": HIST_STATUS,
+        "estatus": "adjudicada",
+        "publicado": publicado,
+        "apertura": from_local(row.get("fecha de apertura")),
+        "fallo": from_local(row.get("fecha de fallo")),
+        "categoria": categorize(titulo or "", tipo_contratacion),
+        "motivo_alcance": motivo,
+        "historico": f"CompraNet {year}",
+    }
+
+
+def parse_history(path: Path, year: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Procedimientos (uno por expediente) y contratos de un archivo histórico de CompraNet."""
+    procs: dict[str, dict[str, Any]] = {}
+    contracts: list[dict[str, Any]] = []
+    for row in read_rows(path, "historico"):
+        contract = parse_contrato(row)
+        if not contract:
+            continue
+        contract["url"] = None
+        contract["historico"] = f"CompraNet {year}"
+        contracts.append(contract)
+        proc = parse_history_procedure(row, year)
+        if proc and proc["id"] not in procs:
+            procs[proc["id"]] = proc
+    return list(procs.values()), contracts
 
 
 def parse_file(path: Path, kind: str) -> list[dict[str, Any]]:

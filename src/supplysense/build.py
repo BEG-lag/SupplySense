@@ -318,22 +318,33 @@ def final_status(rec: dict[str, Any], today: date) -> tuple[str, bool]:
 def load_comprasmx(
     cache_dir: Path, seen: dict[str, str], today: date
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[str]]:
-    """Lee los archivos de ComprasMX de la caché (año anterior y en curso). Devuelve
-    expedientes, contratos y los archivos que faltaban."""
+    """Lee de la caché el histórico de CompraNet (2023 y 2024) y todos los años de ComprasMX,
+    del más viejo al más nuevo: si un expediente aparece en dos archivos, gana el más nuevo.
+    Devuelve expedientes, contratos y los archivos que faltaban."""
     from .pipeline import first_seen, raw_path
 
     procs: list[dict[str, Any]] = []
     contracts: list[dict[str, Any]] = []
     missing: list[str] = []
-    for year in (today.year - 1, today.year):
-        for kind, target in (("expedientes", procs), ("contratos", contracts)):
-            path = raw_path(cache_dir, kind, year)
-            if not path.exists():
-                missing.append(path.name)
-                continue
-            for rec in comprasmx.parse_file(path, kind):
-                rec["primera_vez"] = seen.get(rec["id"]) or first_seen(None, rec, today)
-                target.append(rec)
+    for kind, year in comprasmx.raw_files(today.year):
+        path = raw_path(cache_dir, kind, year)
+        if not path.exists():
+            missing.append(path.name)
+            continue
+        if kind == "historico":
+            hist_procs, hist_contracts = comprasmx.parse_history(path, year)
+            # Nunca cuentan como "nuevas": sin fecha, se fechan al cierre de su año.
+            for rec in (*hist_procs, *hist_contracts):
+                rec["primera_vez"] = (
+                    seen.get(rec["id"]) or day_of(rec.get("publicado")) or (f"{year}-12-31")
+                )
+            procs += hist_procs
+            contracts += hist_contracts
+            continue
+        target = procs if kind == "expedientes" else contracts
+        for rec in comprasmx.parse_file(path, kind):
+            rec["primera_vez"] = seen.get(rec["id"]) or first_seen(None, rec, today)
+            target.append(rec)
     return procs, contracts, missing
 
 

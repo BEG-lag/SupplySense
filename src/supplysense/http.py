@@ -10,11 +10,17 @@
 * Verificación TLS completa con los certificados raíz de certifi más los intermedios oficiales de
   ``certs/`` que algunos servidores de gobierno no envían (por ejemplo RapidSSL TLS RSA CA G1, de
   DigiCert, en finanzas.bcs.gob.mx). No se desactiva ninguna verificación.
+* Hosts oficiales con guion bajo en el nombre (``UNDERSCORE_HOSTS``): OpenSSL no acepta un
+  certificado comodín sobre una etiqueta con "_". Para ellos la cadena se verifica igual que
+  siempre y el nombre se compara contra el certificado con ``wildcard_matches``, que solo suma
+  "_" a los caracteres válidos; si no coincide, la conexión se corta en el saludo TLS, antes de
+  enviar nada.
 """
 
 from __future__ import annotations
 
 import logging
+import re
 import ssl
 import time
 from pathlib import Path
@@ -45,6 +51,48 @@ def ssl_context() -> ssl.SSLContext:
     return context
 
 
+# Aprobado por BEG el 14-12-2026 para Sonora (API de CompraNet Sonora v2).
+UNDERSCORE_HOSTS = frozenset({"compranetv2_2.sonora.gob.mx"})
+_LABEL = re.compile(r"^[a-z0-9_-]+$")
+
+
+def wildcard_matches(hostname: str, cert: dict[str, Any]) -> bool:
+    """¿El nombre coincide con algún DNS del certificado? Igual que OpenSSL (un comodín cubre una
+    sola etiqueta, nunca un dominio de primer nivel), salvo que la etiqueta puede llevar "_"."""
+    host = hostname.lower().rstrip(".")
+    first, _, rest = host.partition(".")
+    for kind, value in cert.get("subjectAltName", ()):
+        name = value.lower().rstrip(".") if kind == "DNS" else ""
+        if not name:
+            continue
+        if name == host:
+            return True
+        wildcard = name.startswith("*.") and rest == name[2:] and rest.count(".") >= 1
+        if wildcard and _LABEL.match(first):
+            return True
+    return False
+
+
+class _UnderscoreSocket(ssl.SSLSocket):
+    def do_handshake(self, block: bool = False) -> None:
+        super().do_handshake(block)
+        if not wildcard_matches(self.server_hostname or "", self.getpeercert() or {}):
+            self.close()
+            raise ssl.SSLCertVerificationError(
+                f"CERTIFICATE_VERIFY_FAILED: {self.server_hostname} no coincide con el certificado"
+            )
+
+
+def underscore_context() -> ssl.SSLContext:
+    """Misma verificación de cadena que ``ssl_context``; el nombre lo revisa
+    ``_UnderscoreSocket`` en vez de OpenSSL."""
+    context = ssl_context()
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_REQUIRED
+    context.sslsocket_class = _UnderscoreSocket
+    return context
+
+
 class FetchError(RuntimeError):
     """Una fuente no se pudo leer; quien llama lo registra y sigue."""
 
@@ -64,13 +112,26 @@ class PoliteClient:
         self._last: dict[str, float] = {}
         self._fails: dict[str, int] = {}
         self._dead: set[str] = set()
-        self._client = httpx.Client(
+        self._timeout = timeout
+        self._transport = transport
+        self._client = self._make_client(ssl_context())
+        self._underscore_client: httpx.Client | None = None
+
+    def _make_client(self, context: ssl.SSLContext) -> httpx.Client:
+        return httpx.Client(
             headers={"User-Agent": USER_AGENT},
-            timeout=httpx.Timeout(timeout, connect=CONNECT_TIMEOUT),
-            verify=ssl_context(),
+            timeout=httpx.Timeout(self._timeout, connect=CONNECT_TIMEOUT),
+            verify=context,
             follow_redirects=True,
-            transport=transport,
+            transport=self._transport,
         )
+
+    def _client_for(self, url: str) -> httpx.Client:
+        if urlsplit(url).hostname not in UNDERSCORE_HOSTS:
+            return self._client
+        if self._underscore_client is None:
+            self._underscore_client = self._make_client(underscore_context())
+        return self._underscore_client
 
     def __enter__(self) -> PoliteClient:
         return self
@@ -80,6 +141,8 @@ class PoliteClient:
 
     def close(self) -> None:
         self._client.close()
+        if self._underscore_client is not None:
+            self._underscore_client.close()
 
     def _wait(self, host: str) -> None:
         last = self._last.get(host)
@@ -113,7 +176,7 @@ class PoliteClient:
             self._check(host)
             self._wait(host)
             try:
-                response = self._client.request(method, url, **kwargs)
+                response = self._client_for(url).request(method, url, **kwargs)
             except httpx.HTTPError as exc:
                 error = exc
                 log.warning("%s %s falló (%s), intento %d", method, url, exc, attempt + 1)
@@ -163,7 +226,7 @@ class PoliteClient:
             self._wait(host)
             tmp = dest.with_suffix(dest.suffix + ".part")
             try:
-                with self._client.stream("GET", url, headers=headers) as response:
+                with self._client_for(url).stream("GET", url, headers=headers) as response:
                     if response.status_code == 304:
                         return None
                     if response.status_code in RETRY_STATUS:

@@ -45,6 +45,10 @@ jobs:
       - name: Leer fuentes oficiales
         run: uv run --frozen supplysense -v update --detalles "${{ inputs.detalles || '150' }}"
 
+      # Años cerrados (CompraNet 2023-2024 y ComprasMX anteriores): se bajan solo si faltan.
+      - name: Bajar archivos que falten
+        run: uv run --frozen supplysense descargar || true
+
       - name: Guardar archivos de ComprasMX
         if: always()
         uses: actions/cache/save@v6
