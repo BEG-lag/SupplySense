@@ -767,7 +767,8 @@ def build_site(
     for rec in sorted(
         procs.values(), key=lambda r: (r.get("publicado") or "", r["id"]), reverse=True
     ):
-        year = (rec.get("publicado") or "0000")[:4]
+        # Sin fecha de publicación (SEAPAL, Colima, Nuevo León…), el año de la apertura.
+        year = (rec.get("publicado") or rec.get("apertura") or "0000")[:4]
         by_year[(year, rec.get("sector") or "general")].append(compact_row(rec))
     for (year, sector), rows in by_year.items():
         write_json_gz(out / "indice" / f"{year}-{sector}.json.gz", rows)

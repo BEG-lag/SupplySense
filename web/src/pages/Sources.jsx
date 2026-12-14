@@ -11,7 +11,7 @@ export default function Sources() {
       <PageHeader eyebrow="Fuentes y método" title="De dónde sale cada dato">
         SupplySense no inventa ni estima convocatorias: reúne lo que publican ComprasMX, CFE, PEMEX,
         los portales de compras de {statesWithPortal(meta).length} estados ({statesWithPortal(meta).join(', ')}),
-        {municipalSources(meta).length > 0 && <> los de {municipalSources(meta).join(' y ')},</>}
+        {municipalSources(meta).length > 0 && <> los de {municipalSources(meta).join(' y ')},{' '}</>}
         Banxico, el Poder Judicial y la sección de concursos del DOF, lo ordena y lo cruza. Cada
         registro liga a su fuente oficial.
       </PageHeader>
