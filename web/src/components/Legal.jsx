@@ -52,7 +52,7 @@ function lawFor(rec, meta) {
       nota: 'Compra con recursos estatales: aplica la ley local de adquisiciones, no la federal. Revisa en la convocatoria el fundamento exacto.',
     }
   }
-  if (ambito === 'municipal') {
+  if (ambito === 'municipal' || (rec.orden_gobierno === 'Municipal' && ambito === 'estatal')) {
     return {
       nombre: rec.ley || `Reglamento de compras de ${rec.comprador_nombre || 'el municipio'}`,
       nota: 'Compra municipal: aplica el reglamento de adquisiciones del municipio o del organismo y, en lo que no prevé, la ley estatal. Revisa en la convocatoria el fundamento exacto.',
