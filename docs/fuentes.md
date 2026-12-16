@@ -15,7 +15,7 @@ Cada registro del sitio liga a su fuente oficial. Este documento dice de dónde 
 | Banxico | VERDE | Licitaciones e invitaciones con calendario de etapas | 923 procedimientos desde 2021 |
 | Poder Judicial (OAJ) | VERDE | Convocatorias de Recursos Materiales e Inmuebles; compra también para SCJN y TEPJF | Unas 90 al año |
 | DOF, sección de concursos | AMARILLO | Resúmenes de licitaciones públicas de quien no publica en ComprasMX (universidades, INE, Diputados, estados, municipios) | 60 a 140 notas por edición, la mayoría ya en ComprasMX |
-| Tabasco | AMARILLO | Compranet 3.0 estatal: estatus oficial, convocatoria y contratos con proveedor e importe | Unas 85 licitaciones al año; objeto y fechas del PDF con OCR |
+| Tabasco | AMARILLO | Compranet 3.0 estatal: estatus oficial, convocatoria y contratos con proveedor e importe | Unas 85 licitaciones al año; objeto y fechas del PDF con OCR. Compranet casi no recibe convocatorias nuevas (ninguna en diciembre de 2026) y aún no tiene ejercicio 2027; las nuevas salen en el Periódico Oficial (`tabasco.gob.mx/PeriodicoOficial/resultado/LICITACI/0`), que responde desde México pero no desde GitHub (se agota el tiempo en cada corrida). [BRECHA DE DATO] mientras no se lea desde México |
 | Estado de México | AMARILLO | COMPRAMEX: sector central completo; organismos y municipios solo con objeto | 220 del sector central en 2026; unas 150 de organismos y municipios con objeto |
 | Chihuahua | VERDE | Contrataciones Abiertas: 215 entes estatales y municipales, con contratos, proveedor y monto | Unas 1,400 licitaciones al año |
 | Puebla | VERDE | Adquisiciones (página de datos abiertos, con calendario completo) y obra pública estatal (fichas; objeto del PDF) | Unas 350 de adquisiciones y 150 a 340 de obra al año |

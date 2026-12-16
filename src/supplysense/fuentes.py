@@ -168,8 +168,10 @@ FUENTES: tuple[Fuente, ...] = (
         "Anticorrupción y Buen Gobierno de Tabasco: estatus oficial, convocatoria y, cuando hay "
         "contrato, proveedor e importe. El objeto y la publicación salen del Periódico Oficial.",
         "La mayoría de las convocatorias son escaneos sin texto: si la nota del Periódico Oficial "
-        "no casa por número o consecutivo, queda como «Licitación <número> de <convocante>». El "
-        "importe de los contratos viene con IVA; en precios se le quita el 16%.",
+        "no casa por número o consecutivo, queda como «Licitación <número> de <convocante>». "
+        "Varias dependencias publican convocatorias solo en el Periódico Oficial y no en "
+        "Compranet, y el Periódico Oficial no responde a la actualización automática: esas no se "
+        "ven. El importe de los contratos viene con IVA; en precios se le quita el 16%.",
         liga="Descargar la convocatoria (PDF)",
         entidad="Tabasco",
         prefijo_comprador="tab",
