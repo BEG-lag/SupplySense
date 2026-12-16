@@ -65,6 +65,15 @@ GENERIC_PORTALS = (
     "morelos",
     "chiapas",
     "slp",
+    "aguascalientes",
+    "nayarit",
+    "tlaxcala",
+    "queretaro",
+    "coahuila",
+    "tamaulipas",
+    "veracruz",
+    "guerrero",
+    "quintana_roo",
 )
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
@@ -511,11 +520,17 @@ def update_portal(
     # En la carga inicial también solo lo reciente (120 días), con tope, para no cargar al portal.
     days = 120 if backfill else getattr(module, "DETAIL_DAYS", 45)
     since = (today - timedelta(days=days)).isoformat()
+    # Con DETAIL_UNDATED, lo que la lista no fecha también se lee (una vez): la fecha sale del
+    # detalle (Aguascalientes).
+    undated = getattr(module, "DETAIL_UNDATED", False)
     pending = [
         procs[r["id"]]
         for r in fresh
         if not procs[r["id"]].get("detalle_leido")
-        and (r.get("publicado") or r.get("apertura") or "") >= since
+        and (
+            (r.get("publicado") or r.get("apertura") or "") >= since
+            or (undated and not (r.get("publicado") or r.get("apertura")))
+        )
     ]
     for rec in pending[: 150 if backfill else max_details]:
         rec["detalle_leido"] = today.isoformat()

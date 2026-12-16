@@ -445,6 +445,151 @@ FUENTES: tuple[Fuente, ...] = (
         dias_vigencia=15,
     ),
     Fuente(
+        "aguascalientes",
+        "Aguascalientes",
+        "estatal",
+        "ags:",
+        "https://eservicios2.aguascalientes.gob.mx/sae/ConvocatoriasAnexos/Default.aspx",
+        "Licitaciones públicas e invitaciones de la Dirección General de Adquisiciones de la "
+        "Secretaría de Administración, con convocatoria y actas; de lo abierto, objeto, área "
+        "requirente y calendario tomados de la convocatoria.",
+        "El portal solo muestra el año en curso. El ganador solo está en actas escaneadas. La "
+        "obra pública (SOP) no se lee: su sitio no deja ver su robots.txt.",
+        liga="Ver la convocatoria",
+        entidad="Aguascalientes",
+        prefijo_comprador="ags",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "nayarit",
+        "Nayarit",
+        "estatal",
+        "nay:",
+        "https://periodicooficial.nayarit.gob.mx/publicaciones",
+        "Convocatorias de licitación publicadas en el Periódico Oficial desde 2025: sobre todo del "
+        "Instituto de Adquisiciones (INAAPS), que compra para las dependencias, y de algunos "
+        "ayuntamientos; objeto, junta y apertura tomados del PDF.",
+        "El portal del gobierno rechaza a lectores automáticos y se respeta. No hay fallo, "
+        "ganador ni monto, y las invitaciones no se publican.",
+        liga="Ver el Periódico Oficial (PDF)",
+        entidad="Nayarit",
+        prefijo_comprador="nay",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "tlaxcala",
+        "Tlaxcala",
+        "estatal",
+        "tlax:",
+        "https://publicaciones.tlaxcala.gob.mx/",
+        "Licitaciones públicas publicadas en el Periódico Oficial del Estado desde 2024; hoy son "
+        "del Poder Judicial del estado.",
+        "El Ejecutivo no publica en ningún canal legible sus licitaciones con recursos propios "
+        "(lo que licita con ley federal llega por ComprasMX). Sin ganador ni monto.",
+        liga="Ver el Periódico Oficial (PDF)",
+        entidad="Tlaxcala",
+        prefijo_comprador="tlax",
+        dias_vigencia=20,
+    ),
+    Fuente(
+        "queretaro",
+        "Querétaro",
+        "estatal",
+        "qro:",
+        "https://ceiqro.queretaro.gob.mx/",
+        "Licitaciones de la Comisión Estatal de Infraestructura desde 2025: obra pública con "
+        "objeto, venta de bases, junta, apertura y fallo tomados de la convocatoria, y "
+        "adquisiciones e invitaciones restringidas con su objeto.",
+        "El portal de compras del gobierno prohíbe la lectura automática en su robots.txt y se "
+        "respeta; La Sombra de Arteaga no publica convocatorias. Falta la compra central de "
+        "Oficialía Mayor. Sin ganador ni monto.",
+        liga="Ver la convocatoria",
+        entidad="Querétaro",
+        prefijo_comprador="qro",
+        dias_vigencia=20,
+    ),
+    Fuente(
+        "coahuila",
+        "Coahuila",
+        "estatal",
+        "coah:",
+        "https://periodico.segobcoahuila.gob.mx/",
+        "Licitaciones públicas que se publican en el Periódico Oficial desde 2025 (obra de "
+        "Infraestructura, agua, Instituto Electoral y municipios), con número, convocante y "
+        "fecha del índice mensual.",
+        "Finanzas protege su portal con verificación anti-robots y no se salta. Los ejemplares "
+        "son escaneos: el objeto y las fechas no se leen. El Periódico trae solo una parte de "
+        "las licitaciones.",
+        liga="Ver el Periódico Oficial (PDF)",
+        entidad="Coahuila",
+        prefijo_comprador="coah",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "tamaulipas",
+        "Tamaulipas",
+        "estatal",
+        "tam:",
+        "https://po.tamaulipas.gob.mx/",
+        "Convocatorias de licitación del Periódico Oficial (Administración, Obras Públicas, DIF, "
+        "ITIFE, Poder Judicial y ayuntamientos), con convocante, número y objeto del sumario de "
+        "cada ejemplar; de Administración, también junta, apertura y fallo.",
+        "El portal de compras tiene CAPTCHA y el de Obras Públicas verificación anti-robots: no "
+        "se leen. Sin ganador ni monto.",
+        liga="Ver el Periódico Oficial (PDF)",
+        entidad="Tamaulipas",
+        prefijo_comprador="tam",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "veracruz",
+        "Veracruz",
+        "estatal",
+        "ver:",
+        "https://www.editoraveracruz.gob.mx/consulta_publica/index",
+        "Convocatorias de licitación publicadas en la Gaceta Oficial desde diciembre de 2025 "
+        "(Infraestructura y Obras Públicas, Finanzas, Salud, Universidad Veracruzana, Fiscalía, "
+        "Poder Judicial y ayuntamientos), con número, objeto y dependencia del sumario; junta, "
+        "apertura y fallo del PDF.",
+        "El portal de compras tiene CAPTCHA y no se toca. Las invitaciones no se publican en la "
+        "Gaceta. Sin ganador ni monto.",
+        liga="Ver la Gaceta Oficial (PDF)",
+        entidad="Veracruz",
+        prefijo_comprador="ver",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "guerrero",
+        "Guerrero",
+        "estatal",
+        "gro:",
+        "https://compranet.guerrero.gob.mx/expedientespublicos.aspx",
+        "CompraNet-Guerrero: licitaciones e invitaciones de dependencias, organismos y algunos "
+        "municipios desde 2019, con objeto, dependencia, fecha de publicación y estatus oficial "
+        "(vigente, por adjudicar, adjudicado, cancelado).",
+        "No trae fechas de junta, apertura ni fallo, ganador ni monto; algunos expedientes se "
+        "quedan como vigentes por años, así que el estatus se estima con la publicación.",
+        liga="Ver en CompraNet-Guerrero",
+        entidad="Guerrero",
+        prefijo_comprador="gro",
+        dias_vigencia=20,
+    ),
+    Fuente(
+        "quintana_roo",
+        "Quintana Roo",
+        "estatal",
+        "qroo:",
+        "https://sefiplan.qroo.gob.mx/site/Licitacionesfp",
+        "Licitaciones de la Secretaría de Finanzas y Planeación (SEFIPLAN), con objeto, fecha "
+        "límite de registro y costo de la convocatoria.",
+        "Solo trae de 2019 a marzo de 2024: el sistema central de licitaciones y el Periódico "
+        "Oficial no responden [BRECHA DE DATO]. Se revisa cada día por si vuelve a publicar.",
+        liga="Ver en SEFIPLAN",
+        entidad="Quintana Roo",
+        prefijo_comprador="qroo",
+        dias_vigencia=15,
+    ),
+    Fuente(
         "zapopan",
         "Zapopan",
         "municipal",

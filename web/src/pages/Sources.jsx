@@ -10,7 +10,7 @@ export default function Sources() {
     <>
       <PageHeader eyebrow="Fuentes y método" title="De dónde sale cada dato">
         SupplySense no inventa ni estima convocatorias: reúne lo que publican ComprasMX, CFE, PEMEX,
-        los portales de compras de {statesWithPortal(meta).length} estados ({statesWithPortal(meta).join(', ')}),
+        los portales de compras o periódicos oficiales de {statesWithPortal(meta).length} estados ({statesWithPortal(meta).join(', ')}),
         {municipalSources(meta).length > 0 && <> los de {municipalSources(meta).join(' y ')},{' '}</>}
         Banxico, el Poder Judicial y la sección de concursos del DOF, lo ordena y lo cruza. Cada
         registro liga a su fuente oficial.
@@ -59,7 +59,7 @@ export default function Sources() {
         <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-2">
           <li>La clasificación por categoría es por palabras clave: es buena para orientarse, no infalible. Lo que no encaja queda en “Otros”.</li>
           <li>Un monto adjudicado por procedimiento puede cubrir varias partidas o ganadores; compárese con cuidado.</li>
-          <li>Estados y municipios: aparecen sus compras con dinero federal (ComprasMX), sus licitaciones públicas resumidas en el DOF y, en {statesWithPortal(meta).length} estados, las de su portal propio. Las invitaciones y adjudicaciones con recursos propios de los demás estados aún no.</li>
+          <li>Estados y municipios: aparecen sus compras con dinero federal (ComprasMX), sus licitaciones públicas resumidas en el DOF y, en {statesWithPortal(meta).length} estados, las de su portal propio o su periódico oficial. Varias de esas fuentes cubren solo una parte: cada una dice sus límites abajo.</li>
         </ul>
       </Section>
 

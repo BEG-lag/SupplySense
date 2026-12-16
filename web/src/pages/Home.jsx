@@ -21,7 +21,7 @@ function SearchHero({ meta }) {
       {meta && (
         <p className="eyebrow mx-auto mb-7 inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5">
           <span className="live" aria-hidden />
-          <span className="text-accent">{formatNumber(meta.totales.abiertas)}</span> convocatorias abiertas · {Object.keys(meta.fuentes).length} fuentes oficiales, {statesWithPortal(meta).length} estados con portal propio
+          <span className="text-accent">{formatNumber(meta.totales.abiertas)}</span> convocatorias abiertas · {Object.keys(meta.fuentes).length} fuentes oficiales, {statesWithPortal(meta).length} estados con fuente propia
         </p>
       )}
       <h1 className="text-[38px] leading-[1] tracking-[-0.05em] sm:text-[60px]">
@@ -29,8 +29,8 @@ function SearchHero({ meta }) {
       </h1>
       <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">
         Cada día reunimos las convocatorias abiertas de todo el gobierno federal en ComprasMX,
-        más CFE, PEMEX, {meta ? statesWithPortal(meta).length : 'los'} portales estatales, Banxico, el Poder Judicial y los resúmenes del
-        DOF, y las cruzamos con más de 300 mil adjudicaciones: quién ganó, a qué precio y para
+        más CFE, PEMEX, fuentes de {meta ? statesWithPortal(meta).length : 'los'} estados, Banxico, el Poder Judicial y los resúmenes del
+        DOF, y las cruzamos con más de 600 mil adjudicaciones: quién ganó, a qué precio y para
         qué comprador.
       </p>
       <form
@@ -135,7 +135,7 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             ['Encontrar convocatorias', 'Busca por lo que vendes en más de 800 dependencias federales, CFE, PEMEX y tres estados. Filtra por estado, categoría, comprador y sector.', '/buscar?estatus=abierta', 'Buscar'],
-            ['Saber cuánto se ha pagado', 'Percentiles de precio en 35 categorías con más de 300 mil adjudicaciones, y un comparador para ver dónde cae tu monto.', '/precios', 'Ver precios'],
+            ['Saber cuánto se ha pagado', 'Percentiles de precio en 35 categorías con más de 600 mil adjudicaciones, y un comparador para ver dónde cae tu monto.', '/precios', 'Ver precios'],
             ['Ver quién gana', 'Ganadores recientes, 60 mil empresas con su historial y la concentración de cada mercado.', '/ganadores', 'Ver ganadores'],
           ].map(([title, text, to, cta]) => (
             <Card key={title} className="flex flex-col p-5">

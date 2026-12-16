@@ -1,4 +1,8 @@
 {
+  "aguascalientes": {
+    "registros": 122,
+    "ultima_ok": "2026-12-15"
+  },
   "baja_california": {
     "registros": 538,
     "ultima_ok": "2026-12-15"
@@ -30,6 +34,10 @@
   "chihuahua": {
     "registros": 2751,
     "ultima_ok": "2026-12-15"
+  },
+  "coahuila": {
+    "registros": 62,
+    "ultima_ok": "2026-12-16"
   },
   "colima": {
     "registros": 243,
@@ -67,6 +75,10 @@
     "registros": 2314,
     "ultima_ok": "2026-12-09"
   },
+  "guerrero": {
+    "registros": 557,
+    "ultima_ok": "2026-12-16"
+  },
   "hidalgo": {
     "registros": 2227,
     "ultima_ok": "2026-12-15"
@@ -83,6 +95,10 @@
   },
   "morelos": {
     "registros": 63,
+    "ultima_ok": "2026-12-15"
+  },
+  "nayarit": {
+    "registros": 733,
     "ultima_ok": "2026-12-15"
   },
   "nuevo_leon": {
@@ -109,6 +125,14 @@
     "registros": 773,
     "ultima_ok": "2026-12-15"
   },
+  "queretaro": {
+    "registros": 149,
+    "ultima_ok": "2026-12-16"
+  },
+  "quintana_roo": {
+    "registros": 28,
+    "ultima_ok": "2026-12-16"
+  },
   "seapal": {
     "registros": 432,
     "ultima_ok": "2026-12-15"
@@ -130,6 +154,18 @@
   "tabasco": {
     "registros": 176,
     "ultima_ok": "2026-12-15"
+  },
+  "tamaulipas": {
+    "registros": 95,
+    "ultima_ok": "2026-12-16"
+  },
+  "tlaxcala": {
+    "registros": 21,
+    "ultima_ok": "2026-12-15"
+  },
+  "veracruz": {
+    "registros": 98,
+    "ultima_ok": "2026-12-16"
   },
   "yucatan": {
     "registros": 249,

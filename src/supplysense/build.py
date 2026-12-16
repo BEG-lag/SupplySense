@@ -297,7 +297,9 @@ def final_status(rec: dict[str, Any], today: date) -> tuple[str, bool]:
         if rec.get("fallo") and rec["fallo"][:10] < iso:
             return "concluida", True
         if rec.get("apertura") and rec["apertura"][:10] < iso:
-            return "en_evaluacion", True
+            # La fuente nunca lo cerró (Periódico Oficial): pasado el plazo, concluida.
+            days = (today - date.fromisoformat(rec["apertura"][:10])).days
+            return ("concluida" if days > STATE_STALE_DAYS else "en_evaluacion"), True
         if rec.get("apertura"):
             return "abierta", estimated
         if official:  # la fuente dice que está vigente y no da fecha de apertura

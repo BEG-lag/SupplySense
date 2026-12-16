@@ -1,0 +1,32 @@
+[
+ {
+  "resultadoId": 359,
+  "ejercicio": 2026,
+  "tipo": "OBRA PÚBLICA",
+  "numero": 4,
+  "periodo": "FEBRERO",
+  "usuario": "[OMITIDO]",
+  "link": "Files/resultados_licitaciones/2026/LP-FAFEF 2026-001-2026.pdf",
+  "estatus": "AC"
+ },
+ {
+  "resultadoId": 360,
+  "ejercicio": 2026,
+  "tipo": "OBRA PÚBLICA",
+  "numero": 5,
+  "periodo": "ABRIL",
+  "usuario": "[OMITIDO]",
+  "link": "Files/resultados_licitaciones/2026/LP-INCENTIVOS 2026-002-2026.pdf",
+  "estatus": "AC"
+ },
+ {
+  "resultadoId": 999,
+  "ejercicio": 2025,
+  "tipo": "OBRA PÚBLICA",
+  "numero": 99,
+  "periodo": "MAYO",
+  "usuario": "[OMITIDO]",
+  "link": "Files/resultados_licitaciones/2025/archivo.php",
+  "estatus": "AC"
+ }
+]

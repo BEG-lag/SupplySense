@@ -79,7 +79,8 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | San Luis Potosí, official gazette | AMBER | State and municipal calls since 2024; the object comes from the PDF when it has text |
 | Zapopan, supplier portal | GREEN | Municipal tenders, active and since 2017 (~8,000), with dates and terms; the description is the budget line |
 | SEAPAL Vallarta | GREEN | Tenders of Puerto Vallarta's water utility, active and expired since 2020, with the call |
-| Veracruz and TEPJF | RED | Behind an anti-bot CAPTCHA (not bypassed); their DOF notices and federal-funded tenders do appear |
+| Aguascalientes, Nayarit, Tlaxcala, Querétaro, Coahuila, Tamaulipas, Veracruz, Guerrero and Quintana Roo | AMBER | Procurement portals or, where the portal is blocked, the state official gazette; Quintana Roo only up to 2024 and Tlaxcala only the judiciary |
+| TEPJF | RED | Anti-bot CAPTCHA (not bypassed); what it publishes in the DOF does appear |
 
 Endpoints, formats and quirks are documented in [`docs/fuentes.md`](docs/fuentes.md) (Spanish).
 
