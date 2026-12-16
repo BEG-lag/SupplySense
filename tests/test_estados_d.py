@@ -103,3 +103,14 @@ def test_sinaloa_reads_daily_set_and_all_on_mondays():
     sinaloa.fetch_list(client, date(2026, 12, 15), backfill=False)  # martes: las diarias
     assert calls == ["/", "/secretaria-de-administracion-y-finanzas-ges",
                      "/servicios-de-salud-de-sinaloa-sss-adquisiciones"]  # fmt: skip
+
+
+def test_sinaloa_direct_awards_are_not_open():
+    data = sinaloa.props(read("sinaloa_ges.html"))
+    lic = dict(data["Licitaciones"][-1], title="ADJDUICACION DIRECTA ISIFE-ADE/OP-130-2026")
+    data["Licitaciones"] = [lic]
+    data["Archivos"] = []
+    rec = sinaloa.parse_page(data, "secretaria-de-administracion-y-finanzas-ges", TODAY)[0]
+    assert rec["numero"] == "ISIFE-ADE/OP-130-2026"
+    assert rec["tipo_procedimiento"] == "Adjudicación directa"
+    assert rec["estatus"] == "adjudicada"  # sin concurso: no se cuenta como abierta

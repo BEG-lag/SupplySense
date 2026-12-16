@@ -75,12 +75,17 @@ def _local_day(value: str | None) -> str | None:
     return (when - timedelta(hours=6)).date().isoformat()
 
 
+# "ADJUDICACION DIRECTA", con erratas frecuentes ("ADJDUICACION", "AJUDICACION").
+_DIRECT = re.compile(r"ADJUDICACI|ADJDUICACI|AJUDICACI|ADJUDICAC", re.I)
+_CODE = re.compile(r"\b([A-Z][A-Z0-9]*(?:[-/][A-Z0-9]+)*-\d{4})\b")
+
+
 def _kind(title: str) -> str | None:
     folded = title.lower()
+    if _DIRECT.search(title):
+        return "Adjudicación directa"
     if "invitaci" in folded:
         return "Invitación a cuando menos tres personas"
-    if "adjudicaci" in folded:
-        return "Adjudicación directa"
     if "licitaci" in folded or "concurso" in folded:
         return "Licitación pública"
     return None
@@ -101,13 +106,18 @@ def parse_page(data: dict[str, Any], slug: str, today: date) -> list[dict[str, A
     for lic in data.get("Licitaciones") or []:
         title = clean(lic.get("title")) or ""
         number = _NUMBER.search(title)
-        numero = (number.group(1) if number else title).strip(" .")
+        codes = _CODE.findall(title)
+        numero = (number.group(1) if number else (codes[-1] if codes else title)).strip(" .")
         if not numero or _FEDERAL.match(numero):
             continue
         docs = files.get(lic.get("_id"), [])
         apartados = {d.get("apartado") for d in docs}
         publicado = _local_day(lic.get("createdAt"))
-        if apartados & {4, 5}:
+        kind = _kind(title)
+        if kind == "Adjudicación directa":
+            # Sin concurso: no está abierta a propuestas aunque no tenga actas.
+            estatus, fuente = "adjudicada", "Adjudicación directa"
+        elif apartados & {4, 5}:
             estatus, fuente = "concluida", "Con acta de fallo o contrato"
         elif 3 in apartados:
             estatus, fuente = "en_evaluacion", "Con acta de apertura"
@@ -139,7 +149,7 @@ def parse_page(data: dict[str, Any], slug: str, today: date) -> list[dict[str, A
                 "comprador": buyer,
                 "entidad": "Sinaloa",
                 "orden_gobierno": "Municipal" if municipal else "GEM",
-                "tipo_procedimiento": _kind(title),
+                "tipo_procedimiento": kind,
                 "estatus_fuente": fuente,
                 "estatus": estatus,
                 "publicado": publicado,
