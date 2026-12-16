@@ -47,7 +47,8 @@ FUENTES: tuple[Fuente, ...] = (
         "CFE y PEMEX no publican en ComprasMX. Los archivos son fotos completas de cada año: se "
         "descargan cada día y no se guardan en el repositorio. Vienen en una codificación mixta "
         "que se corrige al leerlos. De 2023 y 2024 solo quedan los contratos: se ven los "
-        "procedimientos que terminaron en contrato, sin liga al anuncio, que ya no existe.",
+        "procedimientos que terminaron en contrato, sin liga al anuncio, que ya no existe. Un "
+        "proyecto de convocatoria vigente se muestra como aviso: todavía no se reciben propuestas.",
         liga="Ver en ComprasMX",
     ),
     Fuente(

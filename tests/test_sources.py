@@ -172,6 +172,45 @@ def test_comprasmx_expedientes_marks_energy_and_drops_officials(tmp_path):
     assert "juan@" not in str(rec)
 
 
+def test_comprasmx_project_row_does_not_hide_the_tender(tmp_path):
+    # Expediente real E-2026-00125116 (IMSS): el renglón del proyecto de convocatoria, ya
+    # finalizado, venía después de la licitación vigente y la tapaba.
+    header = ["Código del expediente", "Institución", "Tipo elemento", "Tipo Procedimiento"]
+    header += ["Número de procedimiento/proyecto", "Fecha publicación", "Estatus procedimiento"]
+    header += ["Fecha apertura"]
+    lic = "LICITACIÓN PÚBLICA"
+    proc, proy = "PROCEDIMIENTO DE CONTRATACIÓN", "PROYECTO DE CONVOCATORIA"
+    n27 = "LA-50-GYR-050GYR023-N-27-2027"
+
+    def row(code, element, numero, publicado, estatus, apertura=""):
+        return [code, "IMSS", element, lic, numero, publicado, estatus, apertura]
+
+    rows = [
+        header,
+        row("E-1", proc, n27, "2026-12-01 17:54:28", "VIGENTE", "2026-12-29 15:30:00"),
+        row("E-1", proy, "PC-2026-00002202", "2026-11-23 15:55:00", "FINALIZADO"),
+        row("E-2", proy, "PC-2026-1", "2026-12-10 10:00:00", "VIGENTE"),
+        row("E-3", proc, "LA-1-N-2-2026", "2026-12-12 10:00:00", "VIGENTE", "2026-12-30 10:00"),
+        row("E-3", proc, "LA-1-N-1-2026", "2026-11-02 10:00:00", "DESIERTO"),
+    ]
+    path = tmp_path / "Expedientes_ComprasMX_2026.csv"
+    path.write_bytes(_csv(rows))
+    recs = {r["id"]: r for r in comprasmx.parse_file(path, "expedientes")}
+    assert len(recs) == 3
+    tender = recs["cmx:E-1"]
+    assert tender["numero"] == n27
+    assert tender["estatus"] == "abierta"
+    assert tender["apertura"] == "2026-12-29T15:30:00"
+    assert tender["tipo_procedimiento"] == lic
+    # Solo el proyecto: se avisa, pero todavía no se pueden presentar propuestas.
+    project = recs["cmx:E-2"]
+    assert project["estatus"] == "aviso"
+    assert project["tipo_procedimiento"] == "Proyecto de convocatoria de licitación pública"
+    # Segunda convocatoria tras una desierta: gana la más reciente.
+    assert recs["cmx:E-3"]["numero"] == "LA-1-N-2-2026"
+    assert recs["cmx:E-3"]["estatus"] == "abierta"
+
+
 def test_comprasmx_missing_columns_fail_loudly(tmp_path):
     path = tmp_path / "x.csv"
     path.write_bytes(_csv([["Algo", "Otro"], ["1", "2"]]))

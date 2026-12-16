@@ -110,6 +110,14 @@ def parse_expediente(row: dict[str, str]) -> dict[str, Any] | None:
     motivo = scope_reason(institucion, siglas, f"{titulo or ''} {descripcion or ''}")
     estatus_fuente = clean(row.get("estatus procedimiento"))
     tipo_contratacion = clean(row.get("tipo de contratacion"))
+    tipo = clean(row.get("tipo procedimiento"))
+    estatus = normalize_status("comprasmx", estatus_fuente)
+    proyecto = fold(row.get("tipo elemento")).startswith("proyecto")
+    if proyecto:
+        # Proyecto de convocatoria: se reciben comentarios, todavía no propuestas.
+        tipo = f"Proyecto de convocatoria de {tipo.lower()}" if tipo else "Proyecto de convocatoria"
+        if estatus == "abierta":
+            estatus = "aviso"
     return {
         "id": f"cmx:{codigo}",
         "fuente": "comprasmx",
@@ -122,13 +130,14 @@ def parse_expediente(row: dict[str, str]) -> dict[str, Any] | None:
         "unidad": clean(row.get("nombre de la uc")),
         "entidad": clean(row.get("entidad federativa")),
         "orden_gobierno": clean(row.get("orden de gobierno")),
-        "tipo_procedimiento": clean(row.get("tipo procedimiento")),
+        "tipo_procedimiento": tipo,
         "ley": clean(row.get("ley")),
         "tipo_contratacion": tipo_contratacion,
         "caracter": clean(row.get("caracter del anuncio")),
         "forma": clean(row.get("forma de participacion")),
         "estatus_fuente": estatus_fuente,
-        "estatus": normalize_status("comprasmx", estatus_fuente),
+        "estatus": estatus,
+        "proyecto": proyecto,
         "publicado": from_local(row.get("fecha publicacion"))
         or from_local(row.get("fecha expediente")),
         "aclaraciones": from_local(row.get("fecha y hora junta de aclaraciones")),
@@ -249,4 +258,22 @@ def parse_history(path: Path, year: int) -> tuple[list[dict[str, Any]], list[dic
 
 def parse_file(path: Path, kind: str) -> list[dict[str, Any]]:
     parser = parse_expediente if kind == "expedientes" else parse_contrato
-    return [rec for rec in (parser(row) for row in read_rows(path, kind)) if rec]
+    records = [rec for rec in (parser(row) for row in read_rows(path, kind)) if rec]
+    return one_per_expediente(records) if kind == "expedientes" else records
+
+
+def one_per_expediente(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Un expediente trae un renglón por cada elemento: el proyecto de convocatoria y uno o más
+    procedimientos (la segunda convocatoria tras una desierta, por ejemplo). Se queda el
+    procedimiento más reciente; el proyecto solo si no hay procedimiento. Sin esto, el renglón
+    del proyecto ya finalizado tapaba la licitación vigente del mismo expediente."""
+    best: dict[str, dict[str, Any]] = {}
+    for rec in records:
+        old = best.get(rec["id"])
+        if old is None or _rank(rec) >= _rank(old):
+            best[rec["id"]] = rec
+    return list(best.values())
+
+
+def _rank(rec: dict[str, Any]) -> tuple[bool, str]:
+    return (not rec["proyecto"], rec.get("publicado") or "")
