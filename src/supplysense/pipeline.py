@@ -62,6 +62,7 @@ GENERIC_PORTALS = (
     "seapal",
     "sinaloa",
     "hidalgo",
+    "hidalgo_om",
     "morelos",
     "chiapas",
     "slp",

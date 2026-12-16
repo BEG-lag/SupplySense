@@ -388,12 +388,29 @@ FUENTES: tuple[Fuente, ...] = (
         "https://s-infraestructura.hidalgo.gob.mx/",
         "Obra pública de la Secretaría de Infraestructura Pública y Desarrollo Urbano Sostenible "
         "(antes SOPOT) desde 2018: objeto y localidad, venta de bases, bases y actas publicadas.",
-        "Las compras de la Oficialía Mayor (sistema SIOM) traen el objeto solo en PDF y aún no se "
-        "leen. La etapa sale de las actas; sin ganador ni monto.",
+        "Solo obra pública; las compras de la Oficialía Mayor van en su propia fuente. La etapa "
+        "sale de las actas; sin ganador ni monto.",
         liga="Bajar las bases",
         entidad="Hidalgo",
         prefijo_comprador="hgo",
         dias_vigencia=15,
+    ),
+    Fuente(
+        "hidalgo_om",
+        "Hidalgo, Oficialía Mayor",
+        "estatal",
+        "hgoom:",
+        "https://siom.hidalgo.gob.mx/LICITACIONES/VISTAS/WebFrmLC004.aspx",
+        "Licitaciones públicas de la Oficialía Mayor en SIOM (unas mil al año), que compra para "
+        "las dependencias del Ejecutivo: fecha de publicación y actas de junta, apertura y fallo; "
+        "de la convocatoria en PDF, el objeto, el área que pide la compra y las fechas de junta y "
+        "apertura.",
+        "La etapa sale de las actas publicadas; sin ganador ni monto. El objeto solo se lee de las "
+        "publicadas en los últimos 30 días; las anteriores muestran el número.",
+        liga="Bajar la convocatoria",
+        entidad="Hidalgo",
+        prefijo_comprador="hgoom",
+        dias_vigencia=10,
     ),
     Fuente(
         "morelos",

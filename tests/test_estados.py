@@ -37,6 +37,15 @@ def test_jalisco_list_and_calendar():
     }
 
 
+def test_jalisco_calendar_with_placeholder_dates():
+    """Junta, límite y apertura traen de relleno la hora de captura; la fecha real de entrega
+    está en "Registro para la Presentación de Propuestas"."""
+    assert jalisco.parse_detail(read("jalisco_detalle_relleno.html")) == {
+        "apertura": "2026-12-17T09:00:00",
+        "fallo": "2026-12-21T13:00:00",
+    }
+
+
 def test_cdmx_detail_without_personal_data():
     assert cdmx.list_ids(read("cdmx_lista.html")) == [6466, 6467, 6468]
     rec = cdmx.parse_detail(read("cdmx_detalle.html"), 6468)

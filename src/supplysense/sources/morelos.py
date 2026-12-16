@@ -7,6 +7,9 @@ emisión (solo invitaciones) y sus documentos: convocatoria, bases, actas de jun
 diferimiento y fallo. Las fechas de junta y apertura solo están en los PDF, que son escaneos:
 no se leen.
 
+``tipo=ADB`` y ``tipo=ADS`` son adjudicaciones directas de bienes y servicios, con dependencia y
+objeto: entran como adjudicadas (sin ganador ni monto, que solo están en el PDF del pedido).
+
 La etapa sale de las actas publicadas: con acta de fallo, concluida; con acta de apertura y sin
 fallo, en evaluación; si no, abierta. No dice si el fallo adjudicó o declaró desierto. Los
 números ``LA-``/``IA-`` son federales y ya vienen de ComprasMX. Lo anterior a 2026 está en otro
@@ -25,7 +28,15 @@ from ..http import PoliteClient
 from ..text import clean
 
 BASE = "https://compras.morelos.gob.mx"
-TYPES = {"LPN": "Licitación pública", "ITP": "Invitación a cuando menos tres personas"}
+TYPES = {
+    "LPN": "Licitación pública",
+    "ITP": "Invitación a cuando menos tres personas",
+    "ADB": "Adjudicación directa",
+    "ADS": "Adjudicación directa",
+}
+# Adjudicaciones directas de bienes (ADB) y servicios (ADS): ya están asignadas, no son
+# convocatorias abiertas. Traen autorización y pedido en PDF, sin ganador ni monto en HTML.
+DIRECT = {"ADB", "ADS"}
 BUYER = "Secretaría de Administración y Finanzas del Estado de Morelos"
 _GROUP = re.compile(
     r'<div class="licitacion-group">(.*?)(?=<div class="licitacion-group">|$)', re.S
@@ -77,7 +88,10 @@ def parse_page(page: str, tipo: str) -> list[dict[str, Any]]:
         docs = [(_text(kind), url) for kind, url in _DOC.findall(group)]
         convocatoria = next((u for k, u in docs if k.lower().startswith("convocatoria")), None)
         bases = next((u for k, u in docs if k.lower().startswith("bases")), None)
-        estatus = stage([k for k, _ in docs])
+        direct = tipo in DIRECT
+        estatus = "adjudicada" if direct else stage([k for k, _ in docs])
+        if direct:
+            convocatoria = next((u for k, u in docs if k.lower().startswith("pedido")), None)
         records.append(
             {
                 "id": f"mor:{numero}",
@@ -91,6 +105,7 @@ def parse_page(page: str, tipo: str) -> list[dict[str, Any]]:
                 "orden_gobierno": "GEM",
                 "tipo_procedimiento": TYPES.get(tipo),
                 "estatus_fuente": {
+                    "adjudicada": "Adjudicación directa",
                     "concluida": "Con acta de fallo",
                     "en_evaluacion": "Con acta de apertura",
                     "abierta": "Sin acta de apertura",

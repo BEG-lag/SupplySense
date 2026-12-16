@@ -14,7 +14,7 @@ from typing import Any
 from ..dates import from_dmy
 from ..http import PoliteClient
 from ..rules import categorize
-from ..text import clean
+from ..text import clean, fold
 
 BASE = "https://compras.jalisco.gob.mx"
 LIST_URL = BASE + "/requisition/tree"
@@ -85,18 +85,34 @@ def _lines(page: str) -> list[str]:
 
 
 def parse_detail(page: str) -> dict[str, Any]:
-    """Fechas del "Calendario de Actividades" (se toma el "Desde" de cada acto)."""
+    """Fechas del "Calendario de Actividades" (se toma el "Desde" de cada acto).
+
+    Algunos procedimientos traen de relleno la hora en que se capturaron (por ejemplo
+    10/12/2026 11:27:05) en la junta, el límite y la apertura de propuestas, y la fecha real
+    en "Registro para la Presentación de Propuestas". Por eso la apertura es la más tardía de
+    esos actos, y una junta con la misma fecha que el límite de propuestas se descarta."""
     lines = _lines(page)
     out: dict[str, Any] = {}
+    opening: list[str] = []
+    deadline = None
     for i, line in enumerate(lines[:-1]):
-        name = line.lower()
+        name = fold(line)
         start = from_dmy(lines[i + 1])
         if not start:
             continue
         if name == "acto de junta aclaratoria":
             out["aclaraciones"] = start
-        elif "apertura de propuestas" in name and not name.startswith("registro"):
-            out["apertura"] = start
+        elif ("apertura de propuestas" in name and not name.startswith("registro")) or (
+            name.startswith("registro para la presentacion de propuestas")
+        ):
+            opening.append(start)
+        elif name.startswith("limite de propuestas"):
+            deadline = start
+            opening.append(start)
         elif name == "fallo":
             out["fallo"] = start
+    if opening:
+        out["apertura"] = max(opening)
+    if deadline and out.get("aclaraciones") == deadline:
+        del out["aclaraciones"]
     return out

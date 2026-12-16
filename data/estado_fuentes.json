@@ -85,6 +85,10 @@
     "registros": 2228,
     "ultima_ok": "2026-12-16"
   },
+  "hidalgo_om": {
+    "registros": 1070,
+    "ultima_ok": "2026-12-16"
+  },
   "jalisco": {
     "registros": 176,
     "ultima_ok": "2026-12-16"
@@ -96,7 +100,7 @@
     "ultima_ok": "2026-12-02"
   },
   "morelos": {
-    "registros": 63,
+    "registros": 228,
     "ultima_ok": "2026-12-16"
   },
   "nayarit": {

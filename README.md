@@ -73,8 +73,9 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | Sonora, CompraNet Sonora | GREEN | State and municipal tenders and direct awards since April 2024, with official status; winner and amount only in scanned minutes |
 | Michoacán | AMBER | List with buyer and object; no dates (scanned PDFs) |
 | Sinaloa, CompraNet Sinaloa | AMBER | About 78 state agencies, city halls and water boards since 2012; stage from the published minutes |
-| Hidalgo, public works (SIPDUS) | GREEN | State public works since 2018 with object, bid-document sale and minutes; the central purchasing office not yet |
-| Morelos, Finance and Administration | AMBER | State tenders and invitations of the year; dates only in scanned PDFs |
+| Hidalgo, public works (SIPDUS) | GREEN | State public works since 2018 with object, bid-document sale and minutes |
+| Hidalgo, central purchasing office (SIOM) | GREEN | About a thousand tenders a year with minutes; object, requesting area and dates from the call PDF |
+| Morelos, Finance and Administration | AMBER | State tenders, invitations and direct awards of the year; dates only in scanned PDFs |
 | Chiapas, central purchasing and SEINFRA | AMBER | Public and restricted tenders since 2021 (budget line only) and public works with object and dates |
 | San Luis Potosí, official gazette | AMBER | State and municipal calls since 2024; the object comes from the PDF when it has text |
 | Zapopan, supplier portal | GREEN | Municipal tenders, active and since 2017 (~8,000), with dates and terms; the description is the budget line |

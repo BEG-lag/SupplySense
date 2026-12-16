@@ -39,6 +39,18 @@ def test_morelos_stage_from_published_minutes():
     assert number_year(n25) == "2026"
 
 
+def test_morelos_direct_awards_are_not_open():
+    """Las adjudicaciones directas (ADB, ADS) ya están asignadas: entran como adjudicadas."""
+    adb = {r["numero"]: r for r in morelos.parse_page(read("morelos_adb.html"), "ADB")}
+    assert not any(n.startswith("AA-") for n in adb)  # federal: ya viene de ComprasMX
+    ad70 = adb["DGCOBS/CAB/AD70/2026"]
+    assert ad70["estatus"] == "adjudicada"
+    assert ad70["estatus_fuente"] == "Adjudicación directa"
+    assert ad70["tipo_procedimiento"] == "Adjudicación directa"
+    assert ad70["comprador"] == "SECRETARÍA DE DESARROLLO AGROPECUARIO"
+    assert ad70["titulo"].startswith("ADQUISICIÓN DE MAQUINARIA PARA INFRAESTRUCTURA RURAL")
+
+
 def test_hidalgo_bundle_links_dates_and_stage():
     recs = {r["numero"]: r for r in hidalgo.parse_bundle(read("hidalgo_main.js"), TODAY)}
     current = recs["EO-SIPDUS-N247-2026"]
