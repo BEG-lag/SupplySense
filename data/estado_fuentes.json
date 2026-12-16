@@ -1,6 +1,6 @@
 {
   "aguascalientes": {
-    "registros": 122,
+    "registros": 124,
     "ultima_ok": "2026-12-16"
   },
   "baja_california": {
@@ -24,7 +24,7 @@
     "ultima_ok": "2026-12-16"
   },
   "cfe": {
-    "registros": 115702,
+    "registros": 115718,
     "ultima_ok": "2026-12-16"
   },
   "chiapas": {
@@ -32,7 +32,7 @@
     "ultima_ok": "2026-12-16"
   },
   "chihuahua": {
-    "registros": 2753,
+    "registros": 2754,
     "ultima_ok": "2026-12-16"
   },
   "coahuila": {
@@ -82,7 +82,7 @@
     "ultima_ok": "2026-12-16"
   },
   "hidalgo": {
-    "registros": 2227,
+    "registros": 2228,
     "ultima_ok": "2026-12-16"
   },
   "jalisco": {
@@ -128,12 +128,12 @@
     "ultima_ok": "2026-12-16"
   },
   "queretaro": {
+    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-16",
     "registros": 149,
     "ultima_ok": "2026-12-16"
   },
   "quintana_roo": {
-    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-16",
     "registros": 28,
     "ultima_ok": "2026-12-16"
   },
