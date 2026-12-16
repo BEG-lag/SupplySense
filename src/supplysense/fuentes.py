@@ -637,6 +637,118 @@ FUENTES: tuple[Fuente, ...] = (
         prefijo_comprador="seapal",
     ),
     Fuente(
+        "san_pedro",
+        "San Pedro Garza García",
+        "municipal",
+        "spgg:",
+        "https://licitaciones.sanpedro.gob.mx/",
+        "Licitaciones públicas de la Dirección de Adquisiciones del municipio, con área "
+        "solicitante, etapas fechadas (convocatoria, bases, junta, aperturas, fallo) y el "
+        "estatus del portal; de lo abierto, junta y apertura programadas salen de las bases.",
+        "«En proceso» se precisa con las etapas publicadas. La convocatoria es un escaneo. "
+        "Sin ganador ni monto.",
+        liga="Ver las bases",
+        entidad="Nuevo León",
+        prefijo_comprador="spgg",
+        dias_vigencia=20,
+    ),
+    Fuente(
+        "tlajomulco",
+        "Tlajomulco de Zúñiga",
+        "municipal",
+        "tlaj:",
+        "https://transparencia.tlajomulco.gob.mx/transparencia/articulo-8/convocatorias-y-resoluciones",
+        "Convocatorias de adquisiciones del municipio y de su instituto juvenil desde 2026, "
+        "con y sin concurrencia del comité, con convocatoria, junta, apertura y sentido del "
+        "fallo.",
+        "El estatus sale de los documentos publicados. Las convocatorias son escaneos, sin "
+        "apertura programada. Sin ganador ni monto.",
+        liga="Ver la convocatoria",
+        entidad="Jalisco",
+        prefijo_comprador="tlaj",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "puebla_capital",
+        "Puebla, municipio",
+        "municipal",
+        "pbc:",
+        "https://pueblacapital.gob.mx/convocatorias/adjudicaciones",
+        "Convocatorias del Comité Municipal de Adjudicaciones de Puebla desde 2025, con "
+        "objeto, fecha de publicación y convocatoria y bases en PDF.",
+        "Los PDF son escaneos: sin junta, apertura, estatus, ganador ni monto. El estatus se "
+        "estima con la publicación.",
+        liga="Ver la convocatoria",
+        entidad="Puebla",
+        prefijo_comprador="pbc",
+        dias_vigencia=21,
+    ),
+    Fuente(
+        "tijuana",
+        "Tijuana",
+        "municipal",
+        "tij:",
+        "https://www.tijuana.gob.mx/dependencias/OM/index.aspx",
+        "Licitaciones públicas de la Oficialía Mayor del Ayuntamiento desde 2025, con el "
+        "estatus que publica el portal (activa, concluida, desierta, cancelada), objeto, "
+        "apertura y convocatoria.",
+        "Sin fecha de publicación, ganador ni monto; la convocatoria es un escaneo. Junta y "
+        "fallo solo salen de las bases que traen texto.",
+        liga="Ver la convocatoria",
+        entidad="Baja California",
+        prefijo_comprador="tij",
+        estatus_oficial=True,
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "leon",
+        "León",
+        "municipal",
+        "leon:",
+        "https://leon.gob.mx/convocatorias-licitaciones.php",
+        "Licitaciones públicas nacionales y locales del Municipio de León desde 2025, con "
+        "objeto, apertura y bases en PDF; de las bases recientes salen junta y fallo.",
+        "Sin fecha de publicación, estatus, ganador ni monto: el estatus se estima con la "
+        "apertura.",
+        liga="Ver las bases",
+        entidad="Guanajuato",
+        prefijo_comprador="leon",
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "saltillo",
+        "Saltillo",
+        "municipal",
+        "salt:",
+        "https://saltillo.gob.mx/licitaciones/",
+        "Licitaciones del municipio (Tesorería, obra pública, Instituto Municipal de "
+        "Movilidad y DIF) con objeto, publicación y convocatoria en PDF, de donde salen "
+        "junta, apertura y fallo programados.",
+        "No publica actas ni estatus: se estima con las fechas de la convocatoria o con la "
+        "publicación. Sin ganador ni monto.",
+        liga="Ver la convocatoria",
+        entidad="Coahuila",
+        prefijo_comprador="salt",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "cespt",
+        "CESPT Tijuana",
+        "estatal",
+        "cespt:",
+        "https://www.cespt.gob.mx/transparenciacespt/convocalicita.aspx",
+        "Licitaciones e invitaciones propias de la Comisión Estatal de Servicios Públicos de "
+        "Tijuana (agua) desde 2025: adquisiciones, servicios y obra, con publicación, actas "
+        "y, en adquisiciones, el calendario de las bases.",
+        "Las licitaciones OM-CESPT las conduce la Oficialía Mayor y vienen en Baja "
+        "California. La etapa sale de las actas; la obra no trae apertura (escaneos). Sin "
+        "ganador ni monto.",
+        liga="Ver la convocatoria",
+        entidad="Baja California",
+        prefijo_comprador="cespt",
+        dias_vigencia=30,
+    ),
+    Fuente(
         "michoacan",
         "Michoacán",
         "estatal",
@@ -680,6 +792,50 @@ FUENTES: tuple[Fuente, ...] = (
         liga="Ver la convocatoria del OAJ",
         prefijo_comprador="oaj",
         dias_vigencia=30,
+    ),
+    Fuente(
+        "pjcdmx",
+        "Poder Judicial de la CDMX",
+        "autonomo",
+        "pjcdmx:",
+        "https://poderjudicialcdmx.gob.mx/licitaciones/",
+        "Licitaciones públicas nacionales de la ronda vigente del Poder Judicial de la Ciudad "
+        "de México, con número, objeto, fecha y convocatoria.",
+        "Solo muestra la ronda vigente, sin actas ni estatus; la convocatoria es un escaneo. "
+        "El estatus se estima con la fecha de la página (el último día de venta de bases).",
+        liga="Ver la convocatoria",
+        prefijo_comprador="pjcdmx",
+        dias_vigencia=8,
+    ),
+    Fuente(
+        "cndh",
+        "CNDH",
+        "autonomo",
+        "cndh:",
+        "https://appweb.cndh.org.mx/contrataciones/act_adqLicitacion.asp",
+        "Licitaciones públicas e invitaciones de la Comisión Nacional de los Derechos Humanos "
+        "desde 2025. La etapa sale de las actas; de lo vigente, junta, apertura y fallo "
+        "programado salen de la convocatoria.",
+        "No publica fecha de publicación; sin acta de fallo el estatus se estima. Ganador y "
+        "monto solo vienen en el acta de fallo, que no se lee.",
+        liga="Ver la convocatoria",
+        prefijo_comprador="cndh",
+        dias_vigencia=30,
+    ),
+    Fuente(
+        "ine",
+        "INE",
+        "autonomo",
+        "ine:",
+        "https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
+        "Licitaciones, invitaciones y adjudicaciones directas de obra del Instituto Nacional "
+        "Electoral del año, de Oficinas Centrales y de las juntas locales y distritales. La "
+        "etapa sale de las actas; de lo vigente, junta y apertura salen de la convocatoria.",
+        "La fecha de cada acta es la de su publicación y solo los procedimientos recientes la "
+        "traen. Sin ganador ni monto. Las enajenaciones no se leen.",
+        liga="Ver la convocatoria",
+        prefijo_comprador="ine",
+        dias_vigencia=21,
     ),
     Fuente(
         "dof",

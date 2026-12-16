@@ -80,6 +80,9 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 | San Luis Potosí, Periódico Oficial | AMARILLO | Convocatorias estatales y municipales desde 2024; el objeto sale del PDF cuando tiene texto |
 | Zapopan, Portal de Proveedores | VERDE | Licitaciones municipales activas y su histórico desde 2017 (unas 8 mil), con fechas y bases; la descripción es la partida del gasto |
 | SEAPAL Vallarta | VERDE | Licitaciones del organismo de agua de Puerto Vallarta, activas y vencidas desde 2020, con convocatoria |
+| San Pedro Garza García, Tlajomulco, Puebla, Tijuana, León y Saltillo | VERDE / AMARILLO | Portales de licitaciones de seis municipios grandes, desde 2025 o 2026; las fechas salen de las bases o convocatorias cuando traen texto |
+| CESPT Tijuana | AMARILLO | Licitaciones e invitaciones propias del organismo de agua de Tijuana desde 2025, con actas |
+| Poder Judicial de la CDMX, CNDH e INE | AMARILLO | Licitaciones en sus propios sitios; de lo vigente, junta y apertura salen de la convocatoria cuando trae texto |
 | Aguascalientes, Nayarit, Tlaxcala, Querétaro, Coahuila, Tamaulipas, Veracruz, Guerrero y Quintana Roo | AMARILLO | Portales de compras o, donde el portal está bloqueado, el Periódico o la Gaceta Oficial del estado; Quintana Roo solo trae hasta 2024 y Tlaxcala solo al Poder Judicial |
 | TEPJF | ROJO | CAPTCHA anti-robots (no se salta); lo que publica en el DOF sí aparece |
 

@@ -80,6 +80,9 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | San Luis Potosí, official gazette | AMBER | State and municipal calls since 2024; the object comes from the PDF when it has text |
 | Zapopan, supplier portal | GREEN | Municipal tenders, active and since 2017 (~8,000), with dates and terms; the description is the budget line |
 | SEAPAL Vallarta | GREEN | Tenders of Puerto Vallarta's water utility, active and expired since 2020, with the call |
+| San Pedro Garza García, Tlajomulco, Puebla, Tijuana, León and Saltillo | GREEN / AMBER | Tender portals of six large municipalities, since 2025 or 2026; dates come from the terms or calls when they have text |
+| CESPT Tijuana | AMBER | Tijuana water utility's own tenders and invitations since 2025, with minutes |
+| CDMX judiciary, CNDH and INE | AMBER | Tenders on their own sites; for current ones, clarification and opening dates come from the call when it has text |
 | Aguascalientes, Nayarit, Tlaxcala, Querétaro, Coahuila, Tamaulipas, Veracruz, Guerrero and Quintana Roo | AMBER | Procurement portals or, where the portal is blocked, the state official gazette; Quintana Roo only up to 2024 and Tlaxcala only the judiciary |
 | TEPJF | RED | Anti-bot CAPTCHA (not bypassed); what it publishes in the DOF does appear |
 

@@ -23,6 +23,10 @@
     "registros": 572,
     "ultima_ok": "2026-12-16"
   },
+  "cespt": {
+    "registros": 209,
+    "ultima_ok": "2026-12-16"
+  },
   "cfe": {
     "registros": 115718,
     "ultima_ok": "2026-12-16"
@@ -33,6 +37,10 @@
   },
   "chihuahua": {
     "registros": 2754,
+    "ultima_ok": "2026-12-16"
+  },
+  "cndh": {
+    "registros": 78,
     "ultima_ok": "2026-12-16"
   },
   "coahuila": {
@@ -89,8 +97,16 @@
     "registros": 1070,
     "ultima_ok": "2026-12-16"
   },
+  "ine": {
+    "registros": 80,
+    "ultima_ok": "2026-12-16"
+  },
   "jalisco": {
     "registros": 176,
+    "ultima_ok": "2026-12-16"
+  },
+  "leon": {
+    "registros": 89,
     "ultima_ok": "2026-12-16"
   },
   "michoacan": {
@@ -127,8 +143,16 @@
     "registros": 11966,
     "ultima_ok": "2026-12-16"
   },
+  "pjcdmx": {
+    "registros": 18,
+    "ultima_ok": "2026-12-16"
+  },
   "puebla": {
     "registros": 773,
+    "ultima_ok": "2026-12-16"
+  },
+  "puebla_capital": {
+    "registros": 134,
     "ultima_ok": "2026-12-16"
   },
   "queretaro": {
@@ -139,6 +163,14 @@
   },
   "quintana_roo": {
     "registros": 28,
+    "ultima_ok": "2026-12-16"
+  },
+  "saltillo": {
+    "registros": 86,
+    "ultima_ok": "2026-12-16"
+  },
+  "san_pedro": {
+    "registros": 144,
     "ultima_ok": "2026-12-16"
   },
   "seapal": {
@@ -165,6 +197,14 @@
   },
   "tamaulipas": {
     "registros": 95,
+    "ultima_ok": "2026-12-16"
+  },
+  "tijuana": {
+    "registros": 52,
+    "ultima_ok": "2026-12-16"
+  },
+  "tlajomulco": {
+    "registros": 332,
     "ultima_ok": "2026-12-16"
   },
   "tlaxcala": {

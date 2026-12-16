@@ -75,6 +75,16 @@ GENERIC_PORTALS = (
     "veracruz",
     "guerrero",
     "quintana_roo",
+    "san_pedro",
+    "tlajomulco",
+    "puebla_capital",
+    "tijuana",
+    "leon",
+    "saltillo",
+    "cespt",
+    "pjcdmx",
+    "cndh",
+    "ine",
 )
 MIN_RATIO = 0.7
 # Campos que solo trae el detalle de CFE: si la lista no los trae, se conservan.
