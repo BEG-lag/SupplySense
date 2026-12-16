@@ -87,7 +87,7 @@ Endpoints, formats and quirks are documented in [`docs/fuentes.md`](docs/fuentes
 ## 3. How it works
 
 ```
-GitHub Actions (06:30 Mexico City)
+GitHub Actions (06:30, 12:30 and 18:30 Mexico City; at most once every 5 hours)
   → supplysense update   reads CFE, PEMEX, ComprasMX and FIX, each source isolated
   → data/*.jsonl         CFE and PEMEX, monthly, git-versioned
   → data/vistos/*.tsv    ComprasMX: only when each record was first seen (files live in cache)

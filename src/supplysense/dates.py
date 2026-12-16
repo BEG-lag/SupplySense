@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 MX = ZoneInfo("America/Mexico_City")
@@ -20,6 +20,17 @@ _DMY = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?")
 
 def today_mx() -> date:
     return datetime.now(MX).date()
+
+
+# Una convocatoria de diciembre suele seguir viva en enero y febrero, pero los portales que se
+# consultan por ejercicio la dejan en el año en que se publicó.
+YEAR_OVERLAP_DAYS = 45
+
+
+def recent_years(today: date, days: int = YEAR_OVERLAP_DAYS) -> tuple[int, ...]:
+    """Años que toca la ventana de ``days`` días hasta ``today``: del 1 de enero a mediados de
+    febrero incluye el año anterior, para que lo publicado en diciembre se siga actualizando."""
+    return tuple(range((today - timedelta(days=days)).year, today.year + 1))
 
 
 def from_dotnet(value: str | None) -> str | None:

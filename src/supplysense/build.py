@@ -1060,7 +1060,10 @@ def build_site(
     counts = Counter(r["fuente"] for r in procs.values())
     open_by_cat = Counter(r["categoria"] for r in open_recs)
     open_counts = Counter(r["fuente"] for r in open_recs)
-    new_today = sum(1 for r in open_recs if r.get("primera_vez") == today.isoformat())
+    # "Nuevas desde ayer" y no "nuevas hoy": la corrida no tiene hora fija (GitHub la retrasa) y la
+    # fecha de primera vez es por día, así que un solo día de calendario da cifras engañosas.
+    since = (today - timedelta(days=1)).isoformat()
+    new_recent = sum(1 for r in open_recs if (r.get("primera_vez") or "") >= since)
     closing = sum(
         1
         for r in open_recs
@@ -1080,7 +1083,7 @@ def build_site(
             "con_ganador_previo": sum(
                 1 for r in open_recs if previous.get(r["id"], {}).get("con_ganador")
             ),
-            "nuevas_hoy": new_today,
+            "nuevas_desde_ayer": new_recent,
             "cierran_48h": closing,
             "empresas": len(company_index),
             "compradores": len(buyer_list),

@@ -166,6 +166,10 @@ export default function Search() {
             <option value="">Todos</option>
             {['abierta', 'en_evaluacion', 'adjudicada', 'desierta', 'cancelada', 'aviso'].map((s) => <option key={s} value={s}>{meta.estatus[s]}</option>)}
           </Filter>
+          <Filter label="Nuevas" value={filters.nuevas} onChange={(v) => update({ nuevas: v })}>
+            <option value="">Todas</option>
+            <option value="1">Desde ayer</option>
+          </Filter>
           <Filter label="Fuente" value={filters.fuente} onChange={(v) => update({ fuente: v })}>
             <option value="">Todas</option>
             {Object.entries(meta?.fuentes || {}).map(([k, f]) => <option key={k} value={k}>{f.nombre}</option>)}

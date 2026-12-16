@@ -87,7 +87,7 @@ El detalle de cada endpoint, formato y rareza está en [`docs/fuentes.md`](docs/
 ## 3. Cómo funciona
 
 ```
-GitHub Actions (06:30 CDMX)
+GitHub Actions (06:30, 12:30 y 18:30 CDMX; corre una vez cada 5 horas como máximo)
   → supplysense update   lee CFE, PEMEX, ComprasMX y FIX, cada fuente aislada
   → data/*.jsonl         CFE y PEMEX por mes, versionados en git
   → data/vistos/*.tsv    ComprasMX: solo cuándo se vio cada registro (sus archivos van en caché)

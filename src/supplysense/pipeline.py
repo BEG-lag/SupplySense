@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import store
-from .dates import day_of
+from .dates import day_of, recent_years
 from .fuentes import FUENTES
 from .http import FetchError, PoliteClient
 from .sources import (
@@ -402,7 +402,7 @@ def update_tabasco(
     """Seguimiento, vigentes y contratos del año (y del anterior en la carga inicial); el objeto
     y las fechas, de la convocatoria de cada procedimiento nuevo."""
     fresh = tabasco.fetch_all(client)
-    if backfill:
+    if backfill or len(recent_years(today)) > 1:
         fresh += tabasco.fetch_all(client, today.year - 1)
     if not fresh:
         raise ValueError("Tabasco: el listado vino vacío")
@@ -435,7 +435,7 @@ def update_edomex(
     client: PoliteClient, procs: dict[str, dict[str, Any]], today: date
 ) -> dict[str, dict[str, Any]]:
     """COMPRAMEX: unas 24 peticiones con pausas (el portal bloquea por volumen)."""
-    fresh = edomex.fetch_all(client, today.year)
+    fresh = [rec for year in recent_years(today) for rec in edomex.fetch_all(client, year)]
     if not fresh:
         raise ValueError("Estado de México: el listado vino vacío")
     upsert(procs, fresh, today, STATE_KEEP)
@@ -560,7 +560,13 @@ def update_comprasmx(
     anterior en la caché. Registra en ``seen`` los ids que no habíamos visto."""
     dest = raw_path(cache_dir, kind, year)
     tmp = dest.with_name(dest.name + ".nuevo")
-    client.download(comprasmx.url(kind, year), tmp)
+    try:
+        client.download(comprasmx.url(kind, year), tmp)
+    except FetchError as exc:
+        if new_year_pending(exc, kind, year, today, dest):
+            log.info("%s todavía no se publica", dest.name)
+            return 0
+        raise
     try:
         records = comprasmx.parse_file(tmp, kind)
         previous = counts.get(dest.name, 0)
@@ -577,6 +583,18 @@ def update_comprasmx(
     return len(records)
 
 
+def new_year_pending(exc: FetchError, kind: str, year: int, today: date, dest: Path) -> bool:
+    """En enero ComprasMX tarda en publicar el archivo del año nuevo: un 404 de ese archivo, si
+    nunca lo hemos tenido, no es una falla de la fuente."""
+    return (
+        exc.status == 404
+        and kind != "historico"
+        and year == today.year
+        and today.month == 1
+        and not dest.exists()
+    )
+
+
 def ensure_raw(client: PoliteClient, today: date, cache_dir: Path) -> list[str]:
     """Descarga los archivos de ComprasMX y del histórico de CompraNet que falten en la caché
     (para el build). Los años cerrados se bajan una sola vez y se quedan en la caché."""
@@ -584,7 +602,12 @@ def ensure_raw(client: PoliteClient, today: date, cache_dir: Path) -> list[str]:
     for kind, year in comprasmx.raw_files(today.year):
         dest = raw_path(cache_dir, kind, year)
         if not dest.exists():
-            client.download(comprasmx.url(kind, year), dest)
+            try:
+                client.download(comprasmx.url(kind, year), dest)
+            except FetchError as exc:
+                if new_year_pending(exc, kind, year, today, dest):
+                    continue
+                raise
             got.append(dest.name)
     return got
 
@@ -616,12 +639,13 @@ def update(
     cmx_state = estado.setdefault("comprasmx", {})
     counts: dict[str, int] = cmx_state.setdefault("archivos", {})
     if not years:
-        # El año anterior casi no cambia: se relee los lunes o si falta en la caché.
+        # El año anterior casi no cambia: se relee los lunes, si falta en la caché y, a diario,
+        # en enero y la primera mitad de febrero (lo publicado en diciembre sigue vivo).
         previous_cached = all(
             raw_path(cache_dir, kind, today.year - 1).exists()
             for kind in ("expedientes", "contratos")
         )
-        weekly = today.weekday() == 0 or not previous_cached
+        weekly = today.weekday() == 0 or not previous_cached or len(recent_years(today)) > 1
         years = (today.year - 1, today.year) if weekly else (today.year,)
     try:
         if "cfe" in sources:

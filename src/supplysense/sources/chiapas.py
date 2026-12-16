@@ -22,6 +22,7 @@ import re
 from datetime import date
 from typing import Any
 
+from ..dates import recent_years
 from ..http import FetchError, PoliteClient
 from ..text import clean
 
@@ -161,7 +162,7 @@ def _si_numbers(client: PoliteClient, year: int) -> list[str]:
 
 def fetch_list(client: PoliteClient, today: date, backfill: bool) -> list[dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
-    years = range(FIRST_YEAR, today.year + 1) if backfill else (today.year,)
+    years = range(FIRST_YEAR, today.year + 1) if backfill else recent_years(today)
     for year in years:
         page = client.get_ok(
             f"{OM}/Home/VistaConvocatorias", params={"TipoConvocatoria": 2, "Anios": year}
@@ -169,7 +170,7 @@ def fetch_list(client: PoliteClient, today: date, backfill: bool) -> list[dict[s
         records.update({r["id"]: r for r in parse_om(page, vigentes=False)})
     vigentes = client.get_ok(f"{OM}/Home/VistaConvocatorias", params={"TipoConvocatoria": 1})
     records.update({r["id"]: r for r in parse_om(vigentes.text, vigentes=True)})
-    si_years = (today.year - 1, today.year) if backfill else (today.year,)
+    si_years = (today.year - 1, today.year) if backfill else recent_years(today)
     for year in si_years:
         numbers = _si_numbers(client, year)
         for numero in numbers if backfill else numbers[-DAILY_DETAILS:]:

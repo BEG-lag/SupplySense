@@ -23,6 +23,7 @@ from datetime import date
 from typing import Any
 from urllib.parse import quote
 
+from ..dates import recent_years
 from ..http import PoliteClient
 from ..text import clean
 
@@ -140,7 +141,7 @@ def parse_obra_pdf(text: str) -> dict[str, Any]:
 
 
 def fetch_list(client: PoliteClient, today: date, backfill: bool) -> list[dict[str, Any]]:
-    years = range(FIRST_YEAR, today.year + 1) if backfill else (today.year,)
+    years = range(FIRST_YEAR, today.year + 1) if backfill else recent_years(today)
     records: dict[str, dict[str, Any]] = {}
     for year in years:
         params = {"opcion": 5, "ejercicio": year}

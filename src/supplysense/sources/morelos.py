@@ -20,7 +20,7 @@ import re
 from datetime import date
 from typing import Any
 
-from ..dates import from_dmy
+from ..dates import from_dmy, recent_years
 from ..http import PoliteClient
 from ..text import clean
 
@@ -105,11 +105,12 @@ def parse_page(page: str, tipo: str) -> list[dict[str, Any]]:
 
 def fetch_list(client: PoliteClient, today: date, backfill: bool) -> list[dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
-    for tipo in TYPES:
-        page = client.get_ok(
-            f"{BASE}/procedimientos", params={"tipo": tipo, "year": today.year, "per_page": 100}
-        ).text
-        records.update({r["id"]: r for r in parse_page(page, tipo)})
+    for year in recent_years(today):
+        for tipo in TYPES:
+            page = client.get_ok(
+                f"{BASE}/procedimientos", params={"tipo": tipo, "year": year, "per_page": 100}
+            ).text
+            records.update({r["id"]: r for r in parse_page(page, tipo)})
     return list(records.values())
 
 

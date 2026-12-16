@@ -94,7 +94,12 @@ def underscore_context() -> ssl.SSLContext:
 
 
 class FetchError(RuntimeError):
-    """Una fuente no se pudo leer; quien llama lo registra y sigue."""
+    """Una fuente no se pudo leer; quien llama lo registra y sigue. ``status`` es el código HTTP
+    cuando el servidor respondió con error."""
+
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 class PoliteClient:
@@ -229,10 +234,10 @@ class PoliteClient:
                 with self._client_for(url).stream("GET", url, headers=headers) as response:
                     if response.status_code == 304:
                         return None
-                    if response.status_code in RETRY_STATUS:
-                        raise FetchError(f"HTTP {response.status_code} en {url}")
                     if response.status_code != 200:
-                        raise FetchError(f"HTTP {response.status_code} en {url}")
+                        raise FetchError(
+                            f"HTTP {response.status_code} en {url}", status=response.status_code
+                        )
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     with tmp.open("wb") as fh:
                         for chunk in response.iter_bytes(1 << 20):
@@ -243,9 +248,11 @@ class PoliteClient:
                         "last_modified": response.headers.get("Last-Modified", ""),
                     }
             except (httpx.HTTPError, FetchError) as exc:
+                tmp.unlink(missing_ok=True)
+                if isinstance(exc, FetchError) and exc.status == 404:
+                    raise  # el archivo no existe: reintentar no sirve
                 error = exc
                 log.warning("descarga %s falló (%s), intento %d", url, exc, attempt + 1)
-                tmp.unlink(missing_ok=True)
                 if isinstance(exc, httpx.TransportError):
                     self._network_failure(host, exc)
             if attempt < self.retries:

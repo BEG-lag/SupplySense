@@ -22,6 +22,7 @@ import re
 from datetime import date, datetime
 from typing import Any
 
+from ..dates import recent_years
 from ..http import PoliteClient
 from ..text import clean
 
@@ -85,7 +86,7 @@ def parse_index(page: str) -> list[dict[str, Any]]:
 
 
 def fetch_list(client: PoliteClient, today: date, backfill: bool) -> list[dict[str, Any]]:
-    years = range(FIRST_YEAR, today.year + 1) if backfill else (today.year,)
+    years = range(FIRST_YEAR, today.year + 1) if backfill else recent_years(today)
     records: dict[str, dict[str, Any]] = {}
     for year in years:
         page = client.get_ok(LIST_URL, params={"anio": year, "embed": 1}).text

@@ -10,6 +10,12 @@ export function todayMx(now = new Date()) {
   return partsFmt.format(now)
 }
 
+/** La fecha ISO ``iso`` (AAAA-MM-DD) movida ``days`` días; negativo hacia atrás. */
+export function shiftDays(iso, days) {
+  const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + days))
+  return d.toISOString().slice(0, 10)
+}
+
 /** Días naturales entre hoy (CDMX) y la fecha ISO dada; negativo si ya pasó. */
 export function daysUntil(iso, today = todayMx()) {
   if (!iso) return null

@@ -1,5 +1,5 @@
 // Búsqueda en el navegador: sin acentos, todas las palabras deben aparecer.
-import { liveStatus } from './dates.js'
+import { liveStatus, shiftDays, todayMx } from './dates.js'
 
 export function fold(text) {
   return (text || '')
@@ -8,7 +8,7 @@ export function fold(text) {
     .replace(/[̀-ͯ]/g, '')
 }
 
-export const FILTER_KEYS = ['q', 'sector', 'fuente', 'comprador', 'entidad', 'categoria', 'estatus']
+export const FILTER_KEYS = ['q', 'sector', 'fuente', 'comprador', 'entidad', 'categoria', 'estatus', 'nuevas']
 
 export function filtersFromParams(params) {
   const out = {}
@@ -26,7 +26,10 @@ export function haystack(rec, buyers) {
 /** Aplica filtros a registros del índice. `today` permite recalcular el estatus vivo. */
 export function applyFilters(records, filters, { buyers, today } = {}) {
   const words = fold(filters.q).split(/\s+/).filter(Boolean)
+  // "Nuevas desde ayer": vistas por primera vez ayer u hoy (hora de la CDMX).
+  const since = filters.nuevas ? shiftDays(today || todayMx(), -1) : null
   return records.filter((rec) => {
+    if (since && (rec.primera_vez || '') < since) return false
     if (filters.sector && rec.sector !== filters.sector) return false
     if (filters.fuente && rec.fuente !== filters.fuente) return false
     if (filters.comprador && rec.comprador_id !== filters.comprador) return false
@@ -49,6 +52,7 @@ export function describeFilters(filters, meta) {
   if (filters.q) parts.push(`"${filters.q}"`)
   if (filters.sector === 'energia') parts.push('Energía y O&G')
   if (filters.estatus) parts.push(meta?.estatus?.[filters.estatus] || filters.estatus)
+  if (filters.nuevas) parts.push('Nuevas desde ayer')
   if (filters.fuente) parts.push(meta?.fuentes?.[filters.fuente]?.nombre || filters.fuente)
   if (filters.comprador) parts.push(meta?.compradores?.[filters.comprador] || filters.comprador)
   if (filters.categoria) {

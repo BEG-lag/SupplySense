@@ -80,10 +80,14 @@ export default function Home() {
 
       {meta && (
         <Card className="grid grid-cols-1 gap-6 bg-subtle p-6 min-[370px]:grid-cols-2 sm:grid-cols-4">
-          <Stat value={formatNumber(meta.totales.abiertas)} label="Convocatorias abiertas" />
-          {meta.totales.con_antecedente != null
-            ? <Stat value={`${Math.round((meta.totales.con_antecedente / Math.max(meta.totales.abiertas, 1)) * 100)}%`} label="Ya se compraron antes" hint="Mismo comprador: ver «La vez pasada»" />
-            : <Stat value={formatNumber(meta.totales.nuevas_hoy)} label="Nuevas hoy" />}
+          <Stat
+            value={formatNumber(meta.totales.abiertas)}
+            label="Convocatorias abiertas"
+            hint={meta.totales.nuevas_desde_ayer != null && (
+              <Link to="/buscar?estatus=abierta&nuevas=1" className="hover:text-accent">{formatNumber(meta.totales.nuevas_desde_ayer)} nuevas desde ayer →</Link>
+            )}
+          />
+          <Stat value={`${Math.round(((meta.totales.con_antecedente ?? 0) / Math.max(meta.totales.abiertas, 1)) * 100)}%`} label="Ya se compraron antes" hint="Mismo comprador: ver «La vez pasada»" />
           <Stat value={formatNumber(meta.totales.cierran_48h)} label="Abren propuestas en 48 h" hint="Donde la fuente publica la fecha" />
           <Stat value={formatMXNShort(meta.totales.monto_adjudicado_12m)} label="Adjudicado en 12 meses" hint="Donde la fuente publica el monto" />
         </Card>
