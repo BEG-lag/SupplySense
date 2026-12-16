@@ -1,0 +1,90 @@
+{
+ "success": true,
+ "order": "recent",
+ "agrupadas": {
+  "nivel_gob_1_ordinaria_1": [
+   {
+    "id": 20376,
+    "fecha_publicacion": "2026-12-11 00:00:00",
+    "titulo": "Convocatoria a la Licitación Pública Estatal No. LP/2026-014.",
+    "ordinaria": 1,
+    "nivel_gobierno": "Municipal",
+    "segundo": "SAN LUIS POTOSÍ",
+    "autoridad_emisora": "Organismo Operador de Agua",
+    "id_emisor": 109,
+    "pdf": "INTERAPAS LICITACION PUBLICA ESTATAL No. LP-2026-014 (11-DIC-2026)_hnUFv.pdf",
+    "nivel_gob_id": 1,
+    "fel": "null"
+   },
+   {
+    "id": 20371,
+    "fecha_publicacion": "2026-12-10 00:00:00",
+    "titulo": "Convocatoria a la Licitación Pública Estatal No. MSDGS-RMPAL-LPE-001-2026. ",
+    "ordinaria": 1,
+    "nivel_gobierno": "Municipal",
+    "segundo": "SOLEDAD DE GRACIANO SÁNCHEZ",
+    "autoridad_emisora": "Ayuntamiento",
+    "id_emisor": 129,
+    "pdf": "SDGS LICITACION PUBLICA ESTATAL No. MSDGS-RMPAL-LPE-001-2026 (10-DIC-2026)_2gSOL.pdf",
+    "nivel_gob_id": 1,
+    "fel": "null"
+   },
+   {
+    "id": 20372,
+    "fecha_publicacion": "2026-12-10 00:00:00",
+    "titulo": "Convocatoria a la Licitación Pública Estatal No. OM/COMITÉ/LPE-017/2026, \nSegunda Vez. ",
+    "ordinaria": 1,
+    "nivel_gobierno": "Municipal",
+    "segundo": "CIUDAD VALLES",
+    "autoridad_emisora": "Ayuntamiento",
+    "id_emisor": 49,
+    "pdf": "VALLES LICITACION PUBLICA ESTATAL No. OM-COMITE-LPE-017-2026 SEGUNDA VEZ (10-DIC-2026)_JfplQ.pdf",
+    "nivel_gob_id": 1,
+    "fel": "null"
+   }
+  ],
+  "nivel_gob_2_ordinaria_1": [
+   {
+    "id": 20344,
+    "fecha_publicacion": "2026-12-03 00:00:00",
+    "titulo": "Convocatoria a la Licitación Pública Estatal No. DGA-CAASPE-LPE054-2026.",
+    "ordinaria": 1,
+    "nivel_gobierno": "Estatal",
+    "segundo": "Poder Ejecutivo del Estado de SLP",
+    "autoridad_emisora": "Oficialía Mayor",
+    "id_emisor": 218,
+    "pdf": "OM LICITACION PUBLICA ESTATAL No. DGA-CAASPE-LPE054-2026 (03-DIC-2026)_k93an.pdf",
+    "nivel_gob_id": 2,
+    "fel": "null"
+   },
+   {
+    "id": 20322,
+    "fecha_publicacion": "2026-12-02 00:00:00",
+    "titulo": "-Convocatoria a la Licitación Pública Estatal No. DGA-CAASPE-LPE052-2026.\n-Convocatoria a la Licitación Pública Estatal No. DGA-CAASPE-LPE053-2026.\n",
+    "ordinaria": 1,
+    "nivel_gobierno": "Estatal",
+    "segundo": "Poder Ejecutivo del Estado de SLP",
+    "autoridad_emisora": "Oficialía Mayor",
+    "id_emisor": 218,
+    "pdf": "OM LICITACION PUBLICA ESTATAL No. DGA-CAASPE-LPE052 Y 53-2026 (02-DIC-2026)_vHA6q.pdf",
+    "nivel_gob_id": 2,
+    "fel": "null"
+   },
+   {
+    "id": 20327,
+    "fecha_publicacion": "2026-12-02 00:00:00",
+    "titulo": "»Convocatoria a la Licitación Pública Estatal No. SSSLP-LPE-29-2026. \f »Convocatoria a la Licitación Pública Estatal No. SSSLP-LPE-30-2026.\n",
+    "ordinaria": 1,
+    "nivel_gobierno": "Estatal",
+    "segundo": "Poder Ejecutivo del Estado de SLP",
+    "autoridad_emisora": "Servicios de Salud",
+    "id_emisor": 278,
+    "pdf": "SALUD LICITACION PUBLICA ESTATAL No. SSSLP-LPE-29 Y 30-2026 (02-DIC-2026)_WHBZB.pdf",
+    "nivel_gob_id": 2,
+    "fel": "null"
+   }
+  ],
+  "nivel_gob_3_ordinaria_1": [],
+  "ordinaria_2": []
+ }
+}

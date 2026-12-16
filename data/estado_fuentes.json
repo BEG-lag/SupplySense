@@ -23,6 +23,10 @@
     "registros": 115659,
     "ultima_ok": "2026-12-15"
   },
+  "chiapas": {
+    "registros": 668,
+    "ultima_ok": "2026-12-15"
+  },
   "chihuahua": {
     "registros": 2751,
     "ultima_ok": "2026-12-15"
@@ -111,6 +115,10 @@
   },
   "sinaloa": {
     "registros": 13179,
+    "ultima_ok": "2026-12-15"
+  },
+  "slp": {
+    "registros": 736,
     "ultima_ok": "2026-12-15"
   },
   "sonora": {

@@ -413,6 +413,38 @@ FUENTES: tuple[Fuente, ...] = (
         dias_vigencia=20,
     ),
     Fuente(
+        "chiapas",
+        "Chiapas",
+        "estatal",
+        "chis:",
+        "https://oficialiamayor.chiapas.gob.mx/Home/VistaConvocatorias?TipoConvocatoria=2",
+        "Licitaciones públicas y restringidas de la Oficialía Mayor desde 2021, con fechas de "
+        "inicio y vencimiento, y licitaciones públicas de obra de la Secretaría de "
+        "Infraestructura con objeto, junta, apertura y plazo.",
+        "De Oficialía Mayor solo se conoce la partida presupuestal: el objeto preciso está en las "
+        "bases. Sin ganador ni monto. Las invitaciones de obra aún no se leen.",
+        liga="Ver la convocatoria",
+        entidad="Chiapas",
+        prefijo_comprador="chis",
+        dias_vigencia=15,
+    ),
+    Fuente(
+        "slp",
+        "San Luis Potosí",
+        "estatal",
+        "slp:",
+        "https://periodicooficial.slp.gob.mx/",
+        "Convocatorias de licitación pública de dependencias estatales y municipios publicadas en "
+        'el Periódico Oficial "Plan de San Luis" desde 2024, con el objeto tomado del PDF.',
+        "El portal de Oficialía Mayor no publica licitaciones. Las fechas de junta y apertura "
+        "vienen en el PDF con formatos distintos: el estatus se estima con la publicación. Sin "
+        "ganador ni monto.",
+        liga="Ver la convocatoria (PDF)",
+        entidad="San Luis Potosí",
+        prefijo_comprador="slp",
+        dias_vigencia=15,
+    ),
+    Fuente(
         "zapopan",
         "Zapopan",
         "municipal",
