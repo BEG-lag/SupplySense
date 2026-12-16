@@ -72,7 +72,14 @@ jobs:
           fi
           stats=$(uv run --frozen supplysense stats | head -1)
           git commit -m "chore(data): actualización $(date -u +%Y-%m-%d) (${stats})"
-          git pull --rebase origin main
+          # Si main cambió los mismos archivos mientras corría (un push manual), no se marca
+          # falla: se aborta y la siguiente corrida vuelve a leer las fuentes.
+          if ! git pull --rebase origin main; then
+            git rebase --abort
+            echo "Conflicto con main: los datos se dejan para la siguiente corrida." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
