@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-16"
   },
   "cdmx": {
-    "registros": 572,
+    "registros": 577,
     "ultima_ok": "2026-12-16"
   },
   "cespt": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-16"
   },
   "cfe": {
-    "registros": 115718,
+    "registros": 115737,
     "ultima_ok": "2026-12-16"
   },
   "chiapas": {
@@ -36,7 +36,7 @@
     "ultima_ok": "2026-12-16"
   },
   "chihuahua": {
-    "registros": 2754,
+    "registros": 2768,
     "ultima_ok": "2026-12-16"
   },
   "cndh": {
@@ -54,9 +54,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 97982,
+      "Contratos_ComprasMX_2026.csv": 98349,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 95032
+      "Expedientes_ComprasMX_2026.csv": 90333
     },
     "ultima_ok": "2026-12-16"
   },
@@ -102,6 +102,8 @@
     "ultima_ok": "2026-12-16"
   },
   "jalisco": {
+    "error": "jalisco: compras.jalisco.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-16",
     "registros": 176,
     "ultima_ok": "2026-12-16"
   },
@@ -116,11 +118,11 @@
     "ultima_ok": "2026-12-02"
   },
   "morelos": {
-    "registros": 228,
+    "registros": 229,
     "ultima_ok": "2026-12-16"
   },
   "nayarit": {
-    "registros": 733,
+    "registros": 734,
     "ultima_ok": "2026-12-16"
   },
   "nuevo_leon": {
@@ -140,15 +142,17 @@
     "ultima_ok": "2026-12-09"
   },
   "pemex": {
-    "registros": 11966,
+    "registros": 11970,
     "ultima_ok": "2026-12-16"
   },
   "pjcdmx": {
+    "error": "pjcdmx: HTTP 403 en https://poderjudicialcdmx.gob.mx/licitaciones/",
+    "falla_desde": "2026-12-16",
     "registros": 18,
     "ultima_ok": "2026-12-16"
   },
   "puebla": {
-    "registros": 773,
+    "registros": 774,
     "ultima_ok": "2026-12-16"
   },
   "puebla_capital": {
@@ -178,11 +182,11 @@
     "ultima_ok": "2026-12-16"
   },
   "sinaloa": {
-    "registros": 13263,
+    "registros": 13268,
     "ultima_ok": "2026-12-16"
   },
   "slp": {
-    "registros": 736,
+    "registros": 740,
     "ultima_ok": "2026-12-16"
   },
   "sonora": {
@@ -224,7 +228,7 @@
     "ultima_ok": "2026-12-16"
   },
   "zacatecas": {
-    "registros": 610,
+    "registros": 611,
     "ultima_ok": "2026-12-16"
   },
   "zapopan": {
