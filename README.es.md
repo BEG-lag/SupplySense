@@ -6,10 +6,10 @@
 
 <p><a href="README.md">English</a> · <b>Español</b></p>
 
-**Licitaciones del gobierno de México, con lo que ya se pagó por lo mismo.** Cada día
-SupplySense lee todas las convocatorias abiertas del gobierno federal en ComprasMX, más CFE y
-PEMEX, y las cruza con más de 300 mil adjudicaciones: quién ganó, a qué precio y para qué
-comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuente oficial.
+**Licitaciones del gobierno de México, con lo que ya se pagó por lo mismo.** Tres veces al día
+SupplySense lee las convocatorias de 51 fuentes oficiales (ComprasMX, CFE, PEMEX, las 32
+entidades, ocho municipios, organismos autónomos y el DOF) y las cruza con más de 600 mil
+adjudicaciones: quién ganó, a qué precio y para qué comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuente oficial.
 
 **Sitio:** [beg-lag.github.io/SupplySense](https://beg-lag.github.io/SupplySense/) ·
 **Feed:** [`feed.xml`](https://beg-lag.github.io/SupplySense/data/feed.xml) ·
@@ -20,12 +20,13 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 | # | Sección | Estatus |
 |---|---|---|
 | 1 | [Qué hace](#1-qué-hace) | VERDE |
-| 2 | [Fuentes](#2-fuentes) | VERDE (compras estatales con recursos propios: AMARILLO) |
-| 3 | [Cómo funciona](#3-cómo-funciona) | VERDE |
-| 4 | [Decisiones de datos y privacidad](#4-decisiones-de-datos-y-privacidad) | VERDE |
-| 5 | [Correr en local](#5-correr-en-local) | VERDE |
-| 6 | [Límites](#6-límites) | AMARILLO |
-| 7 | [Licencia y aviso](#7-licencia-y-aviso) | VERDE |
+| 2 | [Qué puede y qué no puede hacer](#2-qué-puede-y-qué-no-puede-hacer) | AMARILLO |
+| 3 | [Fuentes](#3-fuentes) | VERDE (compras estatales con recursos propios: AMARILLO) |
+| 4 | [Cómo funciona](#4-cómo-funciona) | VERDE |
+| 5 | [Decisiones de datos y privacidad](#5-decisiones-de-datos-y-privacidad) | VERDE |
+| 6 | [Correr en local](#6-correr-en-local) | VERDE |
+| 7 | [Límites](#7-límites) | AMARILLO |
+| 8 | [Licencia y aviso](#8-licencia-y-aviso) | VERDE |
 
 ## 1. Qué hace
 
@@ -34,8 +35,8 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 - **Ver el detalle** de cada procedimiento: fechas de junta, apertura y fallo, comprador, liga a
   la fuente y, lo propio de SupplySense, **cuánto se ha pagado en su categoría** y **qué
   procedimientos parecidos ya se adjudicaron, a quién y por cuánto**.
-- **Precios por categoría** (35, en tres grupos: energía y O&G, salud y general): percentiles
-  (P5 a P95) de más de 300 mil adjudicaciones, serie anual,
+- **Precios por categoría** (36, en tres grupos: energía y O&G, salud y general): percentiles
+  (P5 a P95) de más de 600 mil adjudicaciones, serie anual,
   concentración del mercado (HHI) y un comparador para ubicar un monto. No calcula
   "probabilidad de ganar".
 - **Ganadores, empresas y compradores**: adjudicaciones recientes, historial de cada empresa y a
@@ -51,7 +52,39 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 - **Búsquedas guardadas y seguimiento** de empresas, compradores y licitaciones, solo en el
   navegador: sin cuenta, sin correos y sin notificaciones; al volver ves qué cambió.
 
-## 2. Fuentes
+## 2. Qué puede y qué no puede hacer
+
+Corte del 16-12-2026. **Sí**: funciona hoy en todo el sitio. **En parte**: funciona con los huecos
+que se explican. **No**: no lo hace, casi siempre por diseño.
+
+| Capacidad | ¿Puede? | Detalle |
+|---|---|---|
+| Ver en un solo lugar las convocatorias abiertas del día | Sí | Unas 2,200 de 51 fuentes oficiales: federal, las 32 entidades, ocho municipios, organismos autónomos y el DOF. Se actualiza tres veces al día |
+| Buscar por lo que vendes, no solo por la palabra exacta | Sí | Por giro y por significado, sin importar acentos, en el navegador |
+| Saber cuánto se ha pagado antes por lo mismo | Sí | Percentiles de 36 categorías con las 629 mil adjudicaciones con monto, y un comparador para ubicar tu precio |
+| Ver qué compró antes ese comprador y quién ganó | Sí | En cada convocatoria abierta, cuando hay antecedente y la fuente publica el ganador |
+| Perfiles de empresas y compradores | Sí | Unas 90 mil empresas con historial y 2,800 compradores |
+| Seguir búsquedas, empresas, compradores y licitaciones | Sí | En el navegador y sin cuenta: filtro "nuevas desde ayer", feeds Atom y calendario .ics |
+| Ir a la fuente oficial | Sí | Cada registro liga a su fuente y la página "Fuentes y método" dice los límites de cada una |
+| Nota del marco legal y calendario | Sí | Ley aplicable, tipo de procedimiento y fechas clave; es informativa, no opinión legal |
+| Usarlo gratis y revisar cómo funciona | Sí | Sin cuenta ni pago, con el código abierto en este repositorio |
+| Estatus de cada procedimiento | En parte | Oficial en ComprasMX, CFE y los portales que lo publican; en el resto se estima por fechas y lleva asterisco |
+| Fechas de junta, apertura y fallo | En parte | Faltan cuando la fuente solo las trae en PDF escaneado (Michoacán, Morelos) |
+| Ganador y monto | En parte | De ComprasMX, CFE, Chihuahua, Tabasco y las subastas de Nuevo León; casi ningún portal estatal o municipal los publica como dato |
+| Compras de los estados con recursos propios | En parte | Las 32 entidades tienen fuente, con huecos: Jalisco sin Guadalajara, Tlaxcala solo Poder Judicial, Quintana Roo hasta 2024, Coahuila y Tamaulipas solo por su Periódico Oficial |
+| Municipios | En parte | Ocho con portal propio (Zapopan, Tlajomulco, SEAPAL Vallarta, San Pedro Garza García, Puebla, Tijuana, León y Saltillo); los demás, solo cuando usan dinero federal o publican en el DOF o en el periódico oficial |
+| Fuentes que bloquean a GitHub | En parte | Sonora, Guanajuato, Michoacán, Estado de México, Oaxaca y el Poder Judicial federal rechazan o no responden a los servidores de GitHub: se conserva lo último leído y sus abiertas caducan por antigüedad |
+| Invitaciones y adjudicaciones directas | En parte | Sí en ComprasMX y en los portales que las publican; muchos estados solo publican licitaciones |
+| Convocatorias del DOF | En parte | Se leen las de quien no publica en ComprasMX; algunos formatos (Cámara de Diputados, Senado) todavía no se entienden |
+| Avisos por correo, WhatsApp o notificación | No | Por diseño: no hay cuentas ni se guardan datos personales. En su lugar, búsquedas guardadas, feeds y calendario |
+| Monto estimado de una convocatoria abierta | No | Ninguna fuente lo publica antes del fallo |
+| Directorio o contacto de funcionarios | No | Por diseño: no se guardan datos personales de servidores públicos |
+| Presentar propuestas o publicar una licitación | No | Es un buscador: se participa en el portal oficial de cada comprador |
+| Leer portales con CAPTCHA, registro obligatorio o bloqueo | No | Por diseño no se saltan (TEPJF, Senado, Mérida, entre otros); lo que publiquen en el DOF puede aparecer por esa vía |
+| Calcular la "probabilidad de ganar" | No | No hay datos que la sostengan; se muestran precios y antecedentes |
+| Asesoría legal | No | Las notas legales son informativas; valida con la convocatoria y la autoridad competente |
+
+## 3. Fuentes
 
 | Fuente | Semáforo | Qué aporta |
 |---|---|---|
@@ -88,12 +121,12 @@ comprador. Energía y O&G es su vertical destacada. Cada registro liga a su fuen
 
 El detalle de cada endpoint, formato y rareza está en [`docs/fuentes.md`](docs/fuentes.md).
 
-## 3. Cómo funciona
+## 4. Cómo funciona
 
 ```
 GitHub Actions (06:30, 12:30 y 18:30 CDMX; corre una vez cada 5 horas como máximo)
-  → supplysense update   lee CFE, PEMEX, ComprasMX y FIX, cada fuente aislada
-  → data/*.jsonl         CFE y PEMEX por mes, versionados en git
+  → supplysense update   lee las 51 fuentes y el FIX, cada fuente aislada
+  → data/*.jsonl         CFE, PEMEX, portales y DOF por mes, versionados en git
   → data/vistos/*.tsv    ComprasMX: solo cuándo se vio cada registro (sus archivos van en caché)
   → supplysense build    reglas, estados unificados, DuckDB para percentiles
   → web/public/data      JSON para el sitio y feeds Atom
@@ -119,7 +152,7 @@ web/               React 19 + Vite + Tailwind 4, marca PIVOTEK (Inter, JetBrains
 tests/             pytest
 ```
 
-## 4. Decisiones de datos y privacidad
+## 5. Decisiones de datos y privacidad
 
 - **Ganadores**: son públicos por ley y se muestran como los publica la fuente.
 - **RFC**: solo se publica el de personas morales. El de personas físicas incluye su fecha de
@@ -131,7 +164,7 @@ tests/             pytest
 - **Montos atípicos** (arriba del P99 de su categoría o debajo de $10,000) se excluyen de los
   precios. Los contratos en dólares se convierten con el FIX del día de firma.
 
-## 5. Correr en local
+## 6. Correr en local
 
 ```bash
 uv sync
@@ -142,15 +175,15 @@ cd web && npm install && npm run dev
 
 Pruebas: `uv run pytest`, `uv run ruff check .`, `cd web && npm test`.
 
-## 6. Límites
+## 7. Límites
 
 - La clasificación por categoría es por palabras clave: orienta, no es infalible.
 - Un monto de CFE es por procedimiento y puede cubrir varias partidas o ganadores.
 - ComprasMX cubre desde 2025 y CompraNet 2023 y 2024 (de esos dos años solo quedan los contratos, así que no aparecen las licitaciones desiertas o canceladas); el histórico más largo de precios es el de CFE (desde 2015).
-- El build lee unos 530 mil registros: tarda unos 4 minutos y usa unos 3.5 GB de memoria.
+- El build lee unos 560 mil procedimientos: tarda unos 7 minutos y usa unos 3.5 GB de memoria.
 - [SUPUESTO] Los 30 días de "abierto" de PEMEX son una estimación; confirma fechas en SISCeP.
 
-## 7. Licencia y aviso
+## 8. Licencia y aviso
 
 Código bajo licencia [MIT](LICENSE). Los datos son información pública de CFE, PEMEX y la
 Secretaría Anticorrupción y Buen Gobierno (ComprasMX); se citan con su fuente.

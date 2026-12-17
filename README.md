@@ -6,9 +6,10 @@
 
 <p><b>English</b> · <a href="README.es.md">Español</a></p>
 
-**Mexican government tenders, next to what was already paid for the same thing.** Every
-morning SupplySense reads every open federal call for tender on ComprasMX, plus CFE and PEMEX,
-and matches them against 300,000+ awards: who won, at what price and for which buyer. Energy
+**Mexican government tenders, next to what was already paid for the same thing.** Three
+times a day SupplySense reads the calls for tender of 51 official sources (ComprasMX, CFE, PEMEX,
+all 32 states, eight municipalities, autonomous bodies and the DOF) and matches them against
+600,000+ awards: who won, at what price and for which buyer. Energy
 and oil & gas is its featured vertical. Every record links to its official source.
 
 **Site:** [beg-lag.github.io/SupplySense](https://beg-lag.github.io/SupplySense/) (in Spanish) ·
@@ -20,12 +21,13 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 | # | Section | Status |
 |---|---|---|
 | 1 | [What it does](#1-what-it-does) | GREEN |
-| 2 | [Sources](#2-sources) | GREEN (state-funded purchases: AMBER) |
-| 3 | [How it works](#3-how-it-works) | GREEN |
-| 4 | [Data and privacy decisions](#4-data-and-privacy-decisions) | GREEN |
-| 5 | [Run it locally](#5-run-it-locally) | GREEN |
-| 6 | [Limits](#6-limits) | AMBER |
-| 7 | [License and notice](#7-license-and-notice) | GREEN |
+| 2 | [What it can and cannot do](#2-what-it-can-and-cannot-do) | AMBER |
+| 3 | [Sources](#3-sources) | GREEN (state-funded purchases: AMBER) |
+| 4 | [How it works](#4-how-it-works) | GREEN |
+| 5 | [Data and privacy decisions](#5-data-and-privacy-decisions) | GREEN |
+| 6 | [Run it locally](#6-run-it-locally) | GREEN |
+| 7 | [Limits](#7-limits) | AMBER |
+| 8 | [License and notice](#8-license-and-notice) | GREEN |
 
 ## 1. What it does
 
@@ -34,8 +36,8 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 - **Tender detail**: clarification meeting, bid opening and award dates, buyer, link to the
   source and, unique to SupplySense, **what has been paid in its category** and **which similar
   procedures were already awarded, to whom and for how much**.
-- **Prices by category** (35, in three groups: energy and oil & gas, health and general):
-  percentiles (P5 to P95) of 300,000+ awards, yearly series, market
+- **Prices by category** (36, in three groups: energy and oil & gas, health and general):
+  percentiles (P5 to P95) of 600,000+ awards, yearly series, market
   concentration (HHI) and a comparator to place an amount. It does not claim a "probability of
   winning".
 - **Winners, companies and buyers**: recent awards, each company's history and who each agency
@@ -51,7 +53,39 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 - **Saved searches and following** companies, buyers and tenders, only in the browser: no
   account, no email, no notifications; when you come back you see what changed.
 
-## 2. Sources
+## 2. What it can and cannot do
+
+As of 2026-12-16. **Yes**: works today across the site. **Partly**: works, with the gaps
+described. **No**: it does not, almost always by design.
+
+| Capability | Can it? | Detail |
+|---|---|---|
+| See today's open tenders in one place | Yes | About 2,200 from 51 official sources: federal, all 32 states, eight municipalities, autonomous bodies and the DOF. Updated three times a day |
+| Search by what you sell, not only the exact word | Yes | By trade and by meaning, accent-insensitive, in the browser |
+| Know what was paid before for the same thing | Yes | Percentiles for 36 categories from 629,000 awards with an amount, and a comparator to place your price |
+| See what that buyer bought before and who won | Yes | On every open tender, when there is a precedent and the source publishes the winner |
+| Company and buyer profiles | Yes | About 90,000 companies with history and 2,800 buyers |
+| Follow searches, companies, buyers and tenders | Yes | In the browser, no account: "new since yesterday" filter, Atom feeds and .ics calendar |
+| Go to the official source | Yes | Every record links to its source, and the "Sources and method" page states each one's limits |
+| Legal frame and calendar note | Yes | Applicable law, procedure type and key dates; informative, not legal advice |
+| Use it for free and inspect how it works | Yes | No account or payment, with open source code in this repository |
+| Status of each procedure | Partly | Official in ComprasMX, CFE and the portals that publish it; elsewhere estimated from dates and flagged with an asterisk |
+| Clarification, opening and award dates | Partly | Missing when the source only has them in scanned PDFs (Michoacán, Morelos) |
+| Winner and amount | Partly | From ComprasMX, CFE, Chihuahua, Tabasco and Nuevo León's auctions; almost no state or municipal portal publishes them as data |
+| State purchases with state funds | Partly | All 32 states have a source, with gaps: Jalisco without Guadalajara, Tlaxcala only its judiciary, Quintana Roo up to 2024, Coahuila and Tamaulipas only through their official gazette |
+| Municipalities | Partly | Eight with their own portal (Zapopan, Tlajomulco, SEAPAL Vallarta, San Pedro Garza García, Puebla, Tijuana, León and Saltillo); the rest only when they spend federal funds or publish in the DOF or a state gazette |
+| Sources that block GitHub | Partly | Sonora, Guanajuato, Michoacán, State of Mexico, Oaxaca and the federal judiciary reject or ignore GitHub's servers: the last good data is kept and their open tenders expire with age |
+| Invitations and direct awards | Partly | Yes in ComprasMX and in portals that publish them; many states only publish tenders |
+| DOF tender notices | Partly | Read for bodies outside ComprasMX; some formats (Chamber of Deputies, Senate) are not parsed yet |
+| Email, WhatsApp or push alerts | No | By design: no accounts and no personal data. Saved searches, feeds and calendar instead |
+| Estimated value of an open tender | No | No source publishes it before the award |
+| Directory or contacts of officials | No | By design: no personal data of public officials is stored |
+| Submit bids or publish a tender | No | It is a search tool: you bid on each buyer's official portal |
+| Read portals behind CAPTCHA, mandatory sign-up or blocks | No | Never bypassed by design (TEPJF, Senate, Mérida, among others); what they publish in the DOF may appear that way |
+| Compute a "probability of winning" | No | No data supports it; prices and precedents are shown instead |
+| Legal advice | No | Legal notes are informative; check the call and the competent authority |
+
+## 3. Sources
 
 | Source | Status | What it adds |
 |---|---|---|
@@ -88,12 +122,12 @@ and oil & gas is its featured vertical. Every record links to its official sourc
 
 Endpoints, formats and quirks are documented in [`docs/fuentes.md`](docs/fuentes.md) (Spanish).
 
-## 3. How it works
+## 4. How it works
 
 ```
 GitHub Actions (06:30, 12:30 and 18:30 Mexico City; at most once every 5 hours)
-  → supplysense update   reads CFE, PEMEX, ComprasMX and FIX, each source isolated
-  → data/*.jsonl         CFE and PEMEX, monthly, git-versioned
+  → supplysense update   reads the 51 sources and FIX, each source isolated
+  → data/*.jsonl         CFE, PEMEX, portals and DOF, monthly, git-versioned
   → data/vistos/*.tsv    ComprasMX: only when each record was first seen (files live in cache)
   → supplysense build    rules, unified state names, DuckDB percentiles
   → web/public/data      JSON for the site and Atom feeds
@@ -110,7 +144,7 @@ GitHub Actions (06:30, 12:30 and 18:30 Mexico City; at most once every 5 hours)
 - **Tests.** `pytest` for sources (fixtures), normalization, rules, storage, build and the real
   dataset; `vitest` for dates, search and percentiles on the site; `ruff` in CI.
 
-## 4. Data and privacy decisions
+## 5. Data and privacy decisions
 
 - **Winners** are public by law and shown as the source publishes them.
 - **RFC (tax ID)** is shown only for companies. An individual's RFC encodes their birth date and
@@ -122,7 +156,7 @@ GitHub Actions (06:30, 12:30 and 18:30 Mexico City; at most once every 5 hours)
 - **Outlier amounts** (above the category's P99 or below MXN 10,000) are excluded from prices. USD
   contracts are converted with the FIX rate of the signing date.
 
-## 5. Run it locally
+## 6. Run it locally
 
 ```bash
 uv sync
@@ -133,15 +167,15 @@ cd web && npm install && npm run dev
 
 Tests: `uv run pytest`, `uv run ruff check .`, `cd web && npm test`.
 
-## 6. Limits
+## 7. Limits
 
 - Category classification is keyword-based: a guide, not ground truth.
 - A CFE amount is per procedure and may cover several line items or winners.
 - ComprasMX covers 2025 onward and CompraNet 2023 and 2024 (only contracts survive for those two years, so deserted or cancelled tenders are missing); the longest price history is CFE's (since 2015).
-- The build reads ~530,000 records: about 4 minutes and 3.5 GB of memory.
+- The build reads ~560,000 procedures: about 7 minutes and 3.5 GB of memory.
 - The 30-day "open" window for PEMEX is an assumption; confirm dates in SISCeP.
 
-## 7. License and notice
+## 8. License and notice
 
 Code under the [MIT](LICENSE) license. Data is public information from CFE, PEMEX and Mexico's
 Ministry for Anti-Corruption and Good Government (ComprasMX), cited with its source.
