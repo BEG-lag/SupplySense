@@ -30,9 +30,10 @@ export function sourceInfo(meta, key) {
   return meta?.fuentes?.[key] || {}
 }
 
-/** Estados con su portal de compras integrado. */
+/** Estados con su portal de compras integrado (una vez cada uno: Hidalgo y Baja California tienen dos fuentes). */
 export function statesWithPortal(meta) {
-  return Object.values(meta?.fuentes || {}).filter((f) => f.ambito === 'estatal' && f.entidad).map((f) => f.entidad)
+  const states = Object.values(meta?.fuentes || {}).filter((f) => f.ambito === 'estatal' && f.entidad).map((f) => f.entidad)
+  return [...new Set(states)]
 }
 
 /** Municipios y organismos municipales con su portal integrado. */
