@@ -1,6 +1,6 @@
 {
   "aguascalientes": {
-    "registros": 124,
+    "registros": 126,
     "ultima_ok": "2026-12-17"
   },
   "baja_california": {
@@ -12,7 +12,7 @@
     "ultima_ok": "2026-12-17"
   },
   "bcs": {
-    "registros": 66,
+    "registros": 68,
     "ultima_ok": "2026-12-17"
   },
   "campeche": {
@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-17"
   },
   "cdmx": {
-    "registros": 585,
+    "registros": 587,
     "ultima_ok": "2026-12-17"
   },
   "cespt": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-17"
   },
   "cfe": {
-    "registros": 115755,
+    "registros": 115762,
     "ultima_ok": "2026-12-17"
   },
   "chiapas": {
@@ -61,7 +61,7 @@
     "ultima_ok": "2026-12-17"
   },
   "dof": {
-    "registros": 105,
+    "registros": 107,
     "ultima_ok": "2026-12-17"
   },
   "durango": {
@@ -98,10 +98,8 @@
     "ultima_ok": "2026-12-17"
   },
   "ine": {
-    "error": "ine: HTTP 202 en https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
-    "falla_desde": "2026-12-17",
     "registros": 80,
-    "ultima_ok": "2026-12-16"
+    "ultima_ok": "2026-12-17"
   },
   "jalisco": {
     "registros": 180,
@@ -152,18 +150,18 @@
     "ultima_ok": "2026-12-16"
   },
   "puebla": {
+    "error": "puebla: licitaciones.puebla.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-17",
     "registros": 774,
     "ultima_ok": "2026-12-17"
   },
   "puebla_capital": {
-    "registros": 134,
+    "registros": 135,
     "ultima_ok": "2026-12-17"
   },
   "queretaro": {
-    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-16",
     "registros": 149,
-    "ultima_ok": "2026-12-16"
+    "ultima_ok": "2026-12-17"
   },
   "quintana_roo": {
     "registros": 28,
