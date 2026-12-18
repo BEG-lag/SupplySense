@@ -4,11 +4,11 @@
     "ultima_ok": "2026-12-17"
   },
   "baja_california": {
-    "registros": 538,
+    "registros": 539,
     "ultima_ok": "2026-12-17"
   },
   "banxico": {
-    "registros": 985,
+    "registros": 986,
     "ultima_ok": "2026-12-17"
   },
   "bcs": {
@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-17"
   },
   "cdmx": {
-    "registros": 587,
+    "registros": 591,
     "ultima_ok": "2026-12-17"
   },
   "cespt": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-17"
   },
   "cfe": {
-    "registros": 115762,
+    "registros": 115805,
     "ultima_ok": "2026-12-17"
   },
   "chiapas": {
@@ -54,9 +54,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 98349,
+      "Contratos_ComprasMX_2026.csv": 98742,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 90333
+      "Expedientes_ComprasMX_2026.csv": 90712
     },
     "ultima_ok": "2026-12-17"
   },
@@ -65,7 +65,7 @@
     "ultima_ok": "2026-12-17"
   },
   "durango": {
-    "registros": 2141,
+    "registros": 2149,
     "ultima_ok": "2026-12-17"
   },
   "edomex": {
@@ -94,6 +94,8 @@
     "ultima_ok": "2026-12-17"
   },
   "hidalgo_om": {
+    "error": "hidalgo_om: siom.hidalgo.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-17",
     "registros": 1076,
     "ultima_ok": "2026-12-17"
   },
@@ -102,7 +104,7 @@
     "ultima_ok": "2026-12-17"
   },
   "jalisco": {
-    "registros": 180,
+    "registros": 181,
     "ultima_ok": "2026-12-17"
   },
   "leon": {
@@ -140,19 +142,15 @@
     "ultima_ok": "2026-12-09"
   },
   "pemex": {
-    "registros": 11971,
+    "registros": 11973,
     "ultima_ok": "2026-12-17"
   },
   "pjcdmx": {
-    "error": "pjcdmx: HTTP 403 en https://poderjudicialcdmx.gob.mx/licitaciones/",
-    "falla_desde": "2026-12-16",
     "registros": 18,
-    "ultima_ok": "2026-12-16"
+    "ultima_ok": "2026-12-17"
   },
   "puebla": {
-    "error": "puebla: licitaciones.puebla.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-17",
-    "registros": 774,
+    "registros": 780,
     "ultima_ok": "2026-12-17"
   },
   "puebla_capital": {
