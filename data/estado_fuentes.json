@@ -8,7 +8,7 @@
     "ultima_ok": "2026-12-18"
   },
   "banxico": {
-    "registros": 986,
+    "registros": 987,
     "ultima_ok": "2026-12-18"
   },
   "bcs": {
@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-18"
   },
   "cdmx": {
-    "registros": 595,
+    "registros": 597,
     "ultima_ok": "2026-12-18"
   },
   "cespt": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-18"
   },
   "cfe": {
-    "registros": 115815,
+    "registros": 115876,
     "ultima_ok": "2026-12-18"
   },
   "chiapas": {
@@ -36,7 +36,7 @@
     "ultima_ok": "2026-12-18"
   },
   "chihuahua": {
-    "registros": 2772,
+    "registros": 2773,
     "ultima_ok": "2026-12-18"
   },
   "cndh": {
@@ -48,15 +48,15 @@
     "ultima_ok": "2026-12-18"
   },
   "colima": {
-    "registros": 255,
+    "registros": 257,
     "ultima_ok": "2026-12-18"
   },
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 98742,
+      "Contratos_ComprasMX_2026.csv": 99105,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 90712
+      "Expedientes_ComprasMX_2026.csv": 91018
     },
     "ultima_ok": "2026-12-18"
   },
@@ -65,7 +65,7 @@
     "ultima_ok": "2026-12-18"
   },
   "durango": {
-    "registros": 2149,
+    "registros": 2150,
     "ultima_ok": "2026-12-18"
   },
   "edomex": {
@@ -90,11 +90,11 @@
     "ultima_ok": "2026-12-16"
   },
   "hidalgo": {
-    "registros": 2228,
+    "registros": 2229,
     "ultima_ok": "2026-12-18"
   },
   "hidalgo_om": {
-    "registros": 1090,
+    "registros": 1099,
     "ultima_ok": "2026-12-18"
   },
   "ine": {
@@ -102,7 +102,7 @@
     "ultima_ok": "2026-12-18"
   },
   "jalisco": {
-    "registros": 181,
+    "registros": 183,
     "ultima_ok": "2026-12-18"
   },
   "leon": {
@@ -116,7 +116,7 @@
     "ultima_ok": "2026-12-02"
   },
   "morelos": {
-    "registros": 229,
+    "registros": 231,
     "ultima_ok": "2026-12-18"
   },
   "nayarit": {
@@ -140,7 +140,7 @@
     "ultima_ok": "2026-12-09"
   },
   "pemex": {
-    "registros": 11973,
+    "registros": 11978,
     "ultima_ok": "2026-12-18"
   },
   "pjcdmx": {
@@ -150,7 +150,7 @@
     "ultima_ok": "2026-12-17"
   },
   "puebla": {
-    "registros": 780,
+    "registros": 782,
     "ultima_ok": "2026-12-18"
   },
   "puebla_capital": {
@@ -158,24 +158,24 @@
     "ultima_ok": "2026-12-18"
   },
   "queretaro": {
-    "registros": 149,
+    "registros": 150,
     "ultima_ok": "2026-12-18"
   },
   "quintana_roo": {
-    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-18",
     "registros": 28,
-    "ultima_ok": "2026-12-17"
+    "ultima_ok": "2026-12-18"
   },
   "saltillo": {
     "registros": 86,
     "ultima_ok": "2026-12-18"
   },
   "san_pedro": {
-    "registros": 144,
+    "registros": 151,
     "ultima_ok": "2026-12-18"
   },
   "seapal": {
+    "error": "seapal: www.seapal.gob.mx: el certificado TLS no se pudo verificar",
+    "falla_desde": "2026-12-18",
     "registros": 434,
     "ultima_ok": "2026-12-18"
   },
@@ -184,7 +184,7 @@
     "ultima_ok": "2026-12-18"
   },
   "slp": {
-    "registros": 740,
+    "registros": 742,
     "ultima_ok": "2026-12-18"
   },
   "sonora": {
