@@ -54,9 +54,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 99105,
+      "Contratos_ComprasMX_2026.csv": 99231,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 91018
+      "Expedientes_ComprasMX_2026.csv": 91126
     },
     "ultima_ok": "2026-12-19"
   },
@@ -226,7 +226,7 @@
     "ultima_ok": "2026-12-19"
   },
   "zacatecas": {
-    "registros": 611,
+    "registros": 614,
     "ultima_ok": "2026-12-19"
   },
   "zapopan": {
