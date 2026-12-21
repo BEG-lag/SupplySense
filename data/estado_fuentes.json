@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-20"
   },
   "cdmx": {
-    "registros": 597,
+    "registros": 599,
     "ultima_ok": "2026-12-20"
   },
   "cespt": {
@@ -54,9 +54,9 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129218,
-      "Contratos_ComprasMX_2026.csv": 99231,
+      "Contratos_ComprasMX_2026.csv": 99249,
       "Expedientes_ComprasMX_2025.csv": 95093,
-      "Expedientes_ComprasMX_2026.csv": 91126
+      "Expedientes_ComprasMX_2026.csv": 91141
     },
     "ultima_ok": "2026-12-20"
   },
@@ -98,6 +98,8 @@
     "ultima_ok": "2026-12-20"
   },
   "ine": {
+    "error": "ine: HTTP 202 en https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
+    "falla_desde": "2026-12-20",
     "registros": 80,
     "ultima_ok": "2026-12-20"
   },
