@@ -1,72 +1,72 @@
 {
   "aguascalientes": {
     "registros": 127,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "baja_california": {
     "registros": 539,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "banxico": {
     "registros": 987,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "bcs": {
     "registros": 70,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "campeche": {
     "registros": 345,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "cdmx": {
-    "registros": 603,
-    "ultima_ok": "2026-12-21"
+    "registros": 620,
+    "ultima_ok": "2026-12-22"
   },
   "cespt": {
     "registros": 209,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "cfe": {
-    "registros": 115900,
-    "ultima_ok": "2026-12-21"
+    "registros": 115935,
+    "ultima_ok": "2026-12-22"
   },
   "chiapas": {
     "registros": 668,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "chihuahua": {
-    "registros": 2774,
-    "ultima_ok": "2026-12-21"
+    "registros": 2777,
+    "ultima_ok": "2026-12-22"
   },
   "cndh": {
     "registros": 78,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "coahuila": {
     "registros": 62,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "colima": {
     "registros": 257,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129411,
       "Contratos_ComprasMX_2026.csv": 99479,
       "Expedientes_ComprasMX_2025.csv": 91749,
-      "Expedientes_ComprasMX_2026.csv": 91141
+      "Expedientes_ComprasMX_2026.csv": 91498
     },
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "dof": {
     "registros": 107,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "durango": {
     "registros": 2153,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "edomex": {
     "error": "edomex: compramex.edomex.gob.mx no responde: se deja para la siguiente corrida",
@@ -75,7 +75,7 @@
     "ultima_ok": "2026-12-09"
   },
   "fix": {
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "guanajuato": {
     "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
@@ -91,23 +91,25 @@
   },
   "hidalgo": {
     "registros": 2230,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "hidalgo_om": {
     "registros": 1100,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "ine": {
+    "error": "ine: HTTP 202 en https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
+    "falla_desde": "2026-12-22",
     "registros": 80,
     "ultima_ok": "2026-12-21"
   },
   "jalisco": {
-    "registros": 186,
-    "ultima_ok": "2026-12-21"
+    "registros": 191,
+    "ultima_ok": "2026-12-22"
   },
   "leon": {
     "registros": 89,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "michoacan": {
     "error": "michoacan: HTTP 403 en https://sip.cadpe.michoacan.gob.mx/api/compramich/procedures/list",
@@ -117,15 +119,15 @@
   },
   "morelos": {
     "registros": 234,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "nayarit": {
     "registros": 737,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "nuevo_leon": {
     "registros": 526,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "oaj": {
     "error": "oaj: OAJ: el listado vino vacío",
@@ -141,7 +143,7 @@
   },
   "pemex": {
     "registros": 11978,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "pjcdmx": {
     "error": "pjcdmx: HTTP 403 en https://poderjudicialcdmx.gob.mx/licitaciones/",
@@ -151,39 +153,39 @@
   },
   "puebla": {
     "registros": 783,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "puebla_capital": {
     "registros": 137,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "queretaro": {
     "registros": 150,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "quintana_roo": {
     "registros": 28,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "saltillo": {
     "registros": 86,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "san_pedro": {
     "registros": 151,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "seapal": {
     "registros": 436,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "sinaloa": {
     "registros": 13288,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "slp": {
-    "registros": 742,
-    "ultima_ok": "2026-12-21"
+    "registros": 745,
+    "ultima_ok": "2026-12-22"
   },
   "sonora": {
     "error": "sonora: HTTP 403 en https://compranetv2_2.sonora.gob.mx/api/proveedores/obtenerProcedimientos",
@@ -193,19 +195,21 @@
   },
   "tabasco": {
     "registros": 177,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "tamaulipas": {
     "registros": 95,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "tijuana": {
+    "error": "tijuana: www.tijuana.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-22",
     "registros": 52,
     "ultima_ok": "2026-12-21"
   },
   "tlajomulco": {
     "registros": 332,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "tlaxcala": {
     "error": "tlaxcala: publicaciones.tlaxcala.gob.mx no responde: se deja para la siguiente corrida",
@@ -221,14 +225,14 @@
   },
   "yucatan": {
     "registros": 250,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "zacatecas": {
     "registros": 614,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   },
   "zapopan": {
     "registros": 8044,
-    "ultima_ok": "2026-12-21"
+    "ultima_ok": "2026-12-22"
   }
 }
