@@ -12,7 +12,7 @@
     "ultima_ok": "2026-12-23"
   },
   "bcs": {
-    "registros": 70,
+    "registros": 71,
     "ultima_ok": "2026-12-23"
   },
   "campeche": {
@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-23"
   },
   "cdmx": {
-    "registros": 625,
+    "registros": 626,
     "ultima_ok": "2026-12-23"
   },
   "cespt": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-23"
   },
   "cfe": {
-    "registros": 116024,
+    "registros": 116034,
     "ultima_ok": "2026-12-23"
   },
   "chiapas": {
@@ -78,7 +78,7 @@
     "ultima_ok": "2026-12-23"
   },
   "guanajuato": {
-    "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
+    "error": "guanajuato: HTTP 404 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
     "falla_desde": "2026-12-09",
     "registros": 2314,
     "ultima_ok": "2026-12-09"
@@ -102,7 +102,7 @@
     "ultima_ok": "2026-12-23"
   },
   "jalisco": {
-    "registros": 202,
+    "registros": 203,
     "ultima_ok": "2026-12-23"
   },
   "leon": {
@@ -158,6 +158,8 @@
     "ultima_ok": "2026-12-23"
   },
   "queretaro": {
+    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-23",
     "registros": 150,
     "ultima_ok": "2026-12-23"
   },
