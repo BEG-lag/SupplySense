@@ -12,7 +12,7 @@
     "ultima_ok": "2026-12-24"
   },
   "bcs": {
-    "registros": 71,
+    "registros": 74,
     "ultima_ok": "2026-12-24"
   },
   "campeche": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-24"
   },
   "cfe": {
-    "registros": 116099,
+    "registros": 116103,
     "ultima_ok": "2026-12-24"
   },
   "chiapas": {
@@ -36,7 +36,7 @@
     "ultima_ok": "2026-12-24"
   },
   "chihuahua": {
-    "registros": 2804,
+    "registros": 2805,
     "ultima_ok": "2026-12-24"
   },
   "cndh": {
@@ -61,11 +61,11 @@
     "ultima_ok": "2026-12-24"
   },
   "dof": {
-    "registros": 107,
+    "registros": 108,
     "ultima_ok": "2026-12-24"
   },
   "durango": {
-    "registros": 2155,
+    "registros": 2157,
     "ultima_ok": "2026-12-24"
   },
   "edomex": {
@@ -78,7 +78,7 @@
     "ultima_ok": "2026-12-24"
   },
   "guanajuato": {
-    "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
+    "error": "guanajuato: HTTP 404 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
     "falla_desde": "2026-12-09",
     "registros": 2314,
     "ultima_ok": "2026-12-09"
@@ -98,13 +98,11 @@
     "ultima_ok": "2026-12-24"
   },
   "ine": {
-    "error": "ine: HTTP 202 en https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
-    "falla_desde": "2026-12-24",
     "registros": 80,
-    "ultima_ok": "2026-12-23"
+    "ultima_ok": "2026-12-24"
   },
   "jalisco": {
-    "registros": 222,
+    "registros": 231,
     "ultima_ok": "2026-12-24"
   },
   "leon": {
@@ -118,11 +116,11 @@
     "ultima_ok": "2026-12-02"
   },
   "morelos": {
-    "registros": 237,
+    "registros": 238,
     "ultima_ok": "2026-12-24"
   },
   "nayarit": {
-    "registros": 738,
+    "registros": 739,
     "ultima_ok": "2026-12-24"
   },
   "nuevo_leon": {
@@ -142,7 +140,7 @@
     "ultima_ok": "2026-12-22"
   },
   "pemex": {
-    "registros": 11983,
+    "registros": 11984,
     "ultima_ok": "2026-12-24"
   },
   "pjcdmx": {
@@ -164,10 +162,8 @@
     "ultima_ok": "2026-12-24"
   },
   "quintana_roo": {
-    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-24",
     "registros": 28,
-    "ultima_ok": "2026-12-23"
+    "ultima_ok": "2026-12-24"
   },
   "saltillo": {
     "registros": 86,
