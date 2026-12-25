@@ -40,6 +40,8 @@
     "ultima_ok": "2026-12-25"
   },
   "cndh": {
+    "error": "cndh: appweb.cndh.org.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-25",
     "registros": 78,
     "ultima_ok": "2026-12-25"
   },
