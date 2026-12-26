@@ -158,10 +158,8 @@
     "ultima_ok": "2026-12-26"
   },
   "queretaro": {
-    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-26",
     "registros": 150,
-    "ultima_ok": "2026-12-25"
+    "ultima_ok": "2026-12-26"
   },
   "quintana_roo": {
     "registros": 28,
