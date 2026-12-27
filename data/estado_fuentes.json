@@ -20,6 +20,8 @@
     "ultima_ok": "2026-12-27"
   },
   "cdmx": {
+    "error": "cdmx: concursodigital.finanzas.cdmx.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-27",
     "registros": 631,
     "ultima_ok": "2026-12-27"
   },
@@ -94,10 +96,8 @@
     "ultima_ok": "2026-12-27"
   },
   "hidalgo_om": {
-    "error": "hidalgo_om: siom.hidalgo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-27",
     "registros": 1110,
-    "ultima_ok": "2026-12-26"
+    "ultima_ok": "2026-12-27"
   },
   "ine": {
     "registros": 80,
@@ -146,6 +146,8 @@
     "ultima_ok": "2026-12-27"
   },
   "pjcdmx": {
+    "error": "pjcdmx: HTTP 403 en https://poderjudicialcdmx.gob.mx/licitaciones/",
+    "falla_desde": "2026-12-27",
     "registros": 18,
     "ultima_ok": "2026-12-27"
   },
@@ -158,6 +160,8 @@
     "ultima_ok": "2026-12-27"
   },
   "queretaro": {
+    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-27",
     "registros": 150,
     "ultima_ok": "2026-12-27"
   },
