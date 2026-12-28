@@ -8,7 +8,7 @@
     "ultima_ok": "2026-12-28"
   },
   "banxico": {
-    "registros": 991,
+    "registros": 992,
     "ultima_ok": "2026-12-28"
   },
   "bcs": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-28"
   },
   "cfe": {
-    "registros": 116128,
+    "registros": 116146,
     "ultima_ok": "2026-12-28"
   },
   "chiapas": {
@@ -53,8 +53,8 @@
   },
   "comprasmx": {
     "archivos": {
-      "Contratos_ComprasMX_2025.csv": 129438,
-      "Contratos_ComprasMX_2026.csv": 100545,
+      "Contratos_ComprasMX_2025.csv": 129443,
+      "Contratos_ComprasMX_2026.csv": 100725,
       "Expedientes_ComprasMX_2025.csv": 91749,
       "Expedientes_ComprasMX_2026.csv": 92982
     },
@@ -65,7 +65,7 @@
     "ultima_ok": "2026-12-28"
   },
   "durango": {
-    "registros": 2162,
+    "registros": 2163,
     "ultima_ok": "2026-12-28"
   },
   "edomex": {
@@ -78,7 +78,7 @@
     "ultima_ok": "2026-12-28"
   },
   "guanajuato": {
-    "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
+    "error": "guanajuato: HTTP 404 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
     "falla_desde": "2026-12-09",
     "registros": 2314,
     "ultima_ok": "2026-12-09"
@@ -98,13 +98,11 @@
     "ultima_ok": "2026-12-28"
   },
   "ine": {
-    "error": "ine: HTTP 202 en https://www.ine.mx/compras-ine/licitaciones-contrataciones-presenciales/",
-    "falla_desde": "2026-12-28",
     "registros": 80,
-    "ultima_ok": "2026-12-27"
+    "ultima_ok": "2026-12-28"
   },
   "jalisco": {
-    "registros": 232,
+    "registros": 234,
     "ultima_ok": "2026-12-28"
   },
   "leon": {
@@ -160,12 +158,12 @@
     "ultima_ok": "2026-12-28"
   },
   "queretaro": {
-    "error": "queretaro: ceiqro.queretaro.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-27",
-    "registros": 150,
-    "ultima_ok": "2026-12-27"
+    "registros": 154,
+    "ultima_ok": "2026-12-28"
   },
   "quintana_roo": {
+    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
+    "falla_desde": "2026-12-28",
     "registros": 28,
     "ultima_ok": "2026-12-28"
   },
