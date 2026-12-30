@@ -1,6 +1,6 @@
 {
   "aguascalientes": {
-    "registros": 128,
+    "registros": 132,
     "ultima_ok": "2026-12-30"
   },
   "baja_california": {
@@ -28,7 +28,7 @@
     "ultima_ok": "2026-12-30"
   },
   "cfe": {
-    "registros": 116278,
+    "registros": 116291,
     "ultima_ok": "2026-12-30"
   },
   "chiapas": {
@@ -36,7 +36,7 @@
     "ultima_ok": "2026-12-30"
   },
   "chihuahua": {
-    "registros": 2806,
+    "registros": 2810,
     "ultima_ok": "2026-12-30"
   },
   "cndh": {
@@ -65,7 +65,7 @@
     "ultima_ok": "2026-12-30"
   },
   "durango": {
-    "registros": 2163,
+    "registros": 2164,
     "ultima_ok": "2026-12-30"
   },
   "edomex": {
@@ -78,7 +78,7 @@
     "ultima_ok": "2026-12-30"
   },
   "guanajuato": {
-    "error": "guanajuato: HTTP 403 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
+    "error": "guanajuato: HTTP 404 en https://transparencia.guanajuato.gob.mx/transparencia/data/licitacion.php",
     "falla_desde": "2026-12-09",
     "registros": 2314,
     "ultima_ok": "2026-12-09"
@@ -162,10 +162,8 @@
     "ultima_ok": "2026-12-30"
   },
   "quintana_roo": {
-    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-29",
     "registros": 28,
-    "ultima_ok": "2026-12-29"
+    "ultima_ok": "2026-12-30"
   },
   "saltillo": {
     "registros": 86,
