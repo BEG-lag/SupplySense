@@ -20,7 +20,7 @@
     "ultima_ok": "2026-12-31"
   },
   "cdmx": {
-    "registros": 631,
+    "registros": 635,
     "ultima_ok": "2026-12-31"
   },
   "cespt": {
@@ -28,10 +28,8 @@
     "ultima_ok": "2026-12-31"
   },
   "cfe": {
-    "error": "cfe: HTTP 403 en https://msc.cfe.mx/Aplicaciones/NCFE/Concursos/",
-    "falla_desde": "2026-12-31",
-    "registros": 116291,
-    "ultima_ok": "2026-12-30"
+    "registros": 116323,
+    "ultima_ok": "2026-12-31"
   },
   "chiapas": {
     "registros": 668,
@@ -56,7 +54,7 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129443,
-      "Contratos_ComprasMX_2026.csv": 101477,
+      "Contratos_ComprasMX_2026.csv": 101774,
       "Expedientes_ComprasMX_2025.csv": 91749,
       "Expedientes_ComprasMX_2026.csv": 93970
     },
@@ -118,7 +116,7 @@
     "ultima_ok": "2026-12-02"
   },
   "morelos": {
-    "registros": 238,
+    "registros": 239,
     "ultima_ok": "2026-12-31"
   },
   "nayarit": {
@@ -142,7 +140,7 @@
     "ultima_ok": "2026-12-29"
   },
   "pemex": {
-    "registros": 11990,
+    "registros": 11991,
     "ultima_ok": "2026-12-31"
   },
   "pjcdmx": {
@@ -160,16 +158,12 @@
     "ultima_ok": "2026-12-31"
   },
   "queretaro": {
-    "error": "queretaro: Se abandona https://ceiqro.queretaro.gob.mx/adminweb/controllers/resultadoslicitaciones-controller.php: HTTP 503 en https://ceiqro.queretaro.gob.mx/adminweb/controllers/resultadoslicitaciones-controller.php",
-    "falla_desde": "2026-12-31",
     "registros": 154,
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "quintana_roo": {
-    "error": "quintana_roo: sefiplan.qroo.gob.mx no responde: se deja para la siguiente corrida",
-    "falla_desde": "2026-12-31",
     "registros": 28,
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "saltillo": {
     "registros": 86,
