@@ -24,10 +24,8 @@
     "ultima_ok": "2027-01-01"
   },
   "cespt": {
-    "error": "cespt: cespt: el listado vino vacío",
-    "falla_desde": "2027-01-01",
     "registros": 209,
-    "ultima_ok": "2026-12-31"
+    "ultima_ok": "2027-01-01"
   },
   "cfe": {
     "registros": 116334,
@@ -58,7 +56,7 @@
   "comprasmx": {
     "archivos": {
       "Contratos_ComprasMX_2025.csv": 129443,
-      "Contratos_ComprasMX_2026.csv": 101774,
+      "Contratos_ComprasMX_2026.csv": 101851,
       "Expedientes_ComprasMX_2025.csv": 91749,
       "Expedientes_ComprasMX_2026.csv": 94281
     },
